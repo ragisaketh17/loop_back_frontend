@@ -1,0 +1,1111 @@
+/**
+ * ====================================================================
+ * LOOP BACK RESTAURANT DASHBOARD - STYLESHEET (dashboard.css)
+ * ====================================================================
+ * This file contains all presentation styling for the Restaurant Admin
+ * Portal, organized into modular, easy-to-read sections.
+ *
+ * TABLE OF CONTENTS:
+ *   1. THEME TOKENS & COLOR PALETTE (:root)
+ *   2. GLOBAL RESETS & TYPOGRAPHY
+ *   3. BUTTONS & UI ACTION COMPONENTS
+ *   4. FORM INPUTS & LABELS
+ *   5. LOGIN PANEL & AUTHENTICATION CARD
+ *   6. SIDEBAR NAVIGATION & RESTAURANT BRANDING
+ *   7. TOP APP HEADER & CONTROLS
+ *   8. MAIN CONTENT LAYOUT & PAGE ROUTING
+ *   9. OVERVIEW STAT CARDS (METRICS GRID)
+ *  10. DATA TABLES (Customers, Claims, Rewards)
+ *  11. CUSTOMER VISIT ACCORDION / DETAIL VIEW
+ *  12. QR STANDEE PREVIEW & ACTION SECTION
+ *  13. REWARD OFFERS CONFIGURATION ROWS
+ *  14. MODAL DIALOGS & POPUPS
+ *  15. RESPONSIVE BREAKPOINTS (Desktop, Tablet, Mobile)
+ * ====================================================================
+ */
+
+/* ====================================================================
+   1. THEME TOKENS & COLOR PALETTE
+   Design tokens defining the visual brand, borders, backgrounds, and accents.
+   ==================================================================== */
+:root {
+  --wine: #3b0021;      /* Primary brand dark wine tone */
+  --orange: #ff5a00;    /* Primary brand accent orange */
+  --pink: #d81b9b;      /* Secondary brand pink highlight */
+  --ink: #1c1921;       /* Deep dark ink color for body text */
+  --muted: #6b6775;     /* Subdued gray for subtitles and captions */
+  --line: #e5e0e7;      /* Clean border and divider line color */
+  --bg: #f4eff3;        /* Soft ambient background for dashboard */
+  --err: #b91c1c;       /* Alert red for errors and warnings */
+}
+
+/* ====================================================================
+   2. GLOBAL RESETS & TYPOGRAPHY
+   Standardizing box sizing, fonts, and base elements.
+   ==================================================================== */
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  font-family: Poppins, system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Headings */
+h1, h2, h3 {
+  font-family: Outfit, sans-serif;
+  color: var(--wine);
+}
+
+/* Subtle text helper */
+.muted {
+  color: var(--muted);
+}
+
+/* Error message display */
+.err {
+  font-size: 13px;
+  color: var(--err);
+  min-height: 18px;
+}
+
+.err.ok {
+  color: #17803d; /* Success state */
+}
+
+/* ====================================================================
+   3. BUTTONS & UI ACTION COMPONENTS
+   Consistent button styles for primary, secondary, and destructive actions.
+   ==================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--wine);
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.18s ease;
+}
+
+.btn:hover {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Light / Secondary Button Variant */
+.btn.light {
+  color: var(--wine);
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.btn.light:hover {
+  background: #fdfafd;
+  border-color: #d0c8d4;
+}
+
+/* Danger / Destructive Button */
+.btn.danger {
+  background: #dc2626;
+  color: #fff;
+}
+
+.btn.danger:hover {
+  background: #b91c1c;
+}
+
+/* ====================================================================
+   4. FORM INPUTS & LABELS
+   Clean text fields, dropdowns, and form groupings.
+   ==================================================================== */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+  text-align: left;
+}
+
+.field label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.field input,
+.field select,
+.field textarea {
+  height: 42px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field textarea {
+  height: auto;
+  padding: 10px 14px;
+  resize: vertical;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(255, 90, 0, 0.15);
+}
+
+/* ====================================================================
+   5. LOGIN PANEL & AUTHENTICATION CARD
+   Full-page centered authentication view shown when logged out.
+   ==================================================================== */
+.login-wrapper {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 15%, #3b0021 0%, #14000b 100%);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 34px 30px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+  text-align: left;
+}
+
+.login-card h2 {
+  margin: 0 0 6px;
+  font-size: 23px;
+  letter-spacing: -0.01em;
+}
+
+.login-card p {
+  margin: 0 0 22px;
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* ====================================================================
+   6. SIDEBAR NAVIGATION & RESTAURANT BRANDING
+   Left persistent sidebar on desktop; off-canvas slide-out on mobile.
+   ==================================================================== */
+.dash-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.dash-sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: #230114;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  z-index: 100;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dash-sidebar-header {
+  padding: 22px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dash-brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--orange);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  color: #fff;
+}
+
+.dash-brand-tag {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+  display: block;
+  font-weight: 700;
+}
+
+#sidebar-venue-title {
+  font-size: 14px;
+  color: #fff;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 160px;
+}
+
+.dash-sidebar-nav {
+  flex: 1;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+.sidebar-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.sidebar-item.active {
+  background: rgba(255, 216, 20, 0.14);
+  color: #FFD814;
+  font-weight: 600;
+}
+
+.sidebar-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: #FFD814;
+}
+
+.sidebar-icon {
+  font-size: 16px;
+  width: 22px;
+  text-align: center;
+}
+
+.sidebar-badge {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 90, 0, 0.25);
+  color: #ff9153;
+}
+
+.dash-sidebar-footer {
+  padding: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar-user-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+}
+
+.s-avatar {
+  font-size: 18px;
+}
+
+.s-user-detail {
+  font-size: 12px;
+  line-height: 1.25;
+  overflow: hidden;
+}
+
+.s-user-detail strong {
+  display: block;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 150px;
+}
+
+.s-user-detail small {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 11px;
+}
+
+.sidebar-logout-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.7);
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sidebar-logout-btn:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Mobile Sidebar Backdrop */
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
+  z-index: 999;
+}
+
+.sidebar-toggle-btn {
+  display: none;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: background 0.15s;
+}
+
+.sidebar-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* ====================================================================
+   7. TOP APP HEADER & CONTROLS
+   Global top bar showing active restaurant, refresh button, CSV export, and sign out.
+   ==================================================================== */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 28px;
+  color: #fff;
+  background: var(--wine);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+
+.pill {
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.updated {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ====================================================================
+   8. MAIN CONTENT LAYOUT & PAGE ROUTING
+   Full-screen container holding all modular sub-pages.
+   ==================================================================== */
+.dash-content-area {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+main {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 28px 36px 96px;
+  box-sizing: border-box;
+}
+
+/* Sub-page view visibility toggle */
+.dash-page-view {
+  display: none;
+}
+
+.dash-page-view.active {
+  display: block;
+  animation: pageIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--line);
+}
+
+.page-header-row h2 {
+  margin: 0;
+  font-family: Outfit, sans-serif;
+  font-size: 24px;
+  color: var(--wine);
+  letter-spacing: -0.01em;
+}
+
+.page-header-row .page-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* ====================================================================
+   9. OVERVIEW STAT CARDS (METRICS GRID)
+   4-column grid displaying key restaurant loyalty numbers.
+   ==================================================================== */
+.stat-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+@media (max-width: 1200px) {
+  .stat-cards-grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+}
+
+.stat-card {
+  padding: 20px 20px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(59, 0, 33, 0.04);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(59, 0, 33, 0.09);
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #FFD814, #FF5A00);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.stat-card:hover::before {
+  opacity: 1;
+}
+
+.stat-card .s-num {
+  font-family: Outfit, sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #111;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.stat-card .s-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* ====================================================================
+   10. DATA TABLES (Customers, Claims, Rewards)
+   Responsive data tables with clean typography, borders, and hover states.
+   ==================================================================== */
+.table-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 4px 14px rgba(59, 0, 33, 0.04);
+  overflow: hidden;
+  margin-bottom: 26px;
+}
+
+.table-card-header {
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.table-card-header h3 {
+  margin: 0;
+  font-size: 17px;
+  color: var(--wine);
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  text-align: left;
+}
+
+th {
+  padding: 12px 18px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: #fbf9fb;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  vertical-align: middle;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+tbody tr:hover {
+  background: #fffdfc;
+}
+
+/* ====================================================================
+   11. CUSTOMER VISIT ACCORDION / DETAIL VIEW
+   Expandable row showing a specific diner's complete visit history.
+   ==================================================================== */
+tr.open {
+  background: #fff5fb !important;
+}
+
+.arrow {
+  display: inline-block;
+  margin-right: 8px;
+  font-size: 11px;
+  color: var(--muted);
+  transition: transform 0.2s ease;
+}
+
+tr.open .arrow {
+  transform: rotate(180deg);
+  color: var(--pink);
+}
+
+.detail-row td {
+  padding: 0;
+  background: #faf6f9;
+}
+
+.panel {
+  padding: 22px;
+}
+
+.panel h3 {
+  margin: 18px 0 10px;
+  font-size: 14px;
+}
+
+.panel h3:first-child {
+  margin-top: 0;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.fact {
+  padding: 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.fact b {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.fact span {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--wine);
+}
+
+.vrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.vrow:last-child {
+  border-bottom: 0;
+}
+
+.vnum {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #FFD814;
+  color: #111;
+  font-weight: 700;
+  font-size: 11px;
+  display: grid;
+  place-items: center;
+}
+
+/* ====================================================================
+   12. QR STANDEE PREVIEW & ACTION SECTION
+   Billing counter standee graphics, direct customer preview link, and download.
+   ==================================================================== */
+.qr-hero-card {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 32px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 4px 18px rgba(59, 0, 33, 0.05);
+  margin-bottom: 28px;
+  align-items: center;
+}
+
+.standee-preview {
+  background: radial-gradient(circle at 50% 20%, #3b0021 0%, #15000c 100%);
+  border-radius: 18px;
+  padding: 24px 20px;
+  text-align: center;
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.standee-qr-frame {
+  background: #fff;
+  padding: 14px;
+  border-radius: 14px;
+  margin: 16px auto;
+  width: 190px;
+  height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.standee-qr-frame img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.standee-instructions h3 {
+  margin: 0 0 10px;
+  font-size: 22px;
+}
+
+.standee-instructions p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0 0 18px;
+}
+
+/* ====================================================================
+   13. REWARD OFFERS CONFIGURATION ROWS
+   Editor UI for setting up visits, headlines, icons, and customer messages.
+   ==================================================================== */
+.oe-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.oe-row input {
+  height: 40px;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 13px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  outline: none;
+}
+
+.oe-row input:focus {
+  border-color: var(--orange);
+}
+
+.oe-v {
+  width: 5rem;
+}
+
+.oe-i {
+  width: 4.5rem;
+  text-align: center;
+}
+
+.oe-t {
+  flex: 1 1 9rem;
+}
+
+.oe-m {
+  flex: 3 1 14rem;
+}
+
+.oe-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+/* Floating Action Button (FAB) Hidden */
+.fab-wrap {
+  display: none !important;
+}
+
+/* ====================================================================
+   14. MODAL DIALOGS & POPUPS
+   Styled modal cards for "Apply for More Offers" and "Edit Social Links".
+   ==================================================================== */
+dialog {
+  border: 0;
+  border-radius: 18px;
+  padding: 26px 28px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+dialog h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+}
+
+.apply-modal-box {
+  width: 100%;
+  max-width: 480px;
+  background: #fff;
+  border-radius: 18px;
+  padding: 26px 28px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--line);
+}
+
+.apply-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.apply-modal-header h3 {
+  margin: 0;
+  font-size: 20px;
+  color: var(--wine);
+}
+
+.apply-close-btn-x {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+/* Google Reviews listing */
+.rv {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.rv-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.stars {
+  color: #f59e0b;
+}
+
+/* ====================================================================
+   15. RESPONSIVE BREAKPOINTS (Mobile & Tablet)
+   Optimizations for tablets and phones, preventing header multi-line wrap
+   and keeping the stat grid compact.
+   ==================================================================== */
+@media (max-width: 899px) {
+  /* Off-canvas sidebar */
+  .dash-sidebar {
+    position: fixed;
+    left: -280px;
+    top: 0;
+    bottom: 0;
+    width: 280px;
+    z-index: 1000;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 6px 0 30px rgba(0, 0, 0, 0.4);
+  }
+
+  .dash-sidebar.open {
+    transform: translateX(280px);
+  }
+
+  .sidebar-backdrop.open {
+    display: block;
+  }
+
+  .sidebar-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Compact 1-row header */
+  header {
+    padding: 10px 14px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 52px;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  header h1 {
+    font-size: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 190px;
+    margin: 0;
+  }
+
+  .pill {
+    display: none !important;
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .actions .updated {
+    display: none !important;
+  }
+
+  .actions .btn {
+    padding: 6px 11px;
+    font-size: 12px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+
+  main {
+    padding: 14px 12px 48px;
+  }
+
+  /* Compact 2x2 stat cards */
+  .stat-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .stat-card {
+    padding: 14px 12px;
+    border-radius: 12px;
+  }
+
+  .stat-card .s-num {
+    font-size: 24px;
+  }
+
+  .stat-card .s-label {
+    font-size: 11.5px;
+    margin-top: 3px;
+    line-height: 1.25;
+  }
+
+  .qr-hero-card {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  header h1 {
+    max-width: 140px;
+    font-size: 14px;
+  }
+
+  #csv-export-link {
+    display: none;
+  }
+
+  .stat-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .stat-card {
+    padding: 11px 10px;
+  }
+
+  .stat-card .s-num {
+    font-size: 21px;
+  }
+
+  .stat-card .s-label {
+    font-size: 11px;
+  }
+
+  .page-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+  }
+
+  .page-header-row h2 {
+    font-size: 18px;
+  }
+
+  .page-header-row .page-eyebrow {
+    font-size: 10px;
+  }
+}

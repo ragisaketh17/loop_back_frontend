@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Restaurant Dashboard | Loop Back</title>
+
+  <!-- Google Fonts: Outfit & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- ================================================================
+       EXTERNAL STYLESHEET FOR RESTAURANT DASHBOARD
+       Separated into dashboard.css with comprehensive section comments.
+       ================================================================ -->
+  <link rel="stylesheet" href="/restaurant/dashboard.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+  <!-- ================================================================
+       SECTION 1: RESTAURANT LOGIN SCREEN (Shown when logged out)
+       ================================================================ -->
+  <section id="login-panel" class="login-wrapper">
+    <div class="login-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="display:grid;place-items:center;width:32px;height:32px;background:#FFD814;color:#111;border-radius:8px;font-size:16px;font-weight:800;">↺</span>
+          <strong style="font-size:14px;color:var(--wine);letter-spacing:0.04em;">LOOP BACK</strong>
+        </div>
+        <span style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;background:#f4eff3;padding:4px 10px;border-radius:20px;">Restaurant Portal</span>
+      </div>
+      <h2>🍽️ Restaurant Dashboard</h2>
+      <p>Sign in with your venue credentials to manage your billing QR code, customer visits, and claims.</p>
+      <form id="login-form">
+        <div class="field"><label for="username">Restaurant Email / Username</label>
+          <input id="username" type="text" placeholder="owner@restaurant.com or admin" autocomplete="username" required autofocus>
+        </div>
+        <div class="field"><label for="password">Password</label>
+          <input id="password" type="password" placeholder="••••••••" autocomplete="current-password" required>
+        </div>
+        <div id="login-error" class="err" role="alert" style="margin-bottom:12px"></div>
+        <button class="btn" id="login-submit" type="submit" style="width:100%;height:44px;font-size:15px">Sign in</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       SECTION 2: MAIN DASHBOARD APPLICATION SHELL
+       ================================================================ -->
+  <div id="dashboard" hidden class="dash-layout">
+
+    <!-- 2A. LEFT SIDEBAR NAVIGATION -->
+    <aside class="dash-sidebar" id="dashSidebar">
+      <div class="dash-sidebar-header">
+        <div class="dash-brand-icon">↺</div>
+        <div>
+          <span class="dash-brand-tag">Loop Back Loyalty</span>
+          <strong id="sidebar-venue-title">Restaurant</strong>
+        </div>
+      </div>
+
+      <nav class="dash-sidebar-nav" aria-label="Restaurant Dashboard Navigation">
+        <!-- Tab 1: Overview -->
+        <a href="javascript:void(0)" class="sidebar-item active" data-page="page-overview">
+          <span class="sidebar-icon">📊</span>
+          <span>Overview & Stats</span>
+        </a>
+        <!-- Tab 2: Standee QR -->
+        <a href="javascript:void(0)" class="sidebar-item" data-page="page-qr">
+          <span class="sidebar-icon">📱</span>
+          <span>Billing QR Standee</span>
+        </a>
+        <!-- Tab 3: Reward Offers -->
+        <a href="javascript:void(0)" class="sidebar-item" data-page="page-offers">
+          <span class="sidebar-icon">🎁</span>
+          <span>Reward Offers</span>
+          <span class="sidebar-badge" id="side-offers-badge">4 Max</span>
+        </a>
+        <!-- Tab 4: Customers -->
+        <a href="javascript:void(0)" class="sidebar-item" data-page="page-customers">
+          <span class="sidebar-icon">👥</span>
+          <span>Customers</span>
+        </a>
+        <!-- Tab 5: Recent Claims -->
+        <a href="javascript:void(0)" class="sidebar-item" data-page="page-claims">
+          <span class="sidebar-icon">📜</span>
+          <span>Recent Claims</span>
+        </a>
+        <!-- Tab 6: Google Reviews -->
+        <a href="javascript:void(0)" class="sidebar-item" data-page="page-reviews">
+          <span class="sidebar-icon">⭐</span>
+          <span>Google Reviews</span>
+        </a>
+        <!-- Tab 7: Customer Page & Banners (Full-screen management) -->
+        <a href="javascript:void(0)" class="sidebar-item" data-page="page-branding">
+          <span class="sidebar-icon">🎨</span>
+          <span>Customer Page & Banners</span>
+        </a>
+        <!-- Tab 8: Restaurant Profile -->
+        <a href="javascript:void(0)" class="sidebar-item" data-page="page-profile" id="sidebar-profile-nav-btn">
+          <span class="sidebar-icon">👤</span>
+          <span>Restaurant Profile</span>
+        </a>
+      </nav>
+
+      <div class="dash-sidebar-footer">
+        <!-- Restaurant Profile Details (Cover Image, Logo, Name & Owner) -->
+        <div class="sidebar-restaurant-profile" id="sidebar-restaurant-card" style="cursor:pointer;" title="Click to view & edit restaurant profile">
+          <div class="sidebar-cover-wrap" id="sidebar-cover-wrap">
+            <img id="sidebar-cover-img" src="" alt="Cover Image" style="display:none;width:100%;height:60px;object-fit:cover;border-radius:8px 8px 0 0;">
+            <div id="sidebar-cover-fallback" style="height:44px;background:linear-gradient(135deg, rgba(255,216,20,0.2), rgba(255,255,255,0.05));border-radius:8px 8px 0 0;"></div>
+          </div>
+          <div class="sidebar-profile-body" style="padding:10px;background:rgba(255,255,255,0.06);border-radius:0 0 8px 8px;border:1px solid rgba(255,255,255,0.08);border-top:none;">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+              <div class="sidebar-logo-avatar" style="width:36px;height:36px;border-radius:50%;background:#FFD814;color:#1c1921;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;overflow:hidden;border:2px solid #fff;flex-shrink:0;">
+                <img id="sidebar-logo-img" src="" alt="Logo" style="display:none;width:100%;height:100%;object-fit:cover;">
+                <span id="sidebar-logo-initial">🍽️</span>
+              </div>
+              <div style="min-width:0;flex:1;">
+                <strong id="sidebar-venue-name" style="font-size:12.5px;color:#fff;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Restaurant</strong>
+                <small id="sidebar-owner-name" style="font-size:11px;color:#FFD814;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Owner: Manager</small>
+              </div>
+            </div>
+            <div style="font-size:10.5px;color:rgba(255,255,255,0.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="sidebar-email-text">
+              email@example.com
+            </div>
+            <div style="font-size:10px;color:#FFD814;margin-top:4px;display:flex;align-items:center;gap:4px;">
+              <span>✎ Click to view & edit profile</span>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="sidebar-logout-btn" id="sidebar-logout-btn" style="margin-top:10px;">Sign out</button>
+      </div>
+    </aside>
+
+    <!-- Backdrop overlay for mobile drawer -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- 2B. MAIN CONTENT AREA -->
+    <div class="dash-content-area" id="dashContentArea">
+      
+      <!-- Top Navigation Header -->
+      <header>
+        <div class="header-left">
+          <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle Navigation Menu">☰</button>
+          <h1 id="header-title">🍽️ Restaurant Dashboard</h1>
+          <select id="restaurant-switcher" style="display:none;background:#fff;color:var(--wine);font-weight:600;padding:6px 12px;border-radius:8px;border:none;font-size:13px;cursor:pointer;outline:none;" title="Switch Restaurant View"></select>
+          <span class="pill" id="admin-user-display"></span>
+        </div>
+        <div class="actions">
+          <span id="updated" class="updated"></span>
+          <button class="btn light" id="refresh" type="button" title="Refresh Data">🔄 Refresh</button>
+          <button class="btn" id="logout" type="button">Sign out</button>
+        </div>
+      </header>
+
+      <main>
+        <!-- ==============================================================
+             PAGE VIEW 1: OVERVIEW & STATS
+             ============================================================== -->
+        <div class="dash-page-view active" id="page-overview">
+          <div class="page-header-row">
+            <div>
+              <span class="page-eyebrow">Loop Back Dashboard</span>
+              <h2>📊 Overview & Stats</h2>
+            </div>
+          </div>
+
+          <!-- Dynamic 4-Column Stat Cards -->
+          <div class="stat-cards-grid" id="cards"></div>
+
+          <!-- Rewards Unlocked Overview Table -->
+          <div class="table-card">
+            <div class="table-card-header">
+              <h3>Rewards Overview</h3>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Reward</th>
+                    <th>Required visits</th>
+                    <th>Unlocked by</th>
+                    <th>Claimed</th>
+                    <th>Pending claim</th>
+                  </tr>
+                </thead>
+                <tbody id="offers-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==============================================================
+             PAGE VIEW 2: BILLING QR STANDEE
+             ============================================================== -->
+        <div class="dash-page-view" id="page-qr">
+          <div class="page-header-row">
+            <div>
+              <span class="page-eyebrow">Billing Counter QR Standee</span>
+              <h2 id="qr-section-title">Billing QR Standee</h2>
+            </div>
+          </div>
+
+          <div class="qr-hero-card">
+            <div class="standee-preview">
+              <span style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#FFD814;">Billing Counter Standee</span>
+              <h4 id="qr-standee-venue-name" style="margin:4px 0 12px;font-size:15px;color:#fff;">VENUE NAME</h4>
+              <div class="standee-qr-frame">
+                <img id="counter-qr-image" src="" alt="Billing Counter QR Code">
+              </div>
+              <p style="font-size:11px;color:rgba(255,255,255,0.7);margin:0;">Scan with Phone Camera to Log Visit & Redeem Perks</p>
+            </div>
+
+            <div class="standee-instructions">
+              <h3>Print & Place at the Billing Counter</h3>
+              <p>When diners finish eating and approach the cashier to pay their bill, ask them to scan this QR code with their smartphone camera. No app download is required.</p>
+              
+              <div style="background:#f4eff3;border-radius:12px;padding:14px;margin-bottom:16px;">
+                <span style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px;">Unique Customer Scan Link</span>
+                <code id="counter-url-text" style="font-size:12.5px;color:var(--wine);word-break:break-all;">Loading...</code>
+              </div>
+
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <a id="btn-download-qr" class="btn" href="" download="counter-qr.png">
+                  <span>📥 Download QR Standee Image</span>
+                </a>
+                <button type="button" class="btn light" id="btn-copy-link">
+                  <span>📋 Copy Link</span>
+                </button>
+                <a id="btn-preview-scan" class="btn light" href="#" target="_blank">
+                  <span>📱 Preview Customer Scan ↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==============================================================
+             PAGE VIEW 3: REWARD OFFERS CONFIGURATION
+             ============================================================== -->
+        <div class="dash-page-view" id="page-offers">
+          <div class="page-header-row">
+            <div>
+              <span class="page-eyebrow">Customer Loyalty Tiers</span>
+              <h2>🎁 Reward Offers</h2>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;">
+              <span style="font-size:12.5px;font-weight:600;color:var(--muted);background:#fff;border:1px solid var(--line);padding:6px 12px;border-radius:20px;">
+                Plan Limit: <strong id="current-offers-count" style="color:var(--wine);">0</strong> / <strong id="max-offers-limit" style="color:var(--wine);">4</strong> Offers
+              </span>
+              <button type="button" class="btn light" id="btn-apply-more-offers" style="border:1.5px solid #FFD814;background:#fffdf0;font-size:12.5px;">
+                ⭐ Apply for More Offers
+              </button>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <div class="table-card-header">
+              <h3>Edit Reward Offers</h3>
+            </div>
+            <div style="padding:20px;">
+              <p class="muted" style="font-size:13px;margin:0 0 16px;">
+                Set up to <strong id="max-offers-limit-text">4</strong> rewards for your diners. Enter visit thresholds in ascending order.
+              </p>
+              <div id="oe-list"></div>
+              <div id="oe-msg" class="err" role="status" style="margin-top:10px;"></div>
+              <div class="oe-actions">
+                <button class="btn light" id="oe-add" type="button" style="border:1px solid var(--line);">+ Add another offer</button>
+                <button class="btn" id="oe-save" type="button">Save offers</button>
+                <button class="btn light" id="oe-reset" type="button" style="border:1px solid var(--line);margin-left:auto;">Reset to defaults</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==============================================================
+             PAGE VIEW 4: CUSTOMERS DIRECTORY
+             ============================================================== -->
+        <div class="dash-page-view" id="page-customers">
+          <div class="page-header-row">
+            <div>
+              <span class="page-eyebrow">Diner Directory</span>
+              <h2>👥 Customers</h2>
+            </div>
+            <div style="display:flex;gap:10px;">
+              <input id="search" type="search" placeholder="Search by diner email..." style="height:38px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);font:inherit;font-size:13px;outline:none;min-width:240px;">
+            </div>
+          </div>
+
+          <div class="table-card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Customer Email</th>
+                    <th>Total visits</th>
+                    <th>Claimed</th>
+                    <th>Last visit</th>
+                    <th>First joined</th>
+                  </tr>
+                </thead>
+                <tbody id="customers-body"></tbody>
+              </table>
+              <div id="customers-empty" class="muted" style="padding:24px;text-align:center;" hidden>No customers matching your search.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==============================================================
+             PAGE VIEW 5: RECENT CLAIMS
+             ============================================================== -->
+        <div class="dash-page-view" id="page-claims">
+          <div class="page-header-row">
+            <div>
+              <span class="page-eyebrow">Voucher Redemption Log</span>
+              <h2>📜 Recent Claims</h2>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Customer</th>
+                    <th>Reward</th>
+                    <th>Claimed at</th>
+                  </tr>
+                </thead>
+                <tbody id="claims-body"></tbody>
+              </table>
+              <div id="claims-empty" class="muted" style="padding:24px;text-align:center;" hidden>No rewards have been claimed yet.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==============================================================
+             PAGE VIEW 6: GOOGLE REVIEWS
+             ============================================================== -->
+        <div class="dash-page-view" id="page-reviews">
+          <div class="page-header-row">
+            <div>
+              <span class="page-eyebrow">Online Reputation</span>
+              <h2>⭐ Google Reviews</h2>
+            </div>
+            <button class="btn light" id="g-refresh" type="button">Refresh reviews</button>
+          </div>
+
+          <div class="table-card">
+            <div style="padding:22px;">
+              <div id="g-summary" style="font-size:15px;margin-bottom:18px;"></div>
+              <div id="g-list"></div>
+              <p id="g-empty" class="muted" hidden style="margin:0;"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==============================================================
+             PAGE VIEW 7: CUSTOMER PAGE & BANNERS (FULL SCREEN MANAGEMENT)
+             ============================================================== -->
+        <div class="dash-page-view" id="page-branding">
+          <div class="page-header-row">
+            <div>
+              <span class="page-eyebrow">Customer Experience & Visuals</span>
+              <h2>🎨 Customer Page & Banners Management</h2>
+            </div>
+            <div style="display:flex;gap:10px;">
+              <a class="btn light" id="branding-preview-btn" href="/customer" target="_blank" style="display:inline-flex;align-items:center;gap:6px;">
+                <span>📱 Live Customer View ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1.2fr 0.8fr;gap:20px;align-items:start;">
+            <!-- Form Card -->
+            <div class="table-card" style="padding:24px;">
+              <form id="branding-form">
+                <h3 style="margin:0 0 8px;font-size:16px;">1. Customer Scan Page Banners & Images</h3>
+                <p class="muted" style="font-size:12.5px;margin:0 0 18px;">Customize the logo, top hero cover, and titles customers see when they scan your billing QR code.</p>
+
+                <!-- Restaurant Logo -->
+                <div class="field">
+                  <label>Restaurant Logo</label>
+                  <div style="display:flex;gap:12px;align-items:center;">
+                    <div style="width:48px;height:48px;border-radius:50%;background:#FFD814;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #ddd;flex-shrink:0;">
+                      <img id="branding-logo-preview" src="" alt="Logo" style="display:none;width:100%;height:100%;object-fit:cover;">
+                      <span id="branding-logo-fallback" style="font-size:20px;">🍽️</span>
+                    </div>
+                    <div style="flex:1;">
+                      <input type="file" id="branding-logo-file" accept="image/*" style="font-size:12px;margin-bottom:4px;">
+                      <input type="text" id="branding-logo-url" placeholder="Or paste logo image URL (https://...)">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Cover Image / Banner -->
+                <div class="field" style="margin-top:16px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                    <label style="margin:0;">Hero Cover Image / Ad Banner</label>
+                    <button type="button" id="branding-remove-banner-btn" style="background:none;border:none;color:#ef4444;font-size:11.5px;font-weight:700;cursor:pointer;padding:2px 6px;">
+                      🗑️ Remove Banner
+                    </button>
+                  </div>
+                  <div style="margin-bottom:8px;">
+                    <div id="branding-cover-preview-box" style="width:100%;height:120px;border-radius:10px;background:#f8fafc;border:1.5px dashed #cbd5e1;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;">
+                      <img id="branding-cover-preview" src="" alt="Banner Preview" style="display:none;width:100%;height:100%;object-fit:cover;">
+                      <span id="branding-cover-placeholder" style="font-size:13px;color:#94a3b8;">No banner image uploaded yet</span>
+                    </div>
+                  </div>
+                  <input type="file" id="branding-cover-file" accept="image/*" style="font-size:12px;margin-bottom:4px;">
+                  <input type="text" id="branding-cover-url" placeholder="Or paste cover image URL (https://...)">
+                </div>
+
+                <!-- Banner Title & Subtitle -->
+                <div class="field" style="margin-top:16px;">
+                  <label for="branding-title">Customer Page Headline</label>
+                  <input id="branding-title" type="text" placeholder="e.g. BOMBAY CHAAT BHANDAR">
+                  <small class="muted">Large bold banner title at the top of the scan page.</small>
+                </div>
+
+                <div class="field" style="margin-top:12px;">
+                  <label for="branding-subtitle">Banner Subtitle / Tagline</label>
+                  <input id="branding-subtitle" type="text" placeholder="e.g. Scan · Visit · Win">
+                  <small class="muted">Shown right below your restaurant title.</small>
+                </div>
+
+                <hr style="margin:22px 0;border:none;border-top:1px solid var(--line);">
+
+                <h3 style="margin:0 0 8px;font-size:16px;">2. Social Media & Review Links</h3>
+                <p class="muted" style="font-size:12.5px;margin:0 0 16px;">These appear as tap-friendly icons at the bottom of your customer loyalty pass.</p>
+
+                <div class="field">
+                  <label for="branding-insta">Instagram Profile URL</label>
+                  <input id="branding-insta" type="url" placeholder="https://instagram.com/your-restaurant">
+                </div>
+
+                <div class="field">
+                  <label for="branding-fb">Facebook Page URL</label>
+                  <input id="branding-fb" type="url" placeholder="https://facebook.com/your-restaurant">
+                </div>
+
+                <div class="field">
+                  <label for="branding-google">Google Review Link</label>
+                  <input id="branding-google" type="url" placeholder="https://g.page/r/your-place/review">
+                  <small class="muted">Encourages diners to leave 5-star ratings on Google Maps.</small>
+                </div>
+
+                <div id="branding-msg" class="err" role="status" style="margin:14px 0 6px;"></div>
+
+                <div style="margin-top:20px;display:flex;gap:10px;">
+                  <button class="btn" id="branding-save-btn" type="submit" style="padding:12px 24px;font-size:14px;">
+                    💾 Save Customer Page & Banners
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Live Mockup Card -->
+            <div class="table-card" style="padding:20px;background:#280016;color:#fff;border-radius:16px;">
+              <h4 style="margin:0 0 12px;font-size:14px;color:#FFD814;text-transform:uppercase;letter-spacing:0.05em;">Live Customer View Preview</h4>
+              <div style="border:2px solid rgba(255,255,255,0.15);border-radius:14px;overflow:hidden;background:#35001d;box-shadow:0 8px 30px rgba(0,0,0,0.5);">
+                <div style="height:110px;position:relative;background:#4a0028;overflow:hidden;display:flex;align-items:center;justify-content:center;">
+                  <img id="mockup-banner-img" src="" alt="Mockup Banner" style="display:none;width:100%;height:100%;object-fit:cover;">
+                  <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(53,0,29,0.85) 100%);"></div>
+                  <div style="position:relative;z-index:2;text-align:center;padding:10px;">
+                    <span style="font-size:10px;font-weight:700;color:#ffd60a;letter-spacing:1px;display:block;">↻ LOOPBACK</span>
+                    <strong id="mockup-banner-title" style="font-size:17px;color:#ffd60a;display:block;font-family:Impact,sans-serif;letter-spacing:0.5px;text-transform:uppercase;">RESTAURANT NAME</strong>
+                    <span id="mockup-banner-sub" style="font-size:11px;color:#fff;opacity:0.9;">Scan · Visit · Win</span>
+                  </div>
+                </div>
+                <div style="padding:14px;background:#fff;color:#111;">
+                  <div style="display:flex;gap:8px;margin-bottom:12px;">
+                    <div style="flex:1;background:#e91e63;color:#fff;border-radius:8px;padding:8px;text-align:center;font-size:11px;font-weight:700;">Get 5% OFF</div>
+                    <div style="flex:1;background:#e91e63;color:#fff;border-radius:8px;padding:8px;text-align:center;font-size:11px;font-weight:700;">Get 10% OFF</div>
+                    <div style="flex:1;background:#e91e63;color:#fff;border-radius:8px;padding:8px;text-align:center;font-size:11px;font-weight:700;">Free Gift</div>
+                  </div>
+                  <div style="text-align:center;font-size:12px;color:#555;padding:8px;background:#f8f9fa;border-radius:8px;">
+                    <strong>Visit Rewards Timeline</strong>
+                    <div style="display:flex;justify-content:space-around;margin-top:6px;font-size:11px;">
+                      <span>✓ 1 visit</span>
+                      <span>✓ 3 visits</span>
+                      <span>% 5 visits</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div style="margin-top:14px;text-align:center;">
+                <small style="color:rgba(255,255,255,0.7);font-size:11.5px;">This is exactly what diners see on their phones when scanning your counter QR code.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==============================================================
+             PAGE VIEW 8: RESTAURANT PROFILE & DETAILS
+             ============================================================== -->
+        <div class="dash-page-view" id="page-profile">
+          <div class="page-header-row">
+            <div>
+              <span class="page-eyebrow">Account & Venue Identity</span>
+              <h2>👤 Restaurant Profile</h2>
+            </div>
+            <div style="display:flex;gap:10px;">
+              <span class="badge" id="prof-badge-status" style="background:#059669;color:#fff;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;">Active Venue</span>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1.2fr 0.8fr;gap:20px;align-items:start;">
+            <!-- Left: Editable Profile Form -->
+            <div class="table-card" style="padding:24px;">
+              <form id="restaurant-profile-form">
+                <h3 style="margin:0 0 6px;font-size:16px;">Restaurant Information</h3>
+                <p class="muted" style="font-size:12.5px;margin:0 0 18px;">Update your restaurant name, contact information, hours, and dashboard login password.</p>
+
+                <div class="field">
+                  <label for="prof-business-name">Restaurant / Business Name *</label>
+                  <input id="prof-business-name" type="text" required placeholder="e.g. Bombay Chaat Bhandar">
+                </div>
+
+                <div class="field" style="margin-top:14px;">
+                  <label for="prof-owner-name">Owner / Manager Name *</label>
+                  <input id="prof-owner-name" type="text" required placeholder="e.g. Ramesh Kumar">
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;">
+                  <div class="field">
+                    <label for="prof-email">Contact / Login Email *</label>
+                    <input id="prof-email" type="email" required placeholder="owner@restaurant.com">
+                  </div>
+                  <div class="field">
+                    <label for="prof-phone">Phone Number</label>
+                    <input id="prof-phone" type="tel" placeholder="+91 98765 43210">
+                  </div>
+                </div>
+
+                <div class="field" style="margin-top:14px;">
+                  <label for="prof-address">Physical Address</label>
+                  <input id="prof-address" type="text" placeholder="Shop 12, Food Street, City Center">
+                </div>
+
+                <div class="field" style="margin-top:14px;">
+                  <label for="prof-opening-hours">Opening Hours</label>
+                  <input id="prof-opening-hours" type="text" placeholder="e.g. 11:00 AM - 11:00 PM (Daily)">
+                </div>
+
+                <div class="field" style="margin-top:14px;">
+                  <label for="prof-password">Change Password (leave blank to keep current)</label>
+                  <input id="prof-password" type="password" placeholder="Enter new password (min 4 chars)">
+                  <small class="muted">Used when logging into the restaurant dashboard.</small>
+                </div>
+
+                <div id="prof-msg" class="err" role="status" style="margin:14px 0 6px;"></div>
+
+                <div style="margin-top:20px;display:flex;gap:10px;">
+                  <button class="btn" id="prof-save-btn" type="submit" style="padding:12px 24px;font-size:14px;">
+                    💾 Save Profile Changes
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Right: Identity Preview & Standee Summary Card -->
+            <div>
+              <div class="table-card" style="padding:20px;text-align:center;">
+                <div style="width:100%;height:110px;border-radius:10px;background:#3b0021;position:relative;overflow:hidden;margin-bottom:30px;">
+                  <img id="prof-card-cover" src="" alt="Cover" style="display:none;width:100%;height:100%;object-fit:cover;">
+                  <div id="prof-card-cover-fallback" style="width:100%;height:100%;background:linear-gradient(135deg, #3b0021, #d81b9b);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;">Loop Back Partner</div>
+                  <button type="button" id="prof-change-banner-btn" style="position:absolute;top:8px;right:8px;background:rgba(0,0,0,0.65);color:#fff;border:1px solid rgba(255,255,255,0.4);padding:4px 10px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;backdrop-filter:blur(4px);display:flex;align-items:center;gap:4px;">
+                    <span>🖼️ Change Banner</span>
+                  </button>
+                  <div style="position:absolute;bottom:-25px;left:50%;transform:translateX(-50%);width:54px;height:54px;border-radius:50%;background:#FFD814;border:3px solid #fff;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,0.15);">
+                    <img id="prof-card-logo" src="" alt="Logo" style="display:none;width:100%;height:100%;object-fit:cover;">
+                    <span id="prof-card-logo-fallback" style="font-size:24px;">🍽️</span>
+                  </div>
+                </div>
+
+                <h3 id="prof-card-name" style="margin:0 0 4px;font-size:16px;">Restaurant</h3>
+                <p id="prof-card-owner" class="muted" style="margin:0 0 14px;font-size:12.5px;">Owner: Manager</p>
+
+                <div style="background:#f8fafc;border-radius:10px;padding:12px;text-align:left;font-size:12px;margin-bottom:16px;border:1px solid #e2e8f0;">
+                  <div style="margin-bottom:8px;">
+                    <span style="color:#64748b;display:block;font-size:11px;font-weight:700;text-transform:uppercase;">Customer Scan Link</span>
+                    <input id="prof-card-scan-url" type="text" readonly style="width:100%;font-size:11.5px;padding:6px 8px;border-radius:6px;border:1px solid #cbd5e1;background:#fff;margin-top:4px;" value="">
+                  </div>
+                  <div style="display:flex;justify-content:space-between;padding-top:6px;border-top:1px solid #e2e8f0;">
+                    <span style="color:#64748b;">Venue ID:</span>
+                    <strong id="prof-card-id">#1</strong>
+                  </div>
+                </div>
+
+                <button type="button" class="btn light btn-block" id="prof-change-banner-link-btn" style="padding:10px;font-size:13px;margin-bottom:8px;">
+                  🖼️ Change Banner &rarr;
+                </button>
+                <button type="button" class="btn light btn-block" id="prof-manage-branding-btn" style="padding:10px;font-size:13px;">
+                  🎨 Edit Customer Page &amp; Banners &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+
+    <!-- Hidden form fallback for legacy scripts if needed -->
+    <form id="links-form" style="display:none;"></form>
+
+    <!-- ==============================================================
+         MODAL 1: APPLY FOR MORE OFFERS DIALOG
+         ============================================================== -->
+    <dialog id="apply-more-offers-modal" style="padding:0;background:none;border:none;">
+      <div class="apply-modal-box">
+        <div class="apply-modal-header">
+          <h3>Apply for More Reward Offers</h3>
+          <button type="button" class="apply-close-btn-x" id="apply-close-x">&times;</button>
+        </div>
+        <p style="font-size:13px;color:var(--muted);margin:0 0 16px;">
+          Standard venues can configure up to 4 reward tiers. If your dining concept requires additional loyalty milestones, request an increase below.
+        </p>
+
+        <form id="apply-offers-form">
+          <div class="field">
+            <label for="apply-current-limit-val">Current Active Limit</label>
+            <input type="text" id="apply-current-limit-val" value="4 offers" readonly style="background:#f4eff3;color:var(--muted);">
+          </div>
+
+          <div class="field">
+            <label for="apply-requested-limit">Requested New Offer Limit</label>
+            <select id="apply-requested-limit" required>
+              <option value="6">6 Offers (Special Tier)</option>
+              <option value="8">8 Offers (Premium Restaurant)</option>
+              <option value="10">10 Offers (Enterprise / Multi-course)</option>
+              <option value="12">12 Offers (Maximum)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="apply-reason">Reason for Request</label>
+            <textarea id="apply-reason" rows="3" placeholder="Briefly explain your reward structure (e.g. VIP dining tiers, seasonal items)..." required></textarea>
+          </div>
+
+          <div id="apply-offers-msg" class="err" role="status" style="margin-bottom:10px;"></div>
+
+          <div style="display:flex;gap:10px;justify-content:flex-end;">
+            <button type="button" class="btn light" id="apply-close-btn">Cancel</button>
+            <button type="submit" class="btn" id="apply-submit-btn">Submit Application</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <!-- ==============================================================
+         MODAL 2: EDIT CUSTOMER PAGE SOCIAL LINKS DIALOG
+         ============================================================== -->
+    <dialog id="edit-dlg">
+      <form id="links-form" method="dialog">
+        <h3>Customer Page Links</h3>
+        <p class="muted" style="font-size:13px;margin:0 0 16px">
+          These links appear as icons at the bottom of the customer loyalty web app.
+        </p>
+        <div class="field"><label for="l-insta">Instagram profile URL</label>
+          <input id="l-insta" type="url" placeholder="https://instagram.com/your-restaurant">
+        </div>
+        <div class="field"><label for="l-fb">Facebook page URL</label>
+          <input id="l-fb" type="url" placeholder="https://facebook.com/your-restaurant">
+        </div>
+        <div class="field"><label for="l-google">Google Review link</label>
+          <input id="l-google" type="url" placeholder="https://g.page/r/your-restaurant/review">
+        </div>
+        <p class="muted" style="font-size:12px;margin:0 0 10px">Leave a box empty to hide that icon.</p>
+        <div id="links-msg" class="err" role="status"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" id="links-save" type="submit">Save links</button>
+          <button class="btn light" id="edit-cancel" type="button" style="border:1px solid var(--line)">Close</button>
+        </div>
+      </form>
+    </dialog>
+  </div>
+
+  <!-- ================================================================
+       EXTERNAL JAVASCRIPT CONTROLLER FOR RESTAURANT DASHBOARD
+       Separated into dashboard.js with comprehensive section comments.
+       ================================================================ -->
+  <script src="/restaurant/dashboard.js"></script>
+</body>
+
+</html>

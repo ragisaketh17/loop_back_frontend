@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Platform Settings | Loop Back Admin</title>
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body data-page="settings">
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="../dashboard.html">
+      <span class="brand-mark">LB</span>
+      <span>LOOP BACK</span>
+    </a>
+    <div class="sidebar-label">WORKSPACE</div>
+    <nav id="adminNav"></nav>
+    <div class="sidebar-bottom">
+      <button class="nav-link logout-btn" id="logoutBtn">↪ <span>Sign out</span></button>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+      <div>
+        <span class="eyebrow">LOOP BACK / SYSTEM</span>
+        <h1>Platform Settings</h1>
+      </div>
+      <div class="topbar-right">
+        <span class="status-dot">Live Database Connected</span>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="welcome-row">
+        <div>
+          <h2>Platform Configuration</h2>
+          <p class="muted">Live settings stored in the MySQL database affecting platform rules, branding, and registration logic.</p>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+        <div class="settings-card" style="grid-column: 1 / -1;">
+          <h3>General Configuration</h3>
+          <p class="muted" style="margin-bottom:20px;">Update global platform identity and support contact details.</p>
+
+          <form id="platformSettingsForm">
+            <div class="admin-form-group">
+              <label>Platform Title</label>
+              <input type="text" name="platform_name" required placeholder="Loop Back Loyalty">
+              <small class="muted">Shown across customer app headers and system notifications.</small>
+            </div>
+
+            <div class="admin-form-group">
+              <label>Official Support Email</label>
+              <input type="email" name="support_email" required placeholder="support@loopbackloyalty.com">
+              <small class="muted">Displayed on landing page footer and inquiries.</small>
+            </div>
+
+            <div class="settings-row">
+              <div class="admin-form-group" style="grid-column: 1 / -1;">
+                <label>Auto-Approve Restaurants</label>
+                <select name="auto_approve_venues">
+                  <option value="true">Enable Auto-Activation</option>
+                  <option value="false">Require Super Admin Manual Review</option>
+                </select>
+                <small class="muted">Determines if registrations start as active or pending.</small>
+              </div>
+            </div>
+
+            <div style="margin-top:24px;">
+              <button type="submit" class="btn btn-primary">Save Platform Settings</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- My Admin Account -->
+      <div class="settings-grid" style="margin-top:0;">
+        <div class="settings-card" style="border-top:3px solid var(--yellow);grid-column:1/-1;">
+          <h3>🔐 My Admin Account</h3>
+          <p class="muted" style="margin-bottom:20px;">Update your Super Admin display name or change your login password. Current password is always required to save changes.</p>
+
+          <form id="adminProfileForm">
+            <div class="settings-row">
+              <div class="admin-form-group">
+                <label>Super Admin Username / Email</label>
+                <input type="email" id="adminEmailInput" name="email" required placeholder="admin@loopback.com" autocomplete="username">
+                <small class="muted">Primary email / username used to sign in.</small>
+              </div>
+              <div class="admin-form-group">
+                <label>Display Name</label>
+                <input type="text" id="adminNameInput" name="name" placeholder="e.g. LoopBack Admin" autocomplete="name">
+                <small class="muted">Shown in the topbar, sidebar, and audit logs.</small>
+              </div>
+            </div>
+
+            <div class="admin-form-group" style="max-width:540px;">
+              <label>Current Password <span style="color:#e53e3e;">*</span></label>
+              <input type="password" name="currentPassword" required placeholder="Enter your current password" autocomplete="current-password">
+              <small class="muted">Required to verify your identity before saving any changes.</small>
+            </div>
+
+            <div class="settings-row">
+              <div class="admin-form-group">
+                <label>New Password <span style="font-weight:400;color:#888;">(leave blank to keep unchanged)</span></label>
+                <input type="password" name="newPassword" placeholder="Minimum 6 characters" autocomplete="new-password" minlength="6">
+              </div>
+              <div class="admin-form-group">
+                <label>Confirm New Password</label>
+                <input type="password" name="confirmPassword" placeholder="Re-enter new password" autocomplete="new-password">
+              </div>
+            </div>
+
+            <div id="profileMsg" style="display:none;padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:12px;"></div>
+
+            <div style="margin-top:16px;">
+              <button type="submit" class="btn btn-primary" id="profileSaveBtn">Update Account</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <footer class="footer">© <span class="year"></span> Loop Back. Super Admin workspace.</footer>
+    </section>
+  </main>
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/common.js"></script>
+<script src="../js/pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,1545 @@
+/* ==========================================================================
+   LOOP BACK — CUSTOMER WEB APP STYLESHEET
+   Matching Specification:
+   - Home Page (Visited restaurants & visit history)
+   - Rewards (Claimable rewards & distance to next milestone)
+   - Explore (Other restaurants on Loop Back to discover)
+   - Ads (Super Admin sponsored banners)
+   ========================================================================== */
+
+:root {
+    --color-yellow: #FFD814;
+    --color-yellow-hover: #F0C800;
+    --color-yellow-soft: #FFF9CC;
+
+    --color-black: #111111;
+    --color-body: #1A1A1A;
+    --color-muted: #66666E;
+    --color-light: #9494A0;
+
+    --bg-page: #EEEEF2;
+    --bg-app: #FFFFFF;
+    --bg-subtle: #F6F6F9;
+
+    --color-mint: #D6F5E8;
+    --color-mint-text: #0E7048;
+    --color-peach: #FFE5DF;
+    --color-peach-text: #A73822;
+
+    --border-light: #EBEBEF;
+
+    --radius-xs: 8px;
+    --radius-sm: 14px;
+    --radius-md: 20px;
+    --radius-lg: 26px;
+    --radius-xl: 36px;
+    --radius-full: 9999px;
+
+    --shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.05);
+    --shadow-card: 0 12px 32px -8px rgba(0, 0, 0, 0.12);
+    --shadow-yellow: 0 10px 24px -6px rgba(255, 216, 20, 0.45);
+
+    --ease-fast: 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-smooth: 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #0f172a;
+    color: var(--color-body);
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.45;
+    font-weight: 500;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+.app-layout {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 420px;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0 auto;
+    padding: 0;
+    background: var(--bg-app);
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.45);
+    position: relative;
+    overflow: hidden;
+}
+
+@media (max-width: 480px) {
+    body {
+        background-color: var(--bg-app);
+    }
+    .app-layout {
+        max-width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        box-shadow: none;
+    }
+}
+
+/* App Screens */
+.app-screen {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-app);
+}
+
+/* Full-Screen Customer Login Screen */
+.customer-login-screen {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 36px 24px 28px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F8F9FA 100%);
+    overflow-y: auto;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+}
+
+.login-screen-top {
+    text-align: center;
+}
+
+.brand-badge-lg {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--color-black);
+}
+
+.brand-badge-lg .brand-icon-box {
+    width: 32px;
+    height: 32px;
+    background: var(--color-yellow);
+    color: #111;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-size: 1rem;
+    font-weight: 900;
+}
+
+.login-badge-tag {
+    display: inline-block;
+    margin-top: 10px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-light);
+    color: var(--color-muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: var(--radius-full);
+}
+
+.login-screen-card {
+    background: #FFFFFF;
+    border-radius: 20px;
+    padding: 24px 20px;
+    border: 1px solid var(--border-light);
+    box-shadow: 0 10px 28px -6px rgba(0, 0, 0, 0.08);
+    margin: 20px 0;
+}
+
+.login-screen-card h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--color-black);
+    margin-bottom: 6px;
+}
+
+.login-screen-card p.login-sub {
+    font-size: 0.82rem;
+    color: var(--color-muted);
+    line-height: 1.45;
+    margin-bottom: 20px;
+}
+
+.login-screen-footer {
+    text-align: center;
+    font-size: 0.72rem;
+    color: var(--color-light);
+    font-weight: 600;
+    padding-top: 8px;
+}
+
+/* History View Styles */
+.history-summary-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 16px 12px;
+    background: #FFFFFF;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 18px;
+}
+
+.history-stat-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    text-align: center;
+}
+
+.history-stat-box .stat-num {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--color-black);
+}
+
+.history-stat-box .stat-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--color-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.history-stat-divider {
+    width: 1px;
+    height: 32px;
+    background: var(--border-light);
+}
+
+.history-vouchers-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.history-voucher-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    background: #FFFFFF;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.history-voucher-card .v-left {
+    flex: 1;
+    min-width: 0;
+}
+
+.history-voucher-card .v-left strong {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--color-black);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.history-voucher-card .v-left small {
+    font-size: 0.72rem;
+    color: var(--color-muted);
+}
+
+.history-voucher-code-chip {
+    font-family: monospace;
+    font-size: 0.75rem;
+    font-weight: 800;
+    background: var(--color-yellow-soft);
+    color: #111111;
+    padding: 4px 8px;
+    border: 1px dashed #d4af37;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+/* Full-Page Customer App Container */
+.mobile-device-shell {
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    flex: 1;
+    background: var(--bg-app);
+    border-radius: 0;
+    box-shadow: none;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.dash-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background: #FFFFFF;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    width: 100%;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    z-index: 40;
+    border-radius: 0;
+}
+
+.btn-customer-signout {
+    background: #111111;
+    color: #ffffff;
+    border: none;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-customer-signout:hover {
+    background: #333333;
+    transform: translateY(-1px);
+}
+
+.brand-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+.brand-icon-box {
+    width: 24px;
+    height: 24px;
+    background: var(--color-black);
+    color: var(--color-yellow);
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    font-size: 0.75rem;
+}
+
+.user-profile-chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg-subtle);
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+/* Super Admin Sponsored Banner Ad */
+.super-admin-ad-banner {
+    margin: 0 18px 12px;
+    background: linear-gradient(135deg, #1C1C1E, #2A2A2E);
+    color: #FFFFFF;
+    border-radius: 18px;
+    padding: 12px 14px;
+    box-shadow: var(--shadow-soft);
+}
+
+.ad-pill-tag {
+    display: inline-block;
+    background: var(--color-yellow);
+    color: var(--color-black);
+    font-size: 0.62rem;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+}
+
+.ad-body {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.ad-copy h4 {
+    font-size: 0.88rem;
+    color: #FFFFFF;
+    margin-bottom: 2px;
+}
+
+.ad-copy p {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.3;
+}
+
+.ad-emoji {
+    font-size: 1.8rem;
+}
+
+/* Scrollable Container */
+.app-scroll-body {
+    padding: 20px 24px 110px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow-y: auto;
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    flex: 1;
+}
+
+.app-view {
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+    animation: fadeIn 0.22s ease forwards;
+}
+
+.app-view.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Section Title Row */
+.section-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.section-title-row h4 {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--color-black);
+}
+
+.badge-count, .sub-link {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--color-light);
+}
+
+.ready-badge {
+    background: var(--color-mint);
+    color: var(--color-mint-text);
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+}
+
+/* --------------------------------------------------------------------------
+   Home View: Scan Card, Visited Restaurants & History
+   -------------------------------------------------------------------------- */
+.hero-scan-card {
+    background-color: var(--color-yellow);
+    border-radius: 22px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow-yellow);
+    cursor: pointer;
+    transition: transform var(--ease-fast);
+}
+
+.hero-scan-card:hover {
+    transform: translateY(-2px);
+}
+
+.scan-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.live-cam-badge {
+    background: rgba(255, 255, 255, 0.75);
+    color: var(--color-black);
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+}
+
+.diagonal-arrow-btn {
+    width: 30px;
+    height: 30px;
+    background: var(--color-black);
+    color: #FFFFFF;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    border: none;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.scan-card-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.scan-card-text h3 {
+    font-size: 1.2rem;
+    margin-bottom: 2px;
+}
+
+.scan-card-text p {
+    font-size: 0.78rem;
+    color: rgba(17, 17, 17, 0.75);
+}
+
+.scan-qr-thumb {
+    width: 48px;
+    height: 48px;
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Visited Restaurants List */
+.visited-venues-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.venue-card-item {
+    background: var(--bg-subtle);
+    border-radius: 18px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.venue-item-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.venue-icon {
+    font-size: 1.5rem;
+}
+
+.venue-item-top strong {
+    display: block;
+    font-size: 0.92rem;
+    color: var(--color-black);
+}
+
+.venue-item-top small {
+    font-size: 0.74rem;
+    color: var(--color-muted);
+}
+
+.venue-visit-pill {
+    margin-left: auto;
+    background: var(--color-yellow);
+    color: var(--color-black);
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: var(--radius-full);
+}
+
+.venue-media-links {
+    display: flex;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.media-link {
+    background: #FFFFFF;
+    color: var(--color-black);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: var(--radius-full);
+    text-decoration: none;
+    border: 1px solid var(--border-light);
+}
+
+.media-link.highlight-review {
+    background: #FFF8E1;
+    border-color: #FFD54F;
+    color: #F57F17;
+}
+
+/* Visit History Timeline */
+.visit-history-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.history-item {
+    background: var(--bg-subtle);
+    border-radius: 14px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.history-icon-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 0.78rem;
+    color: var(--color-black);
+}
+
+.yellow-badge {
+    background: var(--color-yellow);
+}
+
+.history-info {
+    flex-grow: 1;
+}
+
+.history-info strong {
+    display: block;
+    font-size: 0.84rem;
+    color: var(--color-black);
+}
+
+.history-info small {
+    font-size: 0.7rem;
+    color: var(--color-muted);
+}
+
+.history-stamp {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--color-mint-text);
+}
+
+/* --------------------------------------------------------------------------
+   Rewards View: Claimable Rewards & Distance to Next
+   -------------------------------------------------------------------------- */
+.claim-reward-card {
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: var(--shadow-soft);
+}
+
+.mint-theme {
+    background-color: var(--color-mint);
+    color: var(--color-mint-text);
+}
+
+.claim-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.venue-mini {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.venue-mini strong {
+    font-size: 0.86rem;
+    color: var(--color-black);
+}
+
+.venue-mini small {
+    display: block;
+    font-size: 0.7rem;
+    opacity: 0.8;
+}
+
+.unlocked-chip {
+    background: var(--color-black);
+    color: var(--color-yellow);
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 3px 6px;
+    border-radius: 4px;
+}
+
+.claim-reward-card h3 {
+    font-size: 1.15rem;
+    color: var(--color-black);
+    margin-bottom: 4px;
+}
+
+.claim-reward-card p {
+    font-size: 0.78rem;
+    margin-bottom: 14px;
+    opacity: 0.9;
+}
+
+.coupon-action-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.7);
+    padding: 8px 12px;
+    border-radius: 12px;
+}
+
+.coupon-code {
+    font-family: monospace;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--color-black);
+}
+
+/* Next Reward Tracker */
+.next-reward-tracker {
+    background: var(--bg-subtle);
+    border-radius: 20px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tracker-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tracker-header strong {
+    font-size: 0.94rem;
+    color: var(--color-black);
+}
+
+.tracker-milestone {
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: var(--color-black);
+    background: var(--color-yellow);
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+}
+
+.tracker-venue {
+    font-size: 0.75rem;
+    color: var(--color-muted);
+}
+
+.stamp-progress-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin: 6px 0;
+}
+
+.stamp-slot {
+    height: 38px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border-light);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 0.85rem;
+}
+
+.stamp-slot.active {
+    background: var(--color-yellow);
+    border-color: var(--color-black);
+    color: var(--color-black);
+}
+
+.stamp-slot.next-target {
+    border-color: #E53935;
+    background: #FFF5F5;
+}
+
+.progress-bar-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.progress-bar-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: var(--color-muted);
+}
+
+.progress-bar-track {
+    width: 100%;
+    height: 6px;
+    background: #E0E0E6;
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: var(--color-black);
+    border-radius: var(--radius-full);
+}
+
+.tracker-tip {
+    font-size: 0.74rem;
+    color: var(--color-body);
+}
+
+/* --------------------------------------------------------------------------
+   Explore View: Other Restaurants on Loop Back
+   -------------------------------------------------------------------------- */
+.explore-venues-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.explore-card {
+    background: var(--bg-subtle);
+    border-radius: 18px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.explore-card-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.explore-avatar {
+    width: 40px;
+    height: 40px;
+    background: #FFFFFF;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 1.3rem;
+}
+
+.explore-meta {
+    flex-grow: 1;
+}
+
+.explore-meta strong {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--color-black);
+}
+
+.explore-meta small {
+    font-size: 0.72rem;
+    color: var(--color-muted);
+}
+
+.rating-badge {
+    background: #FFF8E1;
+    color: #F57F17;
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: var(--radius-full);
+}
+
+.explore-perk-teaser {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--color-black);
+    background: #FFFFFF;
+    padding: 6px 10px;
+    border-radius: 8px;
+}
+
+.explore-action-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 4px;
+}
+
+.distance-pill {
+    font-size: 0.72rem;
+    color: var(--color-light);
+    font-weight: 600;
+}
+
+.explore-btn {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--color-black);
+    text-decoration: none;
+}
+
+/* --------------------------------------------------------------------------
+   Floating Bottom Dock Navigation Bar
+   -------------------------------------------------------------------------- */
+.floating-dock-bar {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 32px);
+    max-width: 388px;
+    background: var(--color-black);
+    border-radius: var(--radius-full);
+    padding: 6px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    z-index: 50;
+}
+
+.dock-btn {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    cursor: pointer;
+    transition: color var(--ease-fast);
+}
+
+.dock-btn.active {
+    color: #FFFFFF;
+}
+
+.dock-ico {
+    font-size: 1.15rem;
+}
+
+.dock-lbl {
+    font-size: 0.65rem;
+    font-weight: 700;
+}
+
+.dock-scan-pill {
+    background: var(--color-yellow);
+    color: var(--color-black);
+    border: none;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 8px 16px;
+    border-radius: var(--radius-full);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(255, 216, 20, 0.4);
+}
+
+.home-indicator {
+    display: none;
+}
+
+/* Modals */
+.scanner-modal, .post-scan-modal {
+    display: none;
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(17, 17, 17, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 200;
+    place-items: center;
+    padding: 24px;
+}
+
+.scanner-modal.open, .post-scan-modal.open {
+    display: grid;
+}
+
+.scanner-modal-content, .post-scan-card {
+    background: #FFFFFF;
+    border-radius: 28px;
+    padding: 24px;
+    width: 100%;
+    text-align: center;
+}
+
+.scanner-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.close-modal-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.viewfinder-box {
+    width: 170px;
+    height: 170px;
+    border: 2px dashed var(--color-yellow);
+    border-radius: 20px;
+    margin: 0 auto 20px;
+    display: grid;
+    place-items: center;
+    background: var(--bg-subtle);
+}
+
+.viewfinder-text {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-muted);
+}
+
+.post-scan-check {
+    width: 54px;
+    height: 54px;
+    background: var(--color-yellow);
+    color: var(--color-black);
+    border-radius: 50%;
+    font-size: 1.8rem;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 14px;
+}
+
+.post-scan-sub {
+    font-size: 0.84rem;
+    color: var(--color-muted);
+    margin-bottom: 18px;
+}
+
+.post-scan-media-box {
+    background: var(--bg-subtle);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 18px;
+}
+
+.media-box-title {
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--color-light);
+    margin-bottom: 10px;
+}
+
+.media-btn-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.m-btn {
+    background: #FFFFFF;
+    color: var(--color-black);
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.m-btn.review-highlight {
+    background: #FFF8E1;
+    color: #F57F17;
+    border: 1px solid #FFE082;
+}
+
+/* Generic Helpers */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    padding: 12px 20px;
+    border-radius: var(--radius-full);
+    border: none;
+    cursor: pointer;
+}
+
+.btn-dark {
+    background: var(--color-black);
+    color: #FFFFFF;
+}
+
+.btn-yellow {
+    background: var(--color-yellow);
+    color: var(--color-black);
+}
+
+.btn-small {
+    padding: 6px 14px;
+    font-size: 0.78rem;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 0;
+        background-color: var(--bg-app);
+    }
+
+    .app-layout {
+        max-width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        box-shadow: none;
+    }
+
+    .mobile-device-shell {
+        border-radius: 0;
+        box-shadow: none;
+        height: 100%;
+    }
+}
+
+/* ==========================================================================
+   CUSTOMER LOGIN / PROFILE SWITCHER MODAL STYLES
+   ========================================================================== */
+.user-profile-chip {
+    cursor: pointer;
+    transition: transform var(--ease-fast), background var(--ease-fast);
+    user-select: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: var(--radius-full);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-light);
+}
+
+.user-profile-chip:hover {
+    background: #EAEAEF;
+    transform: translateY(-1px);
+}
+
+.chip-caret {
+    font-size: 0.72rem;
+    color: var(--color-muted);
+    margin-left: 2px;
+}
+
+.customer-login-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(17, 17, 17, 0.78);
+    backdrop-filter: blur(8px);
+    z-index: 999;
+    place-items: center;
+    padding: 20px;
+    border-radius: 0;
+}
+
+.customer-login-modal.open {
+    display: grid;
+    animation: fadeInModal 0.22s var(--ease-smooth);
+}
+
+@keyframes fadeInModal {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.customer-login-card {
+    background: #FFFFFF;
+    border-radius: 8px;
+    padding: 28px 24px;
+    width: 100%;
+    max-width: 420px;
+    text-align: left;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.login-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.login-badge-pill {
+    background: var(--color-yellow);
+    color: var(--color-black);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+}
+
+.customer-login-card h3 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--color-black);
+    margin-bottom: 6px;
+}
+
+.login-sub {
+    font-size: 0.8rem;
+    color: var(--color-muted);
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+.customer-login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.c-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.c-form-group label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--color-body);
+}
+
+.c-form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border-light);
+    font-size: 0.9rem;
+    font-family: inherit;
+    outline: none;
+    transition: border-color var(--ease-fast), box-shadow var(--ease-fast);
+    background: #FAFAFC;
+}
+
+.c-form-group input:focus {
+    border-color: var(--color-black);
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(255, 216, 20, 0.4);
+}
+
+.quick-accounts-box {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border-light);
+}
+
+.quick-accounts-box small {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--color-muted);
+    margin-bottom: 8px;
+}
+
+.quick-chips-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.quick-chip-btn {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-light);
+    color: var(--color-body);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: background var(--ease-fast), border-color var(--ease-fast);
+}
+
+.quick-chip-btn:hover {
+    background: var(--color-yellow-soft);
+    border-color: var(--color-yellow);
+    color: var(--color-black);
+}
+
+/* ==========================================================================
+   ENHANCED QOVANTA COMPONENTS: LOCKED SOCIALS, OTP, TOAST & VOUCHERS
+   ========================================================================== */
+.venue-hero-card {
+    background: #FFFFFF;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-light);
+    overflow: hidden;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-soft);
+}
+
+.venue-hero-banner {
+    width: 100%;
+    height: 140px;
+    background: linear-gradient(135deg, #FFD814 0%, #FFA000 100%);
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 14px 16px;
+    background-size: cover;
+    background-position: center;
+}
+
+.venue-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.65) 100%);
+}
+
+.venue-hero-meta {
+    position: relative;
+    z-index: 2;
+    color: #FFFFFF;
+}
+
+.venue-hero-tag {
+    display: inline-block;
+    background: rgba(255, 216, 20, 0.95);
+    color: #111111;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: var(--radius-full);
+    margin-bottom: 4px;
+}
+
+.venue-hero-meta h3 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin: 0;
+    color: #FFFFFF;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+}
+
+.venue-hero-meta p {
+    font-size: 0.76rem;
+    opacity: 0.9;
+    margin: 2px 0 0;
+}
+
+.venue-hero-body {
+    padding: 14px 16px;
+}
+
+.venue-perks-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.venue-perks-header span {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--color-light);
+}
+
+.venue-stamps-badge {
+    background: var(--color-yellow-soft);
+    color: #92400E;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(255, 216, 20, 0.5);
+}
+
+/* Social media perks row */
+.venue-social-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.venue-social-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 10px 8px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-light);
+    text-decoration: none;
+    color: var(--color-body);
+    font-size: 0.74rem;
+    font-weight: 700;
+    position: relative;
+    transition: all var(--ease-fast);
+}
+
+.venue-social-item.unlocked-social:hover {
+    background: var(--color-yellow-soft);
+    border-color: var(--color-yellow);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-soft);
+}
+
+.venue-social-item.locked-social {
+    opacity: 0.45;
+    filter: grayscale(1);
+    cursor: not-allowed;
+    background: #F3F4F6;
+    border-style: dashed;
+}
+
+.social-lock-indicator {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    font-size: 0.65rem;
+    background: #111;
+    color: #FFD814;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+/* OTP Form Styles */
+.otp-box-step {
+    display: none;
+}
+.otp-box-step.active {
+    display: block;
+}
+
+.otp-inputs-row {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin: 12px 0;
+}
+
+.otp-digit {
+    width: 44px;
+    height: 52px;
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: 800;
+    border: 2px solid var(--border-light);
+    border-radius: var(--radius-xs);
+    background: #FAFAFC;
+    color: var(--color-black);
+    outline: none;
+    transition: border-color var(--ease-fast), box-shadow var(--ease-fast);
+}
+
+.otp-digit:focus {
+    border-color: var(--color-yellow);
+    box-shadow: 0 0 0 3px rgba(255, 216, 20, 0.4);
+    background: #FFFFFF;
+}
+
+/* Toast */
+.lb-toast {
+    position: fixed;
+    bottom: 84px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #111111;
+    color: #FFFFFF;
+    padding: 10px 18px;
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    font-weight: 600;
+    z-index: 1000;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 90%;
+    text-align: center;
+    border: 1px solid rgba(255, 216, 20, 0.4);
+}
+
+.lb-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Claimed Voucher Card */
+.voucher-reveal-card {
+    background: linear-gradient(135deg, #FFFDEB 0%, #FFF8CC 100%);
+    border: 2px dashed var(--color-yellow);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin-top: 14px;
+    text-align: center;
+    animation: fadeInModal 0.25s ease;
+}
+
+.voucher-reveal-code {
+    font-family: monospace;
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #111;
+    background: #FFFFFF;
+    padding: 8px 16px;
+    border-radius: var(--radius-xs);
+    display: inline-block;
+    border: 1px solid rgba(0,0,0,0.1);
+    margin: 8px 0;
+}

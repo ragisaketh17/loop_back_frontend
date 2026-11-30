@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loop Back | Super Admin Login</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <a class="brand brand-login" href="login.html"><span class="brand-mark">LB</span><span>LOOP BACK</span></a>
+    <p class="eyebrow">PLATFORM CONTROL CENTER</p>
+    <h1>Welcome back</h1><p class="muted">Sign in to manage the Loop Back platform.</p>
+    <form id="loginForm">
+      <label>Email address<input type="email" id="email" name="email" placeholder="admin@loopback.com" required></label>
+      <label>Password<input type="password" id="password" name="password" placeholder="Enter your password" required minlength="8"></label>
+      <p id="loginMessage" class="form-message" aria-live="polite"></p>
+      <button class="btn btn-primary btn-full" type="submit">Sign in to dashboard</button>
+    </form>
+    <p class="login-note">Super Admin access only. Your account must be created securely on the backend.</p>
+  </main>
+  <script src="js/config.js"></script><script src="js/auth.js"></script>
+</body></html>

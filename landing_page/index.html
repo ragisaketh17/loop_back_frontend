@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Loop Back — Turn First-Time Diners into Regulars</title>
+    <meta name="description"
+        content="Loop Back is a simple customer loyalty platform for restaurants. Show your QR code at the billing counter, apply rewards directly to the bill, and keep diners coming back." />
+    <meta name="theme-color" content="#FFD814" />
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <link rel="stylesheet" href="/landing_page/styles.css">
+</head>
+
+<body>
+    <!-- Top Announcement Bar -->
+    <div class="announcement-bar">
+        <div class="wrap banner-inner">
+            <span class="banner-pill">⚡ LOOP BACK</span>
+            <span class="banner-text">Zero app downloads — customers scan at the billing counter with any smartphone
+                camera!</span>
+            <a href="#how" class="banner-link">See how it works &rarr;</a>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="nav" id="mainHeader">
+        <div class="wrap nav-inner">
+            <a href="#top" class="brand" aria-label="Loop Back Home">
+                <span class="brand-box" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                        <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                        <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                        <path d="M14 14h2v2h-2z" />
+                        <path d="M18 14h3v3h-3z" />
+                        <path d="M14 18h3v3h-3z" />
+                    </svg>
+                </span>
+                <span class="brand-name">LOOP BACK</span>
+            </a>
+
+            <!-- Desktop Links -->
+            <nav class="nav-links" aria-label="Main Navigation">
+                <a href="#features">Features</a>
+                <a href="#how">How It Works</a>
+                <a href="#portals">Portals</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="#register" class="btn btn-yellow btn-small btn-pill-icon">
+                    <span>Register Venue</span>
+                    <span class="circle-arrow">&rarr;</span>
+                </a>
+
+                <!-- Mobile Hamburger Toggle -->
+                <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu"
+                    aria-expanded="false" aria-controls="mobileMenu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+            <div class="mobile-menu-inner">
+                <div class="mobile-menu-links">
+                    <a href="#features" class="mobile-link">Features</a>
+                    <a href="#how" class="mobile-link">How It Works</a>
+                    <a href="#portals" class="mobile-link">Portals</a>
+                    <a href="#faq" class="mobile-link">FAQ</a>
+                </div>
+                <div class="mobile-menu-portals">
+                    <p class="mobile-menu-label">Portals</p>
+                    <a href="/restaurant/dashboard.html" target="_blank" rel="noopener noreferrer" class="mobile-portal-btn">
+                        <span>🍽️ Restaurant Dashboard</span>
+                        <span>&rarr;</span>
+                    </a>
+                    <a href="/customer" target="_blank" rel="noopener noreferrer" class="mobile-portal-btn">
+                        <span>📱 Customer Web App</span>
+                        <span>&rarr;</span>
+                    </a>
+                    <a href="/super-admin/dashboard.html" target="_blank" rel="noopener noreferrer" class="mobile-portal-btn highlight-portal">
+                        <span>🛡️ Super Admin</span>
+                        <span>&rarr;</span>
+                    </a>
+                </div>
+                <div class="mobile-menu-cta">
+                    <a href="#register" class="btn btn-dark btn-block btn-pill-icon">
+                        <span>Register Restaurant</span>
+                        <span class="circle-arrow">&rarr;</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="wrap hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span class="badge-dot"></span>
+                        <span>Loyalty &amp; Rewards for Restaurants</span>
+                    </div>
+                    <h1 class="hero-title">
+                        Turn first-time diners into <br />
+                        <span class="text-highlight">regulars.</span>
+                    </h1>
+                    <p class="hero-lead">
+                        When customers finish eating and come to the billing counter, show them your Loop Back QR code.
+                        Customers scan with their phone camera to log their visit, claim eligible discounts directly on
+                        their bill, and unlock perks for next time.
+                    </p>
+                    <div class="hero-cta-row">
+                        <a href="/customer" target="_blank" rel="noopener noreferrer" class="btn btn-yellow btn-large">
+                            <span>📱 Open Customer App ↗</span>
+                            <span class="btn-arrow">&rarr;</span>
+                        </a>
+                        <a href="/restaurant/dashboard.html" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-large btn-pill-icon">
+                            <span>🍽️ Restaurant Dashboard ↗</span>
+                            <span class="circle-arrow">&rarr;</span>
+                        </a>
+                        <a href="#register" class="btn btn-ghost btn-large" style="border:1.5px solid #111;">
+                            <span>Register Venue</span>
+                        </a>
+                    </div>
+                    <div class="hero-stats-chips">
+                        <span class="chip">✓ Scan at Billing Counter</span>
+                        <span class="chip">✓ Discounts Applied to Bill</span>
+                        <span class="chip">✓ No App Download Needed</span>
+                    </div>
+                </div>
+
+                <!-- Hero Visual Card -->
+                <div class="hero-visual">
+                    <div class="venue-hub-card">
+                        <div class="hub-header">
+                            <div class="hub-brand">
+                                <span class="hub-logo">🍽️</span>
+                                <div>
+                                    <h4 class="hub-venue-name">Trattoria Rustica</h4>
+                                    <span class="hub-tag">Loop Back Active Venue</span>
+                                </div>
+                            </div>
+                            <span class="status-pill-live">● Live</span>
+                        </div>
+
+                        <!-- Yellow Metric Summary -->
+                        <div class="hub-yellow-card">
+                            <div class="yellow-card-meta">
+                                <span>Billing Counter Checkout</span>
+                                <span class="rate-badge">Scan &bull; Redeem &bull; Pay</span>
+                            </div>
+                            <div class="yellow-card-stat">
+                                <h3>Checkout Loyalty</h3>
+                                <p>Customer pays bill &rarr; scans counter QR &rarr; redeems discount &amp; logs visit.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Post-Scan Teaser -->
+                        <div class="hub-qr-banner">
+                            <div class="hub-qr-mini">
+                                <svg viewBox="0 0 100 100" width="46" height="46">
+                                    <path fill="#111111"
+                                        d="M10,10 h30 v30 h-30 z M15,15 v20 h20 v-20 z M20,20 h10 v10 h-10 z" />
+                                    <path fill="#111111"
+                                        d="M60,10 h30 v30 h-30 z M65,15 v20 h20 v-20 z M70,20 h10 v10 h-10 z" />
+                                    <path fill="#111111"
+                                        d="M10,60 h30 v30 h-30 z M15,65 v20 h20 v-20 z M20,70 h10 v10 h-10 z" />
+                                    <rect fill="#111111" x="45" y="15" width="8" height="8" rx="2" />
+                                    <rect fill="#111111" x="45" y="30" width="8" height="15" rx="2" />
+                                    <rect fill="#111111" x="60" y="48" width="10" height="10" rx="2" />
+                                    <rect fill="#111111" x="48" y="60" width="8" height="25" rx="2" />
+                                </svg>
+                            </div>
+                            <div class="hub-qr-copy">
+                                <strong>Billing Counter QR</strong>
+                                <small>Scan at checkout to apply discounts</small>
+                            </div>
+                            <a href="/customer" target="_blank" rel="noopener noreferrer" class="hub-preview-btn" title="Open Customer Web App in New Tab">
+                                <span>Try Scan</span>
+                                <span>&rarr;</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portals Section (Clean & Clear — Just Names & Direct Access) -->
+        <section id="portals" class="section portals-section">
+            <div class="wrap">
+                <div class="section-header text-center">
+                    <span class="section-tag">PORTALS</span>
+                    <h2>Choose your portal</h2>
+                    <p class="section-sub">Select your interface to log in or manage your Loop Back account.</p>
+                </div>
+
+                <div class="portals-grid">
+                    <!-- 1. Restaurant Admin -->
+                    <a class="portal-card portal-card-featured" href="/restaurant/dashboard.html" target="_blank" rel="noopener noreferrer">
+                        <div class="portal-badge-row">
+                            <span class="portal-icon">🍽️</span>
+                            <span class="portal-tag yellow-tag">Restaurant</span>
+                        </div>
+                        <h3>Restaurant Dashboard</h3>
+                        <p class="portal-intro">For restaurant owners and managers to manage offers, social links, customer visits, and reviews.</p>
+                        <div class="portal-footer">
+                            <span class="portal-cta-text">Open Restaurant Dashboard ↗</span>
+                            <span class="btn-arrow">&rarr;</span>
+                        </div>
+                    </a>
+
+                    <!-- 2. Customer Web App -->
+                    <a class="portal-card" href="/customer" target="_blank" rel="noopener noreferrer">
+                        <div class="portal-badge-row">
+                            <span class="portal-icon">📱</span>
+                            <span class="portal-tag mint-tag">Customer</span>
+                        </div>
+                        <h3>Customer Web App</h3>
+                        <p class="portal-intro">For diners to collect visit stamps, track loyalty progress, and claim discounts at checkout.</p>
+                        <div class="portal-footer">
+                            <span class="portal-cta-text">Open Customer Web App ↗</span>
+                            <span class="btn-arrow">&rarr;</span>
+                        </div>
+                    </a>
+
+                    <!-- 3. Super Admin -->
+                    <a class="portal-card" href="/super-admin/dashboard.html" target="_blank" rel="noopener noreferrer">
+                        <div class="portal-badge-row">
+                            <span class="portal-icon">🛡️</span>
+                            <span class="portal-tag dark-tag">Platform Admin</span>
+                        </div>
+
+                        <h3>Super Admin</h3>
+
+                        <p class="portal-intro">
+                            Manage restaurants, approve registrations, view all customers, campaigns, audit logs, and system settings.
+                        </p>
+
+                        <div class="portal-footer">
+                            <span class="portal-cta-text">Open Super Admin</span>
+                            <span class="btn-arrow">&rarr;</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features / What is Loop Back -->
+        <section id="features" class="section features-section">
+            <div class="wrap">
+                <div class="section-header text-center">
+                    <span class="section-tag">WHAT IS LOOP BACK</span>
+                    <h2>A simple rewards loop between you and your diners</h2>
+                    <p class="section-sub">Everything you need to turn first-time visitors into loyal regulars.</p>
+                </div>
+
+                <div class="features-grid">
+                    <!-- Feature 1 -->
+                    <div class="feature-card feature-yellow">
+                        <div class="feature-icon-badge">🎁</div>
+                        <h3>Rewards You Control</h3>
+                        <p>You choose the rewards customers unlock: a free dessert on the 5th visit, an appetizer on the
+                            3rd, or 10% off the bill on the 10th.</p>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div class="feature-card feature-mint">
+                        <div class="feature-icon-badge">⭐</div>
+                        <h3>Post-Scan Media &amp; Reviews</h3>
+                        <p>Right after customers scan to log their visit, show them your Instagram, Facebook, digital
+                            menu, and Google Reviews prompt.</p>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="feature-card feature-peach">
+                        <div class="feature-icon-badge">🎨</div>
+                        <h3>Custom QR Design</h3>
+                        <p>Customize your QR code with your restaurant logo, brand colors, and a clean "Scan to earn
+                            rewards" printable frame.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how" class="section how-section">
+            <div class="wrap">
+                <div class="section-header text-center">
+                    <span class="section-tag">HOW IT WORKS</span>
+                    <h2>Four simple steps to more returning customers</h2>
+                    <p class="section-sub">Simple for you to run, and completely frictionless for your customers.</p>
+                </div>
+
+                <div class="steps-row">
+                    <div class="step-card">
+                        <div class="step-pill-num">01</div>
+                        <h3>Register Your Restaurant</h3>
+                        <p>Fill in your details. Our team reviews your information and activates your account.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-pill-num">02</div>
+                        <h3>Display Your QR at Billing</h3>
+                        <p>Place your custom QR code on a stand or display right at the billing counter.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-pill-num">03</div>
+                        <h3>Customer Scans at Checkout</h3>
+                        <p>After dining, when the customer comes to pay, show the QR code. They scan to log their visit
+                            and apply discounts directly to their bill.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-pill-num">04</div>
+                        <h3>Rewards Applied to Bill</h3>
+                        <p>Eligible rewards discount the bill on the spot, and customers see their progress toward their
+                            next milestone, bringing them back.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="section testimonials-section">
+            <div class="wrap">
+                <div class="section-header text-center">
+                    <span class="section-tag">TESTIMONIALS</span>
+                    <h2>Why restaurants choose Loop Back</h2>
+                    <p class="section-sub">Simple setup, happier diners, and more repeat visits.</p>
+                </div>
+
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="stars-row">★★★★★</div>
+                        <p class="quote-text">"Customers scan our QR code at checkout when paying their bill. We've seen
+                            a noticeable jump in regular diners without needing any complicated POS changes."</p>
+                        <div class="author-row">
+                            <div class="author-avatar yellow-avatar">MC</div>
+                            <div>
+                                <strong>Marco Conti</strong>
+                                <small>Trattoria Rustica</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="stars-row">★★★★★</div>
+                        <p class="quote-text">"The post-scan links boosted our Google reviews, and customers love
+                            watching their stamps add up on their phones."</p>
+                        <div class="author-row">
+                            <div class="author-avatar mint-avatar">SL</div>
+                            <div>
+                                <strong>Sophia Lin</strong>
+                                <small>Velvet Espresso Bar</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="stars-row">★★★★★</div>
+                        <p class="quote-text">"Setup took less than 15 minutes. It gives our customers a real reason to
+                            choose us again and again."</p>
+                        <div class="author-row">
+                            <div class="author-avatar peach-avatar">DA</div>
+                            <div>
+                                <strong>David Adebayo</strong>
+                                <small>Urban Grill House</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Accordion -->
+        <section id="faq" class="section faq-section">
+            <div class="wrap narrow">
+                <div class="section-header text-center">
+                    <span class="section-tag">FAQ</span>
+                    <h2>Frequently Asked Questions</h2>
+                    <p class="section-sub">Quick answers to common questions about Loop Back.</p>
+                </div>
+
+                <div class="faq-accordion" id="faqAccordion">
+                    <div class="faq-item">
+                        <button type="button" class="faq-btn" aria-expanded="false">
+                            <span>Do customers need to download an app?</span>
+                            <span class="faq-cross">+</span>
+                        </button>
+                        <div class="faq-drawer">
+                            <p>No. Customers simply scan the QR code with their regular smartphone camera. It opens
+                                directly in their browser as a web app with zero downloads required.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-btn" aria-expanded="false">
+                            <span>How does Loop Back count visits?</span>
+                            <span class="faq-cross">+</span>
+                        </button>
+                        <div class="faq-drawer">
+                            <p>Each valid QR scan records a visit. Built-in cooldowns prevent duplicate scans during the
+                                same dining session so visits count accurately.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-btn" aria-expanded="false">
+                            <span>Can I customize the rewards and discounts?</span>
+                            <span class="faq-cross">+</span>
+                        </button>
+                        <div class="faq-drawer">
+                            <p>Yes. You decide the rewards: a free dessert on visit 5, a free coffee on visit 3, or a
+                                discount on the bill. You can update them at any time.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-btn" aria-expanded="false">
+                            <span>Do I need any special hardware or POS integration?</span>
+                            <span class="faq-cross">+</span>
+                        </button>
+                        <div class="faq-drawer">
+                            <p>No. You simply print or display your custom QR code at your billing counter. Loop Back
+                                runs smoothly on any phone, tablet, or computer.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Restaurant Registration Section -->
+        <section id="register" class="section register-section">
+            <div class="wrap reg-layout">
+                <div class="reg-left">
+                    <span class="section-tag">GET STARTED</span>
+                    <h2>Register your restaurant</h2>
+                    <p class="reg-desc">Fill in the form and the Loop Back team will contact you to set up your account.
+                    </p>
+
+                    <div class="perks-checklist">
+                        <div class="perk-check">
+                            <span class="check-pill">✓</span>
+                            <div>
+                                <strong>Free to Register</strong>
+                                <p>Get your restaurant account set up at no initial cost.</p>
+                            </div>
+                        </div>
+                        <div class="perk-check">
+                            <span class="check-pill">✓</span>
+                            <div>
+                                <strong>Quick 1–2 Day Reply</strong>
+                                <p>Our team reviews your details and gets in touch promptly.</p>
+                            </div>
+                        </div>
+                        <div class="perk-check">
+                            <span class="check-pill">✓</span>
+                            <div>
+                                <strong>Your Data is Private</strong>
+                                <p>Your customer details are kept secure and are never shared.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reg-right">
+                    <div class="form-container">
+                        <div class="form-title-row">
+                            <h3>Register Your Venue</h3>
+                            <p>Enter your details below to get started.</p>
+                        </div>
+
+                        <form id="regForm" class="modern-form" novalidate>
+                            <div class="form-group">
+                                <label for="restaurantName">Restaurant Name <span class="req">*</span></label>
+                                <input id="restaurantName" name="restaurantName" type="text" maxlength="150"
+                                    placeholder="e.g. Trattoria Rustica" autocomplete="organization" required />
+                                <small class="err" data-for="restaurantName"></small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="ownerName">Owner / Manager Name <span class="req">*</span></label>
+                                <input id="ownerName" name="ownerName" type="text" maxlength="120"
+                                    placeholder="e.g. Marco Conti" autocomplete="name" required />
+                                <small class="err" data-for="ownerName"></small>
+                            </div>
+
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label for="email">Email <span class="req">*</span></label>
+                                    <input id="email" name="email" type="email" maxlength="190"
+                                        placeholder="owner@restaurant.com" autocomplete="email" required />
+                                    <small class="err" data-for="email"></small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Phone <span class="req">*</span></label>
+                                    <input id="phone" name="phone" type="tel" maxlength="20"
+                                        placeholder="+1 (555) 019-2834" autocomplete="tel" required />
+                                    <small class="err" data-for="phone"></small>
+                                </div>
+                            </div>
+
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label for="city">City / Address <span class="req">*</span></label>
+                                    <input id="city" name="city" type="text" maxlength="100"
+                                        placeholder="e.g. Chicago, IL" autocomplete="address-level2" required />
+                                    <small class="err" data-for="city"></small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="regPassword">Dashboard Password <span class="req">*</span></label>
+                                    <input id="regPassword" name="password" type="password" minlength="6" maxlength="50"
+                                        placeholder="Min. 6 characters" autocomplete="new-password" required />
+                                    <small class="err" data-for="password"></small>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="venueType">Venue Type</label>
+                                <select id="venueType" name="venueType" class="modern-select">
+                                    <option value="dine-in">Dine-In Restaurant</option>
+                                    <option value="cafe">Cafe / Bakery</option>
+                                    <option value="bar">Bar / Pub</option>
+                                    <option value="fast-casual">Fast Casual</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message">Anything you'd like us to know? <span
+                                        class="opt">(Optional)</span></label>
+                                <textarea id="message" name="message" rows="3" maxlength="500"
+                                    placeholder="Daily customer count, reward ideas, or current billing method..."></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-dark btn-block btn-pill-icon" id="submitBtn">
+                                <span>Register</span>
+                                <span class="circle-arrow">&rarr;</span>
+                            </button>
+
+                            <p id="formMsg" class="form-msg" role="status" aria-live="polite"></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Success Modal Popup -->
+    <div class="modal-backdrop" id="successModal" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <div class="modal-icon-badge">⏳</div>
+            <h3>Registration Submitted!</h3>
+            <p id="modalRestaurantName">Thank you for registering with Loop Back.</p>
+            <p class="modal-sub">Your application is <strong>pending review</strong> by our Super Admin team. We'll contact you within 1–2 working days to activate your account.</p>
+            <button type="button" class="btn btn-dark btn-block" id="closeModalBtn">Got it, thank you!</button>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button type="button" class="scroll-top-btn" id="backToTop" aria-label="Scroll back to top">
+        &uarr;
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="wrap footer-grid">
+            <div class="footer-left">
+                <a href="#top" class="brand brand-light">
+                    <span class="brand-box yellow-bg" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                            <path d="M14 14h2v2h-2z" />
+                            <path d="M18 14h3v3h-3z" />
+                        </svg>
+                    </span>
+                    <span class="brand-name">LOOP BACK</span>
+                </a>
+                <p class="footer-bio">
+                    The loyalty rewards loop that turns first-time restaurant visitors into regulars.
+                </p>
+            </div>
+
+            <div class="footer-links-cols">
+                <div class="f-col">
+                    <h4>Navigation</h4>
+                    <a href="#features">Features</a>
+                    <a href="#how">How It Works</a>
+                    <a href="#portals">Portals</a>
+                    <a href="#faq">FAQ</a>
+                </div>
+
+                <div class="f-col">
+                    <h4>Portals</h4>
+                    <a href="/restaurant/dashboard.html" target="_blank" rel="noopener noreferrer">Restaurant Dashboard ↗</a>
+                    <a href="/customer" target="_blank" rel="noopener noreferrer">Customer Web App ↗</a>
+                    <a href="/super-admin/dashboard.html" target="_blank" rel="noopener noreferrer">Super Admin ↗</a>
+                </div>
+
+                <div class="f-col">
+                    <h4>Get Started</h4>
+                    <a href="#register">Register Venue</a>
+                    <a href="mailto:support@loopbackloyalty.com">Contact Support</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="wrap footer-bottom">
+            <p>&copy; <span id="year"></span> Loop Back. All rights reserved.</p>
+            <div class="footer-legal-links">
+                <span>Privacy Policy</span>
+                <span>•</span>
+                <span>Terms of Service</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/landing_page/script.js"></script>
+</body>
+
+</html>

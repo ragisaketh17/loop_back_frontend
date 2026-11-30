@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>Loop Back — Customer Web App</title>
+    <meta name="description" content="View your visited restaurants, track visit history, claim rewards, and discover new Loop Back dining spots." />
+    <meta name="theme-color" content="#FFD814" />
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <link rel="stylesheet" href="/customer_page/styles.css" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <!-- App Layout Container -->
+    <div class="app-layout">
+        <!-- Top App Navigation / Desktop Switcher -->
+        <header class="app-top-bar">
+            <a href="../landing_page/" class="back-to-landing">
+                <span>&larr;</span>
+                <span>Back to Landing Page</span>
+            </a>
+            <div class="view-tabs" role="tablist" aria-label="Customer App Views">
+                <button type="button" class="tab-btn active" data-view="home">Home</button>
+                <button type="button" class="tab-btn" data-view="rewards">Rewards</button>
+                <button type="button" class="tab-btn" data-view="explore">Explore</button>
+            </div>
+        </header>
+
+        <!-- Smartphone Device Mockup Shell -->
+        <div class="mobile-device-shell">
+            <!-- Top Status Bar -->
+            <div class="status-bar">
+                <span class="status-time">9:41</span>
+                <div class="status-icons">
+                    <span class="icon-signal">📶</span>
+                    <span class="icon-wifi">􀙇</span>
+                    <span class="icon-battery">🔋</span>
+                </div>
+            </div>
+
+            <!-- In-App Header -->
+            <div class="dash-top-bar">
+                <div class="brand-badge">
+                    <span class="brand-icon-box">↺</span>
+                    <strong>LOOP BACK</strong>
+                </div>
+                <div class="user-profile-chip" id="openCustomerLoginBtn" title="Click to log in or switch customer account">
+                    <span class="user-avatar">👤</span>
+                    <span id="currentCustomerName">Alex</span>
+                    <span class="chip-caret">▾</span>
+                </div>
+            </div>
+
+            <!-- ============================================================
+                 SUPER ADMIN AD BANNER (Shown Inside the App)
+                 ============================================================ -->
+            <div class="super-admin-ad-banner" id="superAdminAd">
+                <div class="ad-pill-tag">SPONSORED BY SUPER ADMIN</div>
+                <div class="ad-body">
+                    <div class="ad-copy">
+                        <h4>Weekend Dine-Out Festival</h4>
+                        <p>Get double visit stamps at all participating Italian bistros this Friday!</p>
+                    </div>
+                    <span class="ad-emoji">🍕</span>
+                </div>
+            </div>
+
+            <!-- Main Scrollable App Container -->
+            <div class="app-scroll-body">
+                <!-- ========================================================
+                     VIEW 1: HOME PAGE (Visited Restaurants & Visit History)
+                     ======================================================== -->
+                <section class="app-view active" id="viewHome">
+                    <!-- Scan Billing QR Action Card -->
+                    <div class="hero-scan-card" id="triggerScanModal">
+                        <div class="scan-card-top">
+                            <span class="live-cam-badge">
+                                <span class="cam-icon">📷</span> Live Camera
+                            </span>
+                            <button type="button" class="diagonal-arrow-btn" aria-label="Scan Counter QR">↗</button>
+                        </div>
+                        <div class="scan-card-main">
+                            <div class="scan-card-text">
+                                <h3>Scan at Checkout</h3>
+                                <p>Point camera at the billing counter QR to log visit &amp; apply rewards.</p>
+                            </div>
+                            <div class="scan-qr-thumb">
+                                <svg viewBox="0 0 100 100" width="100%" height="100%">
+                                    <path fill="#111111" d="M10,10 h30 v30 h-30 z M15,15 v20 h20 v-20 z M20,20 h10 v10 h-10 z" />
+                                    <path fill="#111111" d="M60,10 h30 v30 h-30 z M65,15 v20 h20 v-20 z M70,20 h10 v10 h-10 z" />
+                                    <path fill="#111111" d="M10,60 h30 v30 h-30 z M15,65 v20 h20 v-20 z M20,70 h10 v10 h-10 z" />
+                                    <rect fill="#111111" x="45" y="15" width="8" height="8" />
+                                    <rect fill="#111111" x="60" y="48" width="10" height="10" />
+                                    <rect fill="#111111" x="48" y="60" width="8" height="25" />
+                                    <rect fill="#111111" x="60" y="65" width="28" height="8" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Restaurants Visited Carousel / Summary -->
+                    <div class="section-title-row">
+                        <h4>Your Visited Restaurants</h4>
+                        <span class="badge-count">3 Venues</span>
+                    </div>
+
+                    <div class="visited-venues-list">
+                        <!-- Venue 1 -->
+                        <div class="venue-card-item">
+                            <div class="venue-item-top">
+                                <span class="venue-icon">🍽️</span>
+                                <div>
+                                    <strong>Trattoria Rustica</strong>
+                                    <small>Italian Cuisine &bull; Counter Checkout</small>
+                                </div>
+                                <span class="venue-visit-pill">4 Visits</span>
+                            </div>
+                            <!-- Post-Scan Media & Review Links Preview -->
+                            <div class="venue-media-links">
+                                <a href="#instagram" class="media-link" title="Instagram">📸 IG</a>
+                                <a href="#menu" class="media-link" title="Digital Menu">📖 Menu</a>
+                                <a href="#reviews" class="media-link highlight-review" title="Google Reviews">⭐ 4.9 Reviews</a>
+                            </div>
+                        </div>
+
+                        <!-- Venue 2 -->
+                        <div class="venue-card-item">
+                            <div class="venue-item-top">
+                                <span class="venue-icon">☕</span>
+                                <div>
+                                    <strong>Velvet Espresso Bar</strong>
+                                    <small>Artisanal Cafe &bull; Counter Stand</small>
+                                </div>
+                                <span class="venue-visit-pill">6 Visits</span>
+                            </div>
+                            <div class="venue-media-links">
+                                <a href="#instagram" class="media-link">📸 IG</a>
+                                <a href="#menu" class="media-link">☕ Menu</a>
+                                <a href="#reviews" class="media-link highlight-review">⭐ 5.0 Reviews</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Visit History -->
+                    <div class="section-title-row" style="margin-top: 18px;">
+                        <h4>Recent Visit History</h4>
+                        <span class="sub-link">Auto Logged</span>
+                    </div>
+
+                    <div class="visit-history-timeline" id="visitTimeline">
+                        <div class="history-item">
+                            <div class="history-icon-badge yellow-badge">✓</div>
+                            <div class="history-info">
+                                <strong>Trattoria Rustica</strong>
+                                <small>Billing Checkout &bull; Today, 12:45 PM &bull; Visit #4</small>
+                            </div>
+                            <span class="history-stamp">+1 Stamp</span>
+                        </div>
+
+                        <div class="history-item">
+                            <div class="history-icon-badge">✓</div>
+                            <div class="history-info">
+                                <strong>Velvet Espresso Bar</strong>
+                                <small>Register Scan &bull; Yesterday, 09:15 AM &bull; Visit #6</small>
+                            </div>
+                            <span class="history-stamp">+1 Stamp</span>
+                        </div>
+
+                        <div class="history-item">
+                            <div class="history-icon-badge">✓</div>
+                            <div class="history-info">
+                                <strong>Trattoria Rustica</strong>
+                                <small>Billing Checkout &bull; 3 days ago &bull; Visit #3</small>
+                            </div>
+                            <span class="history-stamp">+1 Stamp</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================================
+                     VIEW 2: REWARDS (Claimable Rewards & Distance to Next)
+                     ======================================================== -->
+                <section class="app-view" id="viewRewards">
+                    <div class="section-title-row">
+                        <h4>Claimable Rewards</h4>
+                        <span class="ready-badge">Ready to Use</span>
+                    </div>
+
+                    <!-- Unlocked Ready to Claim Card -->
+                    <div class="claim-reward-card mint-theme">
+                        <div class="claim-card-header">
+                            <div class="venue-mini">
+                                <span>🍽️</span>
+                                <div>
+                                    <strong>Trattoria Rustica</strong>
+                                    <small>Unlocked at 3rd visit</small>
+                                </div>
+                            </div>
+                            <span class="unlocked-chip">UNLOCKED</span>
+                        </div>
+                        <h3>Free Artisanal Drink / Dessert</h3>
+                        <p>Show this digital coupon to your server to redeem before billing.</p>
+                        <div class="coupon-action-row">
+                            <span class="coupon-code">VOUCHER: TRAT-DRINK-492</span>
+                            <button type="button" class="btn btn-dark btn-small" id="claimNowBtn">Claim Perk</button>
+                        </div>
+                    </div>
+
+                    <!-- Distance to Next Reward Section -->
+                    <div class="section-title-row" style="margin-top: 24px;">
+                        <h4>Progress to Next Reward</h4>
+                        <span class="sub-link">1 Visit Left</span>
+                    </div>
+
+                    <div class="next-reward-tracker">
+                        <div class="tracker-header">
+                            <strong>15% Off Your Entire Bill</strong>
+                            <span class="tracker-milestone">Milestone: 5 Visits</span>
+                        </div>
+                        <p class="tracker-venue">At Trattoria Rustica</p>
+
+                        <!-- Visual 5-Stamp Progression -->
+                        <div class="stamp-progress-row">
+                            <div class="stamp-slot active">✓</div>
+                            <div class="stamp-slot active">✓</div>
+                            <div class="stamp-slot active">✓</div>
+                            <div class="stamp-slot active">✓</div>
+                            <div class="stamp-slot next-target">🎁</div>
+                        </div>
+
+                        <div class="progress-bar-wrap">
+                            <div class="progress-bar-labels">
+                                <span>4 of 5 visits collected</span>
+                                <strong>80% complete</strong>
+                            </div>
+                            <div class="progress-bar-track">
+                                <div class="progress-bar-fill" style="width: 80%;"></div>
+                            </div>
+                        </div>
+                        <p class="tracker-tip">⚡ Only <strong>1 more meal visit</strong> needed to unlock your 15% discount!</p>
+                    </div>
+
+                    <!-- Another venue tracker -->
+                    <div class="next-reward-tracker" style="margin-top: 14px;">
+                        <div class="tracker-header">
+                            <strong>Complimentary Pastry &amp; Coffee</strong>
+                            <span class="tracker-milestone">Milestone: 8 Visits</span>
+                        </div>
+                        <p class="tracker-venue">At Velvet Espresso Bar</p>
+                        <div class="progress-bar-wrap">
+                            <div class="progress-bar-labels">
+                                <span>6 of 8 visits collected</span>
+                                <strong>75% complete</strong>
+                            </div>
+                            <div class="progress-bar-track">
+                                <div class="progress-bar-fill" style="width: 75%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================================
+                     VIEW 3: EXPLORE (Other Restaurants on Loop Back)
+                     ======================================================== -->
+                <section class="app-view" id="viewExplore">
+                    <div class="section-title-row">
+                        <h4>Explore Loop Back Restaurants</h4>
+                        <span class="badge-count">Nearby &amp; Trending</span>
+                    </div>
+
+                    <div class="explore-venues-grid">
+                        <!-- Venue 1 -->
+                        <div class="explore-card">
+                            <div class="explore-card-top">
+                                <div class="explore-avatar">🍕</div>
+                                <div class="explore-meta">
+                                    <strong>Bella Napoli Pizzeria</strong>
+                                    <small>Woodfired Pizza &bull; Downtown</small>
+                                </div>
+                                <span class="rating-badge">★ 4.9</span>
+                            </div>
+                            <div class="explore-perk-teaser">
+                                <span class="perk-ico">🎁</span>
+                                <span>Reward: Free Garlic Bread on Visit 3</span>
+                            </div>
+                            <div class="explore-action-row">
+                                <span class="distance-pill">0.8 mi</span>
+                                <a href="#view-menu" class="explore-btn">View Menu &rarr;</a>
+                            </div>
+                        </div>
+
+                        <!-- Venue 2 -->
+                        <div class="explore-card">
+                            <div class="explore-card-top">
+                                <div class="explore-avatar">🥩</div>
+                                <div class="explore-meta">
+                                    <strong>Urban Grill House</strong>
+                                    <small>Gourmet Steaks &bull; West End</small>
+                                </div>
+                                <span class="rating-badge">★ 4.8</span>
+                            </div>
+                            <div class="explore-perk-teaser">
+                                <span class="perk-ico">🎁</span>
+                                <span>Reward: 15% Off Total Bill on Visit 5</span>
+                            </div>
+                            <div class="explore-action-row">
+                                <span class="distance-pill">1.4 mi</span>
+                                <a href="#view-menu" class="explore-btn">View Menu &rarr;</a>
+                            </div>
+                        </div>
+
+                        <!-- Venue 3 -->
+                        <div class="explore-card">
+                            <div class="explore-card-top">
+                                <div class="explore-avatar">🍣</div>
+                                <div class="explore-meta">
+                                    <strong>Kura Sushi &amp; Ramen</strong>
+                                    <small>Japanese Kitchen &bull; Eastside</small>
+                                </div>
+                                <span class="rating-badge">★ 5.0</span>
+                            </div>
+                            <div class="explore-perk-teaser">
+                                <span class="perk-ico">🎁</span>
+                                <span>Reward: Free Specialty Roll on Visit 4</span>
+                            </div>
+                            <div class="explore-action-row">
+                                <span class="distance-pill">2.1 mi</span>
+                                <a href="#view-menu" class="explore-btn">View Menu &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Scanner Simulation Modal -->
+            <div class="scanner-modal" id="scannerModal" aria-hidden="true">
+                <div class="scanner-modal-content">
+                    <div class="scanner-modal-header">
+                        <strong>📷 Scan Billing Counter QR</strong>
+                        <button type="button" class="close-modal-btn" id="closeScanModal">&times;</button>
+                    </div>
+                    <div class="viewfinder-box">
+                        <div class="scanner-laser"></div>
+                        <p class="viewfinder-text">Align Counter QR within frame</p>
+                    </div>
+                    <button type="button" class="btn btn-yellow btn-block" id="simulateScanAction">
+                        Simulate Checkout Scan (+1 Visit)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Post-Scan Confirmation Modal (Demonstrating Media Links & Reviews) -->
+            <div class="post-scan-modal" id="postScanModal" aria-hidden="true">
+                <div class="post-scan-card">
+                    <div class="post-scan-check">✓</div>
+                    <h3>Visit Recorded!</h3>
+                    <p class="post-scan-sub">You have earned 1 visit stamp at <strong>Trattoria Rustica</strong>.</p>
+                    
+                    <div class="post-scan-media-box">
+                        <p class="media-box-title">Explore Trattoria Rustica</p>
+                        <div class="media-btn-grid">
+                            <a href="#menu" class="m-btn">📖 Digital Menu</a>
+                            <a href="#instagram" class="m-btn">📸 Instagram</a>
+                            <a href="#google-reviews" class="m-btn review-highlight">⭐ Leave Google Review</a>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn btn-dark btn-block" id="closePostScanModal">
+                        Done &bull; View My Stamps
+                    </button>
+                </div>
+            </div>
+
+            <!-- Customer Loyalty Login / Account Switcher Modal -->
+            <div class="customer-login-modal" id="customerLoginModal" aria-hidden="true">
+                <div class="customer-login-card">
+                    <div class="login-modal-header">
+                        <div class="login-badge-pill">👤 CUSTOMER SIGN IN</div>
+                        <button type="button" class="close-modal-btn" id="closeCustomerLoginBtn">&times;</button>
+                    </div>
+                    <h3>Your Loyalty Account</h3>
+                    <p class="login-sub">Enter your email to sync your visits, collect stamps, and redeem rewards across Loop Back restaurants.</p>
+                    
+                    <form id="customerLoginForm" class="customer-login-form">
+                        <div class="c-form-group">
+                            <label for="custEmailInput">Email Address</label>
+                            <input type="email" id="custEmailInput" placeholder="e.g. alex@example.com" required autocomplete="email" />
+                        </div>
+                        <button type="submit" class="btn btn-yellow btn-block" id="custLoginSubmitBtn">
+                            <span>Sign In / Load Stamps</span>
+                            <span class="btn-arrow">&rarr;</span>
+                        </button>
+                    </form>
+
+                    <div class="quick-accounts-box">
+                        <small>Or switch to a demo account:</small>
+                        <div class="quick-chips-row">
+                            <button type="button" class="quick-chip-btn" data-email="alex@example.com">alex@example.com</button>
+                            <button type="button" class="quick-chip-btn" data-email="ragisaketh17@gmail.com">ragisaketh17@gmail.com</button>
+                            <button type="button" class="quick-chip-btn" data-email="ragisaketh0@gmail.com">ragisaketh0@gmail.com</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Floating Dark Bottom Navigation Dock -->
+            <div class="floating-dock-bar">
+                <button type="button" class="dock-btn active" data-target="home">
+                    <span class="dock-ico">🏠</span>
+                    <span class="dock-lbl">Home</span>
+                </button>
+                <button type="button" class="dock-btn" data-target="rewards">
+                    <span class="dock-ico">🎁</span>
+                    <span class="dock-lbl">Rewards</span>
+                </button>
+                <button type="button" class="dock-scan-pill" id="dockScanPill">
+                    <span class="pill-cam">📷</span>
+                    <span>Scan QR</span>
+                </button>
+                <button type="button" class="dock-btn" data-target="explore">
+                    <span class="dock-ico">🔍</span>
+                    <span class="dock-lbl">Explore</span>
+                </button>
+            </div>
+
+            <div class="home-indicator"></div>
+        </div>
+    </div>
+
+    <script src="/customer_page/script.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
