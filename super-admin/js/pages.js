@@ -531,7 +531,7 @@ async function initRestaurantsPage() {
     if (modalVenueName) modalVenueName.textContent = `${r.business_name} (#${r.id})`;
 
     const quickCredUrl = document.getElementById("quickCredUrl");
-    if (quickCredUrl) quickCredUrl.value = `${window.location.origin}/restaurant/dashboard.html`;
+    if (quickCredUrl) quickCredUrl.value = `${window.location.origin}/restaurant/dashboard`;
 
     const quickCredEmail = document.getElementById("quickCredEmail");
     if (quickCredEmail) quickCredEmail.value = r.email;
@@ -551,9 +551,36 @@ async function initRestaurantsPage() {
 
     const btnCopyFormattedCreds = document.getElementById("btnCopyFormattedCreds");
     if (btnCopyFormattedCreds) btnCopyFormattedCreds.onclick = () => {
-      const msg = `🍽️ Loop Back Restaurant Dashboard\nRestaurant: ${r.business_name}\nLogin URL: ${window.location.origin}/restaurant/dashboard.html\nUsername: ${r.email}\n(Use the password emailed to you upon approval)`;
+      const msg = `🍽️ Loop Back Restaurant Dashboard\nRestaurant: ${r.business_name}\nLogin URL: ${window.location.origin}/restaurant/dashboard\nUsername: ${r.email}\n(Use the password emailed to you upon approval)`;
       navigator.clipboard.writeText(msg).then(() => window.showToast("Login link & username copied to clipboard!"));
     };
+
+    const btnResendCredEmail = document.getElementById("btnResendCredEmail");
+    if (btnResendCredEmail) {
+      btnResendCredEmail.disabled = false;
+      btnResendCredEmail.textContent = "📧 Resend Live Login Email";
+      btnResendCredEmail.onclick = async () => {
+        btnResendCredEmail.disabled = true;
+        btnResendCredEmail.textContent = "Sending...";
+        try {
+          const res = await window.adminFetch(`/api/super-admin/restaurants/${r.id}/resend-credentials`, {
+            method: "POST"
+          });
+          const data = await res.json();
+          if (res.ok && data.success) {
+            if (quickCredUrl && data.loginUrl) quickCredUrl.value = data.loginUrl;
+            window.showToast(data.message || `Sent updated login link to ${r.email}!`, "success");
+          } else {
+            window.showToast(data.message || "Failed to send email.", "danger");
+          }
+        } catch (err) {
+          window.showToast("Error sending email: " + err.message, "danger");
+        } finally {
+          btnResendCredEmail.disabled = false;
+          btnResendCredEmail.textContent = "📧 Resend Live Login Email";
+        }
+      };
+    }
 
     if (credModal) credModal.classList.add("open");
   };

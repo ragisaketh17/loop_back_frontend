@@ -5,12 +5,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#3b0021">
-  <title>Bombay Chaat Bhandar</title>
+  <title>Loop Back</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script>
+    (function () {
+      try {
+        var p = new URLSearchParams(location.search);
+        var rid = Number(p.get('restaurantId') || p.get('restaurant_id') || sessionStorage.getItem('lb_restaurant_id') || 1) || 1;
+        window.__earlyRid = rid;
+        window.__earlyConfigPromise = fetch('/api/config?restaurantId=' + rid);
+        window.__earlyMePromise = fetch('/api/me?restaurantId=' + rid, { credentials: 'include' });
+      } catch (_) {}
+      window.addEventListener('DOMContentLoaded', function () {
+        var l = document.createElement('link');
+        l.rel = 'stylesheet';
+        l.href = 'https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700;800&display=swap';
+        document.head.appendChild(l);
+      });
+    })();
+  </script>
   <style>
 :root {
   --wine: #3b0021;
@@ -1387,6 +1401,14 @@ input[aria-invalid="true"] {
           </div>
           <h1 class="fest">BOMBAY<br>CHAAT BHANDAR</h1>
           <p class="cta">Scan · Visit · Win</p>
+          <div style="margin-top:0.55rem;">
+            <a id="venue-maps-link" href="#" target="_blank" rel="noopener noreferrer" hidden
+               style="display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.28);color:#fff;font-size:11.5px;font-weight:600;text-decoration:none;max-width:100%;">
+              <span>📍</span>
+              <span id="venue-address-text" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px;">Location</span>
+              <span style="color:#ffd60a;">Maps &rarr;</span>
+            </a>
+          </div>
         </div>
         <span class="mascot mascot-right" aria-hidden="true">🍔</span>
       </div>
@@ -1664,11 +1686,14 @@ const GOOGLE_G = `<svg viewBox="0 0 48 48" aria-hidden="true">
   <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
 </svg>`;
 
+const INSTA_SVG = `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zm8.9 1.4a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z"/></svg>`;
+const FB_SVG = `<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.87.24-1.46 1.5-1.46h1.6V4.95A21.4 21.4 0 0 0 14.27 4.8c-2.3 0-3.87 1.4-3.87 3.98V11H7.7v3h2.7v8h3.1z"/></svg>`;
+
 // Card 1 -> Google, card 2 -> Instagram, card 3 -> Facebook
 const SOCIAL = [
   { key: 'google', cls: 'google', label: 'Review us on Google', html: GOOGLE_G },
-  { key: 'instagram', cls: 'insta', label: 'Follow us on Instagram', html: '<i class="fa-brands fa-instagram"></i>' },
-  { key: 'facebook', cls: 'fb', label: 'Like us on Facebook', html: '<i class="fa-brands fa-facebook-f"></i>' }
+  { key: 'instagram', cls: 'insta', label: 'Follow us on Instagram', html: INSTA_SVG },
+  { key: 'facebook', cls: 'fb', label: 'Like us on Facebook', html: FB_SVG }
 ];
 
 function buildIcon(offer, index, signedIn) {
@@ -2199,7 +2224,14 @@ emailForm?.addEventListener('submit', async (event) => {
 
     savePendingEmail(email);
     if (sentToEmail) sentToEmail.textContent = email;
-    if (devHint) devHint.hidden = !data.devMode;
+    if (devHint) {
+      if (data.devMode && data.fallback) {
+        devHint.textContent = '⚡ ' + (data.message || 'Email delivery failed. Check your server console for the 6-digit OTP code.');
+      } else {
+        devHint.innerHTML = '⚡ <strong>Dev Mode:</strong> No SMTP email is configured in <code>.env</code>. Check your terminal/server console for the 6-digit OTP code!';
+      }
+      devHint.hidden = !data.devMode;
+    }
     if (emailHint) emailHint.hidden = true;        // hide gmail warning once code is sent
     if (otpEmailRow) otpEmailRow.style.display = 'none';
     emailForm.hidden = true;
@@ -2253,6 +2285,11 @@ otpForm?.addEventListener('submit', async (event) => {
     });
     const data = await parseResponse(res);
     if (!res.ok) throw new Error(data.error || 'Invalid or expired code.');
+
+    try {
+      localStorage.setItem('lb_customer_session', 'active');
+      localStorage.setItem('lb_customer_email', data.email || email);
+    } catch (_) {}
 
     showRewards(data);
     if (data.newVisit) showVisitPopup(data);
@@ -2316,7 +2353,13 @@ changeEmailBtn?.addEventListener('click', () => {
 });
 
 logoutBtn.addEventListener('click', async () => {
-  try { await fetch('/api/logout', { method: 'POST' }); } catch (_) { }
+  try { await fetch('/api/logout', { method: 'POST', credentials: 'include' }); } catch (_) { }
+  try {
+    localStorage.removeItem('lb_customer_session');
+    localStorage.removeItem('lb_customer_email');
+    sessionStorage.removeItem('lb_customer_session');
+    sessionStorage.removeItem('lb_customer_email');
+  } catch (_) {}
   if (emailInput) emailInput.value = '';
   if (otpInput) otpInput.value = '';
   clearPendingEmail();
@@ -2359,7 +2402,10 @@ sessionStorage.setItem('lb_restaurant_id', currentRestaurantId);
 // Loads the social links and restaurant information from the server (/api/config)
 async function loadReviewLink() {
   try {
-    const res = await fetch('/api/config?restaurantId=' + currentRestaurantId);
+    const res = await (window.__earlyConfigPromise && window.__earlyRid === currentRestaurantId
+      ? window.__earlyConfigPromise
+      : fetch('/api/config?restaurantId=' + currentRestaurantId));
+    window.__earlyConfigPromise = null;
     const data = await parseResponse(res);
 
     if (data.restaurant) {
@@ -2398,6 +2444,13 @@ async function loadReviewLink() {
       if (rest.bannerSubtitle) {
         const cta = document.querySelector('.cta');
         if (cta) cta.textContent = rest.bannerSubtitle;
+      }
+      const mapsLink = document.getElementById('venue-maps-link');
+      const addrText = document.getElementById('venue-address-text');
+      if (mapsLink && (rest.mapsUrl || rest.address)) {
+        mapsLink.href = rest.mapsUrl || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([rest.name, rest.address].filter(Boolean).join(', ')));
+        if (addrText) addrText.textContent = rest.address || 'Directions';
+        mapsLink.hidden = false;
       }
       if (rest.bannerUrl) {
         const hero = document.querySelector('.hero');
@@ -2480,7 +2533,10 @@ async function init() {
   const hasPendingOtp = Boolean(loadPendingEmail());
 
   try {
-    const res = await fetch('/api/me?restaurantId=' + currentRestaurantId);
+    const res = await (window.__earlyMePromise && window.__earlyRid === currentRestaurantId
+      ? window.__earlyMePromise
+      : fetch('/api/me?restaurantId=' + currentRestaurantId, { credentials: 'include' }));
+    window.__earlyMePromise = null;
     const data = await parseResponse(res);
     if (res.ok) {
       showRewards(data);

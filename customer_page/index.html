@@ -8,15 +8,19 @@
     <meta name="description" content="Collect visit stamps, view visit history, and discover Loop Back partner restaurants." />
     <meta name="theme-color" content="#FFD814" />
 
-    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <!-- Google Fonts: Plus Jakarta Sans & Inter (deferred so initial paint is instant) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
-        rel="stylesheet" />
+    <script>
+        window.addEventListener('DOMContentLoaded', function () {
+            var l = document.createElement('link');
+            l.rel = 'stylesheet';
+            l.href = 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap';
+            document.head.appendChild(l);
+        });
+    </script>
 
     <link rel="stylesheet" href="/customer_page/styles.css" />
-    <link rel="stylesheet" href="styles.css" />
 </head>
 
 <body>
@@ -359,27 +363,11 @@
                         </div>
                         
                         <!-- Live Video Camera Viewfinder Box -->
-                        <div id="cameraScannerBox" style="width:100%;min-height:260px;background:#111;border-radius:14px;overflow:hidden;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                        <div id="cameraScannerBox" style="width:100%;min-height:280px;background:#111;border-radius:14px;overflow:hidden;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;">
                             <div id="qr-reader" style="width:100%;border:none;"></div>
                             <div id="cameraStatusMsg" style="position:absolute;bottom:10px;left:10px;right:10px;font-size:11px;color:#fff;background:rgba(0,0,0,0.75);padding:6px 10px;border-radius:8px;text-align:center;pointer-events:none;z-index:10;">
-                                Initializing camera... Align restaurant QR code inside frame.
+                                Point camera at the restaurant QR code.
                             </div>
-                        </div>
-
-                        <!-- Manual Select / Direct Link for Testing -->
-                        <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px;">
-                            <label for="quickVenueSelect" style="font-size:11.5px;font-weight:700;color:var(--color-muted);">Or Choose a Registered Restaurant:</label>
-                            <div style="display:flex;gap:6px;">
-                                <select id="quickVenueSelect" style="flex:1;height:38px;padding:0 8px;border-radius:8px;border:1.5px solid var(--color-line);font-size:12px;outline:none;">
-                                    <option value="">Loading registered restaurants...</option>
-                                </select>
-                                <button type="button" class="btn btn-yellow" id="simulateScanAction" style="height:38px;padding:0 12px;font-size:12px;white-space:nowrap;">
-                                    Open Pass &rarr;
-                                </button>
-                            </div>
-                            <p style="font-size:11px;color:var(--color-muted);margin:0;text-align:center;">
-                                Scanning directly opens the restaurant's loyalty &amp; rewards page.
-                            </p>
                         </div>
                     </div>
                 </div>
@@ -464,8 +452,7 @@
     <!-- Toast Notification Element -->
     <div id="lbToast" class="lb-toast"></div>
 
-    <!-- Live QR Camera Scanner Library (html5-qrcode) -->
-    <script src="/customer_page/html5-qrcode.min.js"></script>
+    <!-- Customer App Script (html5-qrcode is lazy-loaded when scanner opens) -->
     <script src="/customer_page/script.js"></script>
 </body>
 

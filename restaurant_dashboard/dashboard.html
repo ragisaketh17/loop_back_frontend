@@ -102,7 +102,12 @@
           <span class="sidebar-icon">🎨</span>
           <span>Customer Page & Banners</span>
         </a>
-        <!-- Tab 8: Restaurant Profile -->
+        <!-- Tab 8: Mail Customers -->
+        <a href="javascript:void(0)" class="sidebar-item" data-page="page-mail">
+          <span class="sidebar-icon">📧</span>
+          <span>Mail Customers</span>
+        </a>
+        <!-- Tab 9: Restaurant Profile -->
         <a href="javascript:void(0)" class="sidebar-item" data-page="page-profile" id="sidebar-profile-nav-btn">
           <span class="sidebar-icon">👤</span>
           <span>Restaurant Profile</span>
@@ -305,6 +310,7 @@
                     <th>Claimed</th>
                     <th>Last visit</th>
                     <th>First joined</th>
+                    <th>Action</th>
                   </tr>
                 </thead>
                 <tbody id="customers-body"></tbody>
@@ -410,9 +416,12 @@
                     </button>
                   </div>
                   <div style="margin-bottom:8px;">
-                    <div id="branding-cover-preview-box" style="width:100%;height:120px;border-radius:10px;background:#f8fafc;border:1.5px dashed #cbd5e1;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;">
-                      <img id="branding-cover-preview" src="" alt="Banner Preview" style="display:none;width:100%;height:100%;object-fit:cover;">
-                      <span id="branding-cover-placeholder" style="font-size:13px;color:#94a3b8;">No banner image uploaded yet</span>
+                    <div id="branding-cover-preview-box" style="width:100%;height:120px;border-radius:10px;background:#3b0021;border:1.5px dashed #cbd5e1;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;">
+                      <img id="branding-cover-preview" src="" alt="Banner Preview" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;">
+                      <div id="branding-cover-overlay" style="display:none;position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(53,0,29,0.78) 100%);align-items:center;justify-content:center;padding:10px;text-align:center;z-index:1;pointer-events:none;">
+                        <strong id="branding-cover-overlay-name" style="color:#FFD814;font-size:18px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,0.75);">RESTAURANT NAME</strong>
+                      </div>
+                      <span id="branding-cover-placeholder" style="position:relative;z-index:2;font-size:13px;color:#cbd5e1;">No banner image uploaded yet</span>
                     </div>
                   </div>
                   <input type="file" id="branding-cover-file" accept="image/*" style="font-size:12px;margin-bottom:4px;">
@@ -468,12 +477,12 @@
               <h4 style="margin:0 0 12px;font-size:14px;color:#FFD814;text-transform:uppercase;letter-spacing:0.05em;">Live Customer View Preview</h4>
               <div style="border:2px solid rgba(255,255,255,0.15);border-radius:14px;overflow:hidden;background:#35001d;box-shadow:0 8px 30px rgba(0,0,0,0.5);">
                 <div style="height:110px;position:relative;background:#4a0028;overflow:hidden;display:flex;align-items:center;justify-content:center;">
-                  <img id="mockup-banner-img" src="" alt="Mockup Banner" style="display:none;width:100%;height:100%;object-fit:cover;">
-                  <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(53,0,29,0.85) 100%);"></div>
-                  <div style="position:relative;z-index:2;text-align:center;padding:10px;">
+                  <img id="mockup-banner-img" src="" alt="Mockup Banner" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;">
+                  <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(53,0,29,0.82) 100%);z-index:1;"></div>
+                  <div style="position:relative;z-index:2;width:100%;text-align:center;padding:10px;">
                     <span style="font-size:10px;font-weight:700;color:#ffd60a;letter-spacing:1px;display:block;">↻ LOOPBACK</span>
-                    <strong id="mockup-banner-title" style="font-size:17px;color:#ffd60a;display:block;font-family:Impact,sans-serif;letter-spacing:0.5px;text-transform:uppercase;">RESTAURANT NAME</strong>
-                    <span id="mockup-banner-sub" style="font-size:11px;color:#fff;opacity:0.9;">Scan · Visit · Win</span>
+                    <strong id="mockup-banner-title" style="font-size:17px;color:#ffd60a;display:block;font-family:Impact,sans-serif;letter-spacing:0.5px;text-transform:uppercase;text-shadow:0 2px 8px rgba(0,0,0,0.75);">RESTAURANT NAME</strong>
+                    <span id="mockup-banner-sub" style="font-size:11px;color:#fff;opacity:0.95;text-shadow:0 1px 4px rgba(0,0,0,0.7);">Scan · Visit · Win</span>
                   </div>
                 </div>
                 <div style="padding:14px;background:#fff;color:#111;">
@@ -542,8 +551,14 @@
                 </div>
 
                 <div class="field" style="margin-top:14px;">
-                  <label for="prof-address">Physical Address</label>
+                  <label for="prof-address">Physical Address / Location</label>
                   <input id="prof-address" type="text" placeholder="Shop 12, Food Street, City Center">
+                </div>
+
+                <div class="field" style="margin-top:14px;">
+                  <label for="prof-maps-url">Google Maps Location Link (for Customer Directions)</label>
+                  <input id="prof-maps-url" type="url" placeholder="https://maps.google.com/?q=... (leave blank to auto-generate from address)">
+                  <small class="muted">Customers see a 📍 Maps button on your listing &amp; scan page to navigate straight to your restaurant.</small>
                 </div>
 
                 <div class="field" style="margin-top:14px;">
@@ -570,15 +585,18 @@
             <!-- Right: Identity Preview & Standee Summary Card -->
             <div>
               <div class="table-card" style="padding:20px;text-align:center;">
-                <div style="width:100%;height:110px;border-radius:10px;background:#3b0021;position:relative;overflow:hidden;margin-bottom:30px;">
-                  <img id="prof-card-cover" src="" alt="Cover" style="display:none;width:100%;height:100%;object-fit:cover;">
-                  <div id="prof-card-cover-fallback" style="width:100%;height:100%;background:linear-gradient(135deg, #3b0021, #d81b9b);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;">Loop Back Partner</div>
-                  <button type="button" id="prof-change-banner-btn" style="position:absolute;top:8px;right:8px;background:rgba(0,0,0,0.65);color:#fff;border:1px solid rgba(255,255,255,0.4);padding:4px 10px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;backdrop-filter:blur(4px);display:flex;align-items:center;gap:4px;">
+                <div style="width:100%;height:125px;border-radius:10px;background:#3b0021;position:relative;overflow:hidden;margin-bottom:30px;">
+                  <img id="prof-card-cover" src="" alt="Cover" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;">
+                  <div id="prof-card-cover-fallback" style="position:absolute;inset:0;width:100%;height:100%;background:linear-gradient(135deg, #3b0021, #d81b9b);z-index:0;"></div>
+                  <div id="prof-card-banner-overlay" style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0.22) 0%, rgba(30,0,18,0.68) 100%);display:flex;align-items:center;justify-content:center;padding:10px 16px 26px;text-align:center;z-index:1;pointer-events:none;">
+                    <strong id="prof-card-banner-title" style="color:#FFD814;font-size:16px;font-weight:800;letter-spacing:0.05em;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,0.8);">Restaurant</strong>
+                  </div>
+                  <button type="button" id="prof-change-banner-btn" style="position:absolute;top:8px;right:8px;z-index:3;background:rgba(0,0,0,0.65);color:#fff;border:1px solid rgba(255,255,255,0.4);padding:4px 10px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;backdrop-filter:blur(4px);display:flex;align-items:center;gap:4px;">
                     <span>🖼️ Change Banner</span>
                   </button>
-                  <div style="position:absolute;bottom:-25px;left:50%;transform:translateX(-50%);width:54px;height:54px;border-radius:50%;background:#FFD814;border:3px solid #fff;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,0.15);">
+                  <div style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);z-index:2;width:44px;height:44px;border-radius:50%;background:#FFD814;border:2.5px solid #fff;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,0.25);">
                     <img id="prof-card-logo" src="" alt="Logo" style="display:none;width:100%;height:100%;object-fit:cover;">
-                    <span id="prof-card-logo-fallback" style="font-size:24px;">🍽️</span>
+                    <span id="prof-card-logo-fallback" style="font-size:20px;">🍽️</span>
                   </div>
                 </div>
 
@@ -594,6 +612,10 @@
                     <span style="color:#64748b;">Venue ID:</span>
                     <strong id="prof-card-id">#1</strong>
                   </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding-top:6px;margin-top:6px;border-top:1px solid #e2e8f0;">
+                    <span style="color:#64748b;">Map Directions:</span>
+                    <a id="prof-card-maps-link" href="#" target="_blank" rel="noopener noreferrer" style="color:#2563eb;font-weight:700;text-decoration:none;">📍 Open Maps ↗</a>
+                  </div>
                 </div>
 
                 <button type="button" class="btn light btn-block" id="prof-change-banner-link-btn" style="padding:10px;font-size:13px;margin-bottom:8px;">
@@ -602,6 +624,105 @@
                 <button type="button" class="btn light btn-block" id="prof-manage-branding-btn" style="padding:10px;font-size:13px;">
                   🎨 Edit Customer Page &amp; Banners &rarr;
                 </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==============================================================
+             PAGE VIEW 9: MAIL CUSTOMERS (EMAIL TEMPLATES)
+             ============================================================== -->
+        <div class="dash-page-view" id="page-mail">
+          <div class="page-header-row">
+            <div>
+              <span class="page-eyebrow">Diner Engagement &amp; Campaigns</span>
+              <h2>📧 Mail Customers</h2>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1.15fr 0.85fr;gap:20px;align-items:start;">
+            <!-- Left: Composer & Templates -->
+            <div class="table-card" style="padding:24px;">
+              <form id="customer-mail-form">
+                <h3 style="margin:0 0 6px;font-size:16px;">Choose an Email Template</h3>
+                <p class="muted" style="font-size:12.5px;margin:0 0 14px;">Select a ready-made template or customize your own email to send to diners.</p>
+
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;" id="mail-template-pills">
+                  <button type="button" class="btn light mail-tpl-btn" data-tpl="offer" style="font-size:12px;padding:7px 12px;border:1px solid var(--line);">🎁 Special Offer</button>
+                  <button type="button" class="btn light mail-tpl-btn" data-tpl="miss_you" style="font-size:12px;padding:7px 12px;border:1px solid var(--line);">👋 We Miss You</button>
+                  <button type="button" class="btn light mail-tpl-btn" data-tpl="weekend" style="font-size:12px;padding:7px 12px;border:1px solid var(--line);">🎉 Weekend Feast</button>
+                  <button type="button" class="btn light mail-tpl-btn" data-tpl="thank_you" style="font-size:12px;padding:7px 12px;border:1px solid var(--line);">⭐ Thank You</button>
+                  <button type="button" class="btn light mail-tpl-btn" data-tpl="custom" style="font-size:12px;padding:7px 12px;border:1px solid var(--line);">✏️ Custom</button>
+                </div>
+
+                <div class="field">
+                  <label for="mail-target-type">Send To</label>
+                  <select id="mail-target-type" style="width:100%;height:40px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);font:inherit;font-size:13px;background:#fff;">
+                    <option value="single">Single Customer</option>
+                    <option value="all">All Customers of This Restaurant</option>
+                  </select>
+                </div>
+
+                <div id="mail-single-recipient-wrap" style="margin-top:12px;">
+                  <div class="field">
+                    <label for="mail-customer-select">Pick Existing Diner (optional)</label>
+                    <select id="mail-customer-select" style="width:100%;height:40px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);font:inherit;font-size:13px;background:#fff;">
+                      <option value="">-- Choose a diner or type email below --</option>
+                    </select>
+                  </div>
+                  <div class="field" style="margin-top:10px;">
+                    <label for="mail-recipient-email">Customer Email *</label>
+                    <input id="mail-recipient-email" type="email" placeholder="diner@example.com">
+                  </div>
+                </div>
+
+                <div class="field" style="margin-top:14px;">
+                  <label for="mail-subject">Email Subject *</label>
+                  <input id="mail-subject" type="text" required placeholder="e.g. A Special Loyalty Treat Awaits You!">
+                </div>
+
+                <div class="field" style="margin-top:14px;">
+                  <label for="mail-message">Email Message *</label>
+                  <textarea id="mail-message" rows="6" required style="width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--line);font:inherit;font-size:13px;resize:vertical;" placeholder="Write your message to customers..."></textarea>
+                </div>
+
+                <label style="display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;cursor:pointer;color:var(--ink);">
+                  <input type="checkbox" id="mail-include-location" checked style="width:16px;height:16px;">
+                  <span>Include restaurant address &amp; 📍 Google Maps navigation button</span>
+                </label>
+
+                <div id="mail-status-msg" class="err" role="status" style="margin:14px 0 6px;"></div>
+
+                <div style="margin-top:18px;display:flex;gap:10px;">
+                  <button class="btn" id="mail-send-btn" type="submit" style="padding:12px 24px;font-size:14px;">
+                    📤 Send Email to Customer
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Right: Live Branded Email Preview -->
+            <div class="table-card" style="padding:20px;background:#f8fafc;">
+              <h4 style="margin:0 0 12px;font-size:13px;text-transform:uppercase;letter-spacing:0.06em;color:#64748b;">Live Email Preview</h4>
+              <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,0.06);">
+                <div style="padding:20px 18px;text-align:center;background:#3b0021;border-bottom:3px solid #FFD814;">
+                  <span style="display:block;font-size:10px;font-weight:700;letter-spacing:1.2px;color:#FFD814;text-transform:uppercase;margin-bottom:4px;">↺ Loop Back Partner</span>
+                  <strong id="mail-preview-venue" style="font-size:18px;color:#ffffff;text-transform:uppercase;">RESTAURANT</strong>
+                </div>
+                <div style="padding:18px;">
+                  <div style="font-size:12px;color:#64748b;margin-bottom:10px;border-bottom:1px solid #f1f5f9;padding-bottom:8px;">
+                    <strong>Subject:</strong> <span id="mail-preview-subject" style="color:#0f172a;">Your email subject</span>
+                  </div>
+                  <div id="mail-preview-body" style="font-size:13.5px;line-height:1.6;color:#334155;white-space:pre-wrap;min-height:90px;">Select a template on the left to preview your email.</div>
+                  <div id="mail-preview-location-box" style="margin-top:14px;padding:10px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:12px;color:#475569;">
+                    <strong style="display:block;color:#0f172a;margin-bottom:2px;">📍 Visit Us</strong>
+                    <span id="mail-preview-address">Restaurant Location</span><br>
+                    <span style="display:inline-block;margin-top:6px;background:#eff6ff;color:#1d4ed8;padding:4px 10px;border-radius:5px;font-weight:700;font-size:11px;">Navigate on Google Maps &rarr;</span>
+                  </div>
+                  <div style="text-align:center;margin-top:16px;">
+                    <span style="display:inline-block;background:#FFD814;color:#111;font-weight:700;font-size:12.5px;padding:9px 20px;border-radius:7px;">View My Loyalty Rewards &rarr;</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
