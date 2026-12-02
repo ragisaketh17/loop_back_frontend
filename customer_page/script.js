@@ -21,12 +21,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const magicEmail = urlParams.get('email');
     const verifiedParam = urlParams.get('verified');
     if (magicEmail && verifiedParam === '1') {
+        const cleanEmail = magicEmail.trim().toLowerCase();
+        localStorage.setItem('lb_customer_session', 'active');
+        localStorage.setItem('lb_customer_email', cleanEmail);
         sessionStorage.setItem('lb_customer_session', 'active');
-        sessionStorage.setItem('lb_customer_email', magicEmail.trim().toLowerCase());
+        sessionStorage.setItem('lb_customer_email', cleanEmail);
     }
 
     // State
-    let currentCustomerEmail = sessionStorage.getItem('lb_customer_email') || '';
+    let currentCustomerEmail = localStorage.getItem('lb_customer_email') || sessionStorage.getItem('lb_customer_email') || '';
     let currentVisitCount = 0;
     let restaurantData = null;
     let currentOffers = [];
@@ -104,8 +107,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const handleSignOut = async () => {
         try {
-            await fetch(`${API_BASE}/api/logout`, { method: 'POST' });
+            await fetch(`${API_BASE}/api/logout`, { method: 'POST', credentials: 'include' });
         } catch (_) {}
+        localStorage.removeItem('lb_customer_session');
+        localStorage.removeItem('lb_customer_email');
         sessionStorage.removeItem('lb_customer_session');
         sessionStorage.removeItem('lb_customer_email');
         currentCustomerEmail = '';
@@ -121,14 +126,33 @@ document.addEventListener('DOMContentLoaded', () => {
         profileViewSignOutBtn.addEventListener('click', handleSignOut);
     }
 
-    function checkTabSession() {
-        const isSessionActive = sessionStorage.getItem('lb_customer_session') === 'active';
-        if (!isSessionActive) {
-            showLoginScreen();
-        } else {
-            currentCustomerEmail = sessionStorage.getItem('lb_customer_email') || '';
+    async function checkTabSession() {
+        const isLocalActive = localStorage.getItem('lb_customer_session') === 'active' ||
+                              sessionStorage.getItem('lb_customer_session') === 'active';
+        if (isLocalActive) {
+            currentCustomerEmail = localStorage.getItem('lb_customer_email') || sessionStorage.getItem('lb_customer_email') || '';
             showAppScreen();
+            return;
         }
+
+        // Fallback: check server session cookie (/api/me) so returning customers or new tabs stay signed in
+        try {
+            const res = await fetch(`${API_BASE}/api/me?restaurantId=${selectedRestaurantId}`, { credentials: 'include' });
+            if (res.ok) {
+                const meData = await res.json();
+                if (meData && meData.email) {
+                    currentCustomerEmail = meData.email;
+                    localStorage.setItem('lb_customer_session', 'active');
+                    localStorage.setItem('lb_customer_email', currentCustomerEmail);
+                    sessionStorage.setItem('lb_customer_session', 'active');
+                    sessionStorage.setItem('lb_customer_email', currentCustomerEmail);
+                    showAppScreen();
+                    return;
+                }
+            }
+        } catch (_) {}
+
+        showLoginScreen();
     }
 
     // --------------------------------------------------------------------------
@@ -280,7 +304,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 const data = await res.json();
                 if (!res.ok) throw new Error(data.error || 'Incorrect passcode.');
 
-                // Successfully verified! Save session and show app screen
+                // Successfully verified! Save persistent session and show app screen
+                localStorage.setItem('lb_customer_session', 'active');
+                localStorage.setItem('lb_customer_email', pendingOtpEmail);
                 sessionStorage.setItem('lb_customer_session', 'active');
                 sessionStorage.setItem('lb_customer_email', pendingOtpEmail);
                 currentCustomerEmail = pendingOtpEmail;
@@ -325,12 +351,22 @@ document.addEventListener('DOMContentLoaded', () => {
     async function fetchActiveRestaurantAndStatus() {
         try {
             // First fetch customer status from /api/me
-            const meRes = await fetch(`${API_BASE}/api/me?restaurantId=${selectedRestaurantId}`);
+            const meRes = await fetch(`${API_BASE}/api/me?restaurantId=${selectedRestaurantId}`, { credentials: 'include' });
             if (meRes.ok) {
                 const meData = await meRes.json();
                 currentVisitCount = Number(meData.visits || 0);
                 currentOffers = meData.offers || [];
+                if (meData.email && !currentCustomerEmail) {
+                    currentCustomerEmail = meData.email;
+                    localStorage.setItem('lb_customer_session', 'active');
+                    localStorage.setItem('lb_customer_email', currentCustomerEmail);
+                    updateCustomerUiState();
+                }
             } else if (meRes.status === 401) {
+                localStorage.removeItem('lb_customer_session');
+                localStorage.removeItem('lb_customer_email');
+                sessionStorage.removeItem('lb_customer_session');
+                sessionStorage.removeItem('lb_customer_email');
                 showLoginScreen();
                 return;
             }
@@ -604,7 +640,6 @@ document.addEventListener('DOMContentLoaded', () => {
     async function loadExploreDirectory() {
         const homeGrid = document.getElementById('homeRegisteredVenuesGrid');
         const exploreGrid = document.getElementById('exploreVenuesGrid');
-        const quickSelect = document.getElementById('quickVenueSelect');
         const badge = document.getElementById('venueCountBadge');
 
         try {
@@ -615,15 +650,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 const venues = json.data;
                 if (badge) badge.textContent = `${venues.length} Registered Venues`;
 
-                // Populate scanner dropdown for quick test/select
-                if (quickSelect) {
-                    quickSelect.innerHTML = venues.map(v => 
-                        `<option value="${v.id}">${escapeHTML(v.business_name)} (${escapeHTML(v.address || 'Partner')})</option>`
-                    ).join('');
-                }
-
-                // Build rich registered restaurant cards
-                const cardsHtml = venues.map(v => `
+                // Build rich registered restaurant cards with Google Maps navigation
+                const cardsHtml = venues.map(v => {
+                    const fallbackMaps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([v.business_name, v.address].filter(Boolean).join(', '))}`;
+                    const navUrl = v.mapsUrl || fallbackMaps;
+                    return `
                     <div class="explore-card">
                         <div class="explore-card-top">
                             <div class="explore-avatar">🍽️</div>
@@ -637,12 +668,16 @@ document.addEventListener('DOMContentLoaded', () => {
                             <span class="perk-ico">🎁</span>
                             <span>Reward: ${v.firstRewardMilestone ? `Milestone at ${v.firstRewardMilestone} visits` : 'Free reward on 3rd visit'}</span>
                         </div>
-                        <div class="explore-action-row">
+                        <div class="explore-action-row" style="gap:8px;flex-wrap:wrap;">
                             <span class="distance-pill">${v.customerVisits > 0 ? `${v.customerVisits} Visits Logged` : 'Registered Venue'}</span>
-                            <button type="button" class="explore-btn" onclick="openVenueLoyalty(${v.id})">Scan / Open Pass &rarr;</button>
+                            <div style="display:flex;gap:6px;margin-left:auto;align-items:center;">
+                                ${navUrl ? `<a href="${escapeHTML(navUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:4px;padding:7px 10px;border-radius:8px;background:#eef2ff;color:#1d4ed8;font-size:11.5px;font-weight:700;text-decoration:none;border:1px solid #c7d2fe;">📍 Maps</a>` : ''}
+                                <button type="button" class="explore-btn" onclick="openVenueLoyalty(${v.id})">Scan QR &rarr;</button>
+                            </div>
                         </div>
                     </div>
-                `).join('');
+                `;
+                }).join('');
 
                 if (homeGrid) homeGrid.innerHTML = cardsHtml;
                 if (exploreGrid) exploreGrid.innerHTML = cardsHtml;
@@ -657,11 +692,9 @@ document.addEventListener('DOMContentLoaded', () => {
         openVenueLoyalty(id);
     };
 
-    window.openVenueLoyalty = (id) => {
-        const selectEl = document.getElementById('quickVenueSelect');
-        if (selectEl && id) selectEl.value = id;
+    window.openVenueLoyalty = () => {
         openScanner();
-        showToast("📷 Please scan the venue QR code at the counter");
+        showToast("📷 Point your camera at the restaurant QR code");
     };
 
     async function loadActiveAdBanner() {
@@ -696,13 +729,35 @@ document.addEventListener('DOMContentLoaded', () => {
     const dockScanPill = document.getElementById('dockScanPill');
     const scannerModal = document.getElementById('scannerModal');
     const closeScanModal = document.getElementById('closeScanModal');
-    const simulateScanAction = document.getElementById('simulateScanAction');
 
     let html5QrScanner = null;
     let isCameraActive = false;
 
+    let qrLibPromise = null;
+    function loadQrScannerLib() {
+        if (typeof Html5Qrcode !== 'undefined') return Promise.resolve();
+        if (qrLibPromise) return qrLibPromise;
+        qrLibPromise = new Promise((resolve, reject) => {
+            const s = document.createElement('script');
+            s.src = '/customer_page/html5-qrcode.min.js';
+            s.onload = () => resolve();
+            s.onerror = () => reject(new Error('Failed to load scanner module'));
+            document.body.appendChild(s);
+        });
+        return qrLibPromise;
+    }
+
     async function startCameraScanner() {
         const statusMsg = document.getElementById('cameraStatusMsg');
+        if (typeof Html5Qrcode === 'undefined') {
+            if (statusMsg) statusMsg.textContent = "Loading camera scanner...";
+            try {
+                await loadQrScannerLib();
+            } catch (_) {
+                if (statusMsg) statusMsg.textContent = "Camera module not ready. Select a restaurant below.";
+                return;
+            }
+        }
         if (typeof Html5Qrcode === 'undefined') {
             if (statusMsg) statusMsg.textContent = "Camera module not ready. Select a restaurant below.";
             return;
@@ -756,9 +811,11 @@ document.addEventListener('DOMContentLoaded', () => {
         let targetRestaurantId = 1;
 
         try {
-            // Check if it's a full URL containing restaurantId
+            // Check if it's a full URL containing restaurantId or venue
             const urlObj = new URL(qrText, window.location.origin);
-            const rid = urlObj.searchParams.get("restaurantId") || urlObj.searchParams.get("restaurant_id");
+            const rid = urlObj.searchParams.get("restaurantId") ||
+                        urlObj.searchParams.get("restaurant_id") ||
+                        urlObj.searchParams.get("venue");
             if (rid) {
                 targetRestaurantId = parseInt(rid, 10);
             }
@@ -768,8 +825,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (match) targetRestaurantId = parseInt(match[1], 10);
         }
 
-        // Direct redirect / login into the scanned restaurant's web page!
-        window.location.href = `/customer?restaurantId=${targetRestaurantId}&counted=1`;
+        // Route through /scan so an active session records the visit and redirects to the venue pass
+        window.location.href = `/scan?restaurantId=${targetRestaurantId}`;
     }
 
     function openScanner() {
@@ -789,16 +846,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (triggerScanModal) triggerScanModal.addEventListener('click', openScanner);
     if (dockScanPill) dockScanPill.addEventListener('click', openScanner);
     if (closeScanModal) closeScanModal.addEventListener('click', closeScanner);
-
-    if (simulateScanAction) {
-        simulateScanAction.addEventListener('click', () => {
-            const selectEl = document.getElementById('quickVenueSelect');
-            const chosenId = selectEl && selectEl.value ? parseInt(selectEl.value, 10) : (selectedRestaurantId || 1);
-            stopCameraScanner();
-            closeScanner();
-            window.location.href = `/customer/venue.html?restaurantId=${chosenId}`;
-        });
-    }
 
     // Initialize on page load
     checkTabSession();

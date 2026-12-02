@@ -206,6 +206,19 @@ function showCustomers() {
       tr.append(el("td", String(v)));
     }
 
+    const actionTd = document.createElement("td");
+    const mailBtn = document.createElement("button");
+    mailBtn.type = "button";
+    mailBtn.className = "btn light";
+    mailBtn.style.cssText = "padding:4px 10px;font-size:11.5px;border:1px solid var(--line);";
+    mailBtn.textContent = "📧 Mail";
+    mailBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openCustomerMailComposer(c.email);
+    });
+    actionTd.append(mailBtn);
+    tr.append(actionTd);
+
     // Toggle customer visit detail on click
     tr.addEventListener("click", () => toggleCustomer(tr, c.email));
     tbody.append(tr);
@@ -245,7 +258,7 @@ async function toggleCustomer(tr, email) {
   const row = document.createElement("tr");
   row.className = "detail-row";
   const td = document.createElement("td");
-  td.colSpan = 5;
+  td.colSpan = 6;
   td.append(el("div", "Loading...", "panel muted"));
   row.append(td);
   tr.after(row);
@@ -440,12 +453,23 @@ async function load(force) {
       if ($("prof-email")) $("prof-email").value = rest.email || "";
       if ($("prof-phone")) $("prof-phone").value = rest.phone || "";
       if ($("prof-address")) $("prof-address").value = rest.address || "";
+      if ($("prof-maps-url")) $("prof-maps-url").value = rest.mapsUrl || "";
       if ($("prof-opening-hours")) $("prof-opening-hours").value = rest.openingHours || "";
       if ($("prof-password")) $("prof-password").value = "";
       if ($("prof-card-name")) $("prof-card-name").textContent = rest.name || "Restaurant";
       if ($("prof-card-owner")) $("prof-card-owner").textContent = `Owner: ${rest.owner || "Manager"}`;
       if ($("prof-card-id")) $("prof-card-id").textContent = `#${rest.id || 1}`;
       if ($("prof-card-scan-url") && rest.customerScanUrl) $("prof-card-scan-url").value = rest.customerScanUrl;
+      if ($("prof-card-maps-link")) {
+        const fallbackMap = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([rest.name, rest.address].filter(Boolean).join(", "))}`;
+        $("prof-card-maps-link").href = rest.mapsNavigateUrl || rest.mapsUrl || fallbackMap;
+      }
+      window.__currentRestaurantInfo = rest;
+      populateMailPage(rest, customers);
+
+      const bannerHeading = (rest.bannerTitle || rest.name || "RESTAURANT").toUpperCase();
+      if ($("prof-card-banner-title")) $("prof-card-banner-title").textContent = (rest.name || rest.bannerTitle || "Restaurant").toUpperCase();
+      if ($("branding-cover-overlay-name")) $("branding-cover-overlay-name").textContent = bannerHeading;
 
       if (rest.logo) {
         if ($("prof-card-logo")) {
@@ -458,17 +482,8 @@ async function load(force) {
         if ($("prof-card-logo-fallback")) $("prof-card-logo-fallback").style.display = "inline";
       }
 
-      if (rest.bannerUrl) {
-        if ($("prof-card-cover")) {
-          $("prof-card-cover").src = rest.bannerUrl;
-          $("prof-card-cover").style.display = "block";
-        }
-        if ($("prof-card-cover-fallback")) $("prof-card-cover-fallback").style.display = "none";
-        if ($("branding-remove-banner-btn")) $("branding-remove-banner-btn").style.display = "inline-block";
-      } else {
-        if ($("prof-card-cover")) $("prof-card-cover").style.display = "none";
-        if ($("prof-card-cover-fallback")) $("prof-card-cover-fallback").style.display = "flex";
-        if ($("branding-remove-banner-btn")) $("branding-remove-banner-btn").style.display = "none";
+      if ($("branding-remove-banner-btn")) {
+        $("branding-remove-banner-btn").style.display = rest.bannerUrl ? "inline-block" : "none";
       }
 
       if (rest.logo) {
@@ -480,17 +495,6 @@ async function load(force) {
       } else {
         if ($("sidebar-logo-img")) $("sidebar-logo-img").style.display = "none";
         if ($("sidebar-logo-initial")) $("sidebar-logo-initial").style.display = "inline";
-      }
-
-      if (rest.bannerUrl) {
-        if ($("sidebar-cover-img")) {
-          $("sidebar-cover-img").src = rest.bannerUrl;
-          $("sidebar-cover-img").style.display = "block";
-        }
-        if ($("sidebar-cover-fallback")) $("sidebar-cover-fallback").style.display = "none";
-      } else {
-        if ($("sidebar-cover-img")) $("sidebar-cover-img").style.display = "none";
-        if ($("sidebar-cover-fallback")) $("sidebar-cover-fallback").style.display = "block";
       }
 
       // Populate Full-Screen Customer Page & Banners Management View
@@ -506,22 +510,14 @@ async function load(force) {
         $("branding-preview-btn").href = rest.customerScanUrl;
       }
 
-      // Update Live Mockup Card
-      if ($("mockup-banner-title")) $("mockup-banner-title").textContent = (rest.bannerTitle || rest.name || "RESTAURANT").toUpperCase();
+      // Update Live Mockup Card & Cover Preview Overlay
+      if ($("mockup-banner-title")) $("mockup-banner-title").textContent = bannerHeading;
       if ($("mockup-banner-sub")) $("mockup-banner-sub").textContent = rest.bannerSubtitle || "Scan · Visit · Win";
-      if (rest.bannerUrl && $("mockup-banner-img")) {
-        $("mockup-banner-img").src = rest.bannerUrl;
-        $("mockup-banner-img").style.display = "block";
-      }
+      applyBannerPreview(rest.bannerUrl || "");
       if (rest.logo && $("branding-logo-preview")) {
         $("branding-logo-preview").src = rest.logo;
         $("branding-logo-preview").style.display = "block";
         if ($("branding-logo-fallback")) $("branding-logo-fallback").style.display = "none";
-      }
-      if (rest.bannerUrl && $("branding-cover-preview")) {
-        $("branding-cover-preview").src = rest.bannerUrl;
-        $("branding-cover-preview").style.display = "block";
-        if ($("branding-cover-placeholder")) $("branding-cover-placeholder").style.display = "none";
       }
 
       // QR Code image & download link with Restaurant Owner Standee
@@ -678,6 +674,42 @@ $("branding-logo-file")?.addEventListener("change", (e) => {
   reader.readAsDataURL(file);
 });
 
+function applyBannerPreview(src) {
+  const hasBanner = Boolean(src);
+  if ($("branding-cover-preview")) {
+    $("branding-cover-preview").src = src || "";
+    $("branding-cover-preview").style.display = hasBanner ? "block" : "none";
+  }
+  if ($("branding-cover-overlay")) {
+    $("branding-cover-overlay").style.display = hasBanner ? "flex" : "none";
+  }
+  if ($("branding-cover-placeholder")) {
+    $("branding-cover-placeholder").style.display = hasBanner ? "none" : "inline";
+  }
+  if ($("mockup-banner-img")) {
+    $("mockup-banner-img").src = src || "";
+    $("mockup-banner-img").style.display = hasBanner ? "block" : "none";
+  }
+  if ($("sidebar-cover-img")) {
+    $("sidebar-cover-img").src = src || "";
+    $("sidebar-cover-img").style.display = hasBanner ? "block" : "none";
+  }
+  if ($("sidebar-cover-fallback")) {
+    $("sidebar-cover-fallback").style.display = hasBanner ? "none" : "block";
+  }
+  if ($("prof-card-cover")) {
+    $("prof-card-cover").src = src || "";
+    $("prof-card-cover").style.display = hasBanner ? "block" : "none";
+  }
+  if ($("prof-card-cover-fallback")) {
+    $("prof-card-cover-fallback").style.display = hasBanner ? "none" : "block";
+  }
+  const titleVal = $("branding-title")?.value.trim() || $("prof-card-name")?.textContent || "RESTAURANT NAME";
+  if ($("branding-cover-overlay-name")) {
+    $("branding-cover-overlay-name").textContent = titleVal.toUpperCase();
+  }
+}
+
 // Handle cover banner file selection
 $("branding-cover-file")?.addEventListener("change", (e) => {
   const file = e.target.files?.[0];
@@ -685,29 +717,22 @@ $("branding-cover-file")?.addEventListener("change", (e) => {
   const reader = new FileReader();
   reader.onload = (evt) => {
     currentCoverBase64 = evt.target?.result;
-    if ($("branding-cover-preview")) {
-      $("branding-cover-preview").src = currentCoverBase64;
-      $("branding-cover-preview").style.display = "block";
-    }
-    if ($("branding-cover-placeholder")) $("branding-cover-placeholder").style.display = "none";
-    if ($("mockup-banner-img")) {
-      $("mockup-banner-img").src = currentCoverBase64;
-      $("mockup-banner-img").style.display = "block";
-    }
-    if ($("sidebar-cover-img")) {
-      $("sidebar-cover-img").src = currentCoverBase64;
-      $("sidebar-cover-img").style.display = "block";
-    }
-    if ($("sidebar-cover-fallback")) $("sidebar-cover-fallback").style.display = "none";
+    applyBannerPreview(currentCoverBase64);
   };
   reader.readAsDataURL(file);
 });
 
-// Live text update on mockup card
+// Handle cover banner URL paste/typing
+$("branding-cover-url")?.addEventListener("input", (e) => {
+  currentCoverBase64 = null;
+  applyBannerPreview(e.target.value.trim());
+});
+
+// Live text update on mockup card & banner overlay
 $("branding-title")?.addEventListener("input", (e) => {
-  if ($("mockup-banner-title")) {
-    $("mockup-banner-title").textContent = (e.target.value || "RESTAURANT NAME").toUpperCase();
-  }
+  const upperTitle = (e.target.value || "RESTAURANT NAME").toUpperCase();
+  if ($("mockup-banner-title")) $("mockup-banner-title").textContent = upperTitle;
+  if ($("branding-cover-overlay-name")) $("branding-cover-overlay-name").textContent = upperTitle;
 });
 $("branding-subtitle")?.addEventListener("input", (e) => {
   if ($("mockup-banner-sub")) {
@@ -777,9 +802,7 @@ $("branding-remove-banner-btn")?.addEventListener("click", async () => {
     if (d.ok) {
       currentCoverBase64 = null;
       if ($("branding-cover-url")) $("branding-cover-url").value = "";
-      if ($("branding-cover-preview")) $("branding-cover-preview").style.display = "none";
-      if ($("branding-cover-placeholder")) $("branding-cover-placeholder").style.display = "inline";
-      if ($("mockup-hero-bg")) $("mockup-hero-bg").style.display = "none";
+      applyBannerPreview("");
       if ($("branding-remove-banner-btn")) $("branding-remove-banner-btn").style.display = "none";
       alert("Banner image removed successfully!");
       load();
@@ -822,6 +845,7 @@ $("restaurant-profile-form")?.addEventListener("submit", async (e) => {
     email: $("prof-email")?.value.trim(),
     phone: $("prof-phone")?.value.trim(),
     address: $("prof-address")?.value.trim(),
+    maps_url: $("prof-maps-url")?.value.trim(),
     opening_hours: $("prof-opening-hours")?.value.trim(),
     password: $("prof-password")?.value.trim() || undefined
   };
@@ -918,36 +942,17 @@ async function downloadStandeeWithDetails(rest) {
       qrImg.onerror = resolve;
       qrImg.src = rest.qrCodeDataUrl;
     });
-    ctx.drawImage(qrImg, 220, 360, 560, 560);
+    ctx.drawImage(qrImg, 210, 380, 580, 580);
   }
 
   ctx.fillStyle = "#666666";
-  ctx.font = "500 20px sans-serif";
-  ctx.fillText("Instant Visit Stamps · Zero App Download Required", 500, 950);
-
-  // Bottom Scan link box
-  ctx.fillStyle = "rgba(255, 255, 255, 0.12)";
-  ctx.beginPath();
-  if (typeof ctx.roundRect === "function") {
-    ctx.roundRect(100, 1020, 800, 130, 18);
-  } else {
-    ctx.rect(100, 1020, 800, 130);
-  }
-  ctx.fill();
-
-  ctx.fillStyle = "#FFD814";
-  ctx.font = "bold 22px sans-serif";
-  ctx.fillText("CUSTOMER SCAN LINK", 500, 1060);
-
-  ctx.fillStyle = "#FFFFFF";
-  ctx.font = "bold 24px monospace";
-  const linkText = rest.customerScanUrl || `${window.location.origin}/customer?restaurantId=${rest.id || 1}`;
-  ctx.fillText(linkText, 500, 1110);
+  ctx.font = "500 22px sans-serif";
+  ctx.fillText("Instant Visit Stamps · Zero App Download Required", 500, 1020);
 
   // Footer
-  ctx.fillStyle = "rgba(255, 255, 255, 0.7)";
-  ctx.font = "500 20px sans-serif";
-  ctx.fillText("Powered by Loop Back Loyalty Platform · Team Up!", 500, 1270);
+  ctx.fillStyle = "rgba(255, 255, 255, 0.78)";
+  ctx.font = "600 22px sans-serif";
+  ctx.fillText("Powered by Loop Back Loyalty Platform · Team Up!", 500, 1220);
 
   // Trigger download
   const dlLink = document.createElement("a");
@@ -1271,7 +1276,178 @@ $("sidebar-logout-btn")?.addEventListener("click", async () => {
 });
 
 /* ====================================================================
-   17. INITIALIZATION CALL
+   17. CUSTOMER EMAIL TEMPLATES & COMPOSER
+   ==================================================================== */
+
+function getMailTemplates(venueName) {
+  const name = venueName || "Our Restaurant";
+  return {
+    offer: {
+      subject: `🎁 Special Loyalty Offer Waiting at ${name}!`,
+      message: `Hi there!\n\nAs a valued Loop Back diner at ${name}, we have a special reward waiting for you on your next visit.\n\nJust scan our counter QR code when you dine in to collect your visit stamp and unlock your discount!`
+    },
+    miss_you: {
+      subject: `👋 We Miss You at ${name} — Come Grab a Bite!`,
+      message: `Hello!\n\nIt's been a little while since your last visit to ${name}. Stop by this week for your favorite dishes and add another visit stamp toward your next free reward!\n\nWe look forward to hosting you soon.`
+    },
+    weekend: {
+      subject: `🎉 Weekend Special & Loyalty Perks at ${name}!`,
+      message: `Happy Weekend!\n\nCelebrate with friends and family at ${name}. Dine with us this weekend and scan at the billing counter to keep progressing toward your VIP rewards!`
+    },
+    thank_you: {
+      subject: `⭐ Thank You for Dining at ${name}!`,
+      message: `Thank you for visiting ${name}!\n\nWe appreciate your support and hope you loved your meal. Your loyalty stamps are saved — see you again soon for your next reward!`
+    },
+    custom: {
+      subject: `Update from ${name}`,
+      message: ""
+    }
+  };
+}
+
+function updateMailPreview() {
+  const venue = window.__currentRestaurantInfo?.name || "Restaurant";
+  const addr = window.__currentRestaurantInfo?.address || "";
+  if ($("mail-preview-venue")) $("mail-preview-venue").textContent = venue.toUpperCase();
+  if ($("mail-preview-subject")) $("mail-preview-subject").textContent = $("mail-subject")?.value.trim() || "Email Subject";
+  if ($("mail-preview-body")) $("mail-preview-body").textContent = $("mail-message")?.value || "Write your message...";
+  if ($("mail-preview-address")) $("mail-preview-address").textContent = addr || venue;
+  if ($("mail-preview-location-box")) {
+    $("mail-preview-location-box").style.display = $("mail-include-location")?.checked ? "block" : "none";
+  }
+}
+
+function applyMailTemplate(tplKey) {
+  const venue = window.__currentRestaurantInfo?.name || "Restaurant";
+  const tpls = getMailTemplates(venue);
+  const tpl = tpls[tplKey] || tpls.offer;
+  if ($("mail-subject")) $("mail-subject").value = tpl.subject;
+  if ($("mail-message")) $("mail-message").value = tpl.message;
+  document.querySelectorAll(".mail-tpl-btn").forEach((btn) => {
+    const active = btn.getAttribute("data-tpl") === tplKey;
+    btn.style.background = active ? "#FFD814" : "";
+    btn.style.color = active ? "#111" : "";
+    btn.style.fontWeight = active ? "700" : "";
+  });
+  updateMailPreview();
+}
+
+function populateMailPage(rest, customerList) {
+  const sel = $("mail-customer-select");
+  if (sel) {
+    const prev = sel.value;
+    sel.replaceChildren();
+    const defaultOpt = document.createElement("option");
+    defaultOpt.value = "";
+    defaultOpt.textContent = `-- Choose a diner (${(customerList || []).length} total) --`;
+    sel.append(defaultOpt);
+    (customerList || []).forEach((c) => {
+      const opt = document.createElement("option");
+      opt.value = c.email || "";
+      opt.textContent = `${c.email || ""} (${c.visits || 0} visits)`;
+      sel.append(opt);
+    });
+    if (prev) sel.value = prev;
+  }
+  const targetSel = $("mail-target-type");
+  if (targetSel && targetSel.options[1]) {
+    targetSel.options[1].textContent = `All Customers of This Restaurant (${(customerList || []).length})`;
+  }
+  if ($("mail-subject") && !$("mail-subject").value) {
+    applyMailTemplate("offer");
+  } else {
+    updateMailPreview();
+  }
+}
+
+function openCustomerMailComposer(email) {
+  switchDashPage("page-mail");
+  if ($("mail-target-type")) $("mail-target-type").value = "single";
+  if ($("mail-single-recipient-wrap")) $("mail-single-recipient-wrap").style.display = "block";
+  if ($("mail-customer-select")) $("mail-customer-select").value = email || "";
+  if ($("mail-recipient-email")) $("mail-recipient-email").value = email || "";
+  if (!$("mail-subject")?.value) applyMailTemplate("offer");
+  updateMailPreview();
+}
+
+document.querySelectorAll(".mail-tpl-btn").forEach((btn) => {
+  btn.addEventListener("click", () => applyMailTemplate(btn.getAttribute("data-tpl")));
+});
+
+$("mail-target-type")?.addEventListener("change", (e) => {
+  const isSingle = e.target.value === "single";
+  if ($("mail-single-recipient-wrap")) $("mail-single-recipient-wrap").style.display = isSingle ? "block" : "none";
+});
+
+$("mail-customer-select")?.addEventListener("change", (e) => {
+  if ($("mail-recipient-email") && e.target.value) {
+    $("mail-recipient-email").value = e.target.value;
+  }
+});
+
+["mail-subject", "mail-message"].forEach((id) => {
+  $(id)?.addEventListener("input", updateMailPreview);
+});
+$("mail-include-location")?.addEventListener("change", updateMailPreview);
+
+$("customer-mail-form")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const msg = $("mail-status-msg");
+  const btn = $("mail-send-btn");
+  const targetType = $("mail-target-type")?.value || "single";
+  const recipientEmail = $("mail-recipient-email")?.value.trim() || $("mail-customer-select")?.value || "";
+  const subject = $("mail-subject")?.value.trim();
+  const message = $("mail-message")?.value.trim();
+  const includeLocation = Boolean($("mail-include-location")?.checked);
+
+  if (msg) {
+    msg.style.color = "";
+    msg.textContent = "";
+  }
+  if (targetType === "single" && !recipientEmail) {
+    if (msg) msg.textContent = "Please choose or enter a customer email address.";
+    return;
+  }
+
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = "Sending email...";
+  }
+
+  try {
+    const res = await fetch("/admin/mail-customers" + (selectedRestaurantId ? `?restaurantId=${selectedRestaurantId}` : ""), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ targetType, recipientEmail, subject, message, includeLocation })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+      if (msg) {
+        msg.style.color = "#c34b4b";
+        msg.textContent = data.error || "Failed to send email.";
+      }
+    } else {
+      if (msg) {
+        msg.style.color = "#10b981";
+        msg.textContent = "✓ " + (data.message || "Email sent successfully!");
+      }
+      setTimeout(() => { if (msg) msg.textContent = ""; }, 5000);
+    }
+  } catch (err) {
+    if (msg) {
+      msg.style.color = "#c34b4b";
+      msg.textContent = "Network error sending email.";
+    }
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = "📤 Send Email to Customer";
+    }
+  }
+});
+
+/* ====================================================================
+   18. INITIALIZATION CALL
    Triggers initial data load when the script is parsed and ready.
    ==================================================================== */
 load();

@@ -182,6 +182,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 email: regForm.elements.email.value.trim(),
                 phone: regForm.elements.phone.value.trim(),
                 address: regForm.elements.city.value.trim(),
+                maps_url: regForm.elements.mapsUrl ? regForm.elements.mapsUrl.value.trim() : '',
                 password: regForm.elements.password ? regForm.elements.password.value : ''
             };
 
