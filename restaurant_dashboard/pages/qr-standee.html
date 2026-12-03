@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Qr Standee | Loop Back</title>
+    <link rel="stylesheet" href="/restaurant/css/dashboard.css">
+    <link rel="stylesheet" href="/restaurant/css/sections.css">
+  </head>
+  <body>
+    <div class="dash-page-view" id="page-qr">
+      <div class="page-header-row">
+        <div>
+          <span class="page-eyebrow">Billing Counter QR Standee</span>
+          <h2 id="qr-section-title">Billing QR Standee</h2>
+        </div>
+      </div>
+
+      <div class="qr-hero-card">
+        <div class="standee-preview">
+          <span style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#FFD814;">Billing Counter Standee</span>
+          <h4 id="qr-standee-venue-name" style="margin:4px 0 12px;font-size:15px;color:#fff;">VENUE NAME</h4>
+          <div class="standee-qr-frame">
+            <img id="counter-qr-image" src="" alt="Billing Counter QR Code">
+          </div>
+          <p style="font-size:11px;color:rgba(255,255,255,0.7);margin:0;">Scan with Phone Camera to Log Visit & Redeem Perks</p>
+        </div>
+
+        <div class="standee-instructions">
+          <h3>Print & Place at the Billing Counter</h3>
+          <p>When diners finish eating and approach the cashier to pay their bill, ask them to scan this QR code with their smartphone camera. No app download is required.</p>
+
+          <div style="background:#f4eff3;border-radius:12px;padding:14px;margin-bottom:16px;">
+            <span style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px;">Unique Customer Scan Link</span>
+            <code id="counter-url-text" style="font-size:12.5px;color:var(--wine);word-break:break-all;">Loading...</code>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a id="btn-download-qr" class="btn" href="" download="counter-qr.png">
+              <span>📥 Download QR Standee Image</span>
+            </a>
+            <button type="button" class="btn light" id="btn-copy-link">
+              <span>📋 Copy Link</span>
+            </button>
+            <a id="btn-preview-scan" class="btn light" href="#" target="_blank">
+              <span>📱 Preview Customer Scan ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

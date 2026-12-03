@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mail | Loop Back</title>
+    <link rel="stylesheet" href="/restaurant/css/dashboard.css">
+    <link rel="stylesheet" href="/restaurant/css/sections.css">
+  </head>
+  <body>
+    <div class="dash-page-view" id="page-mail">
+      <div class="page-header-row">
+        <div>
+          <span class="page-eyebrow">Diner Engagement &amp; Campaigns</span>
+          <h2>📧 Mail Customers</h2>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.15fr 0.85fr;gap:20px;align-items:start;">
+
+        <div class="table-card" style="padding:24px;">
+          <form id="customer-mail-form">
+            <h3 style="margin:0 0 6px;font-size:16px;">Choose an Email Template</h3>
+            <p class="muted" style="font-size:12.5px;margin:0 0 14px;">Select a ready-made template or customize your own email to send to diners.</p>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;" id="mail-template-pills">
+              <button type="button" class="btn light mail-tpl-btn" data-tpl="offer" style="font-size:12px;padding:7px 12px;border:1px solid var(--line);">🎁 Special Offer</button>
+              <button type="button" class="btn light mail-tpl-btn" data-tpl="miss_you" style="font-size:12px;padding:7px 12px;border:1px solid var(--line);">👋 We Miss You</button>
+              <button type="button" class="btn light mail-tpl-btn" data-tpl="weekend" style="font-size:12px;padding:7px 12px;border:1px solid var(--line);">🎉 Weekend Feast</button>
+              <button type="button" class="btn light mail-tpl-btn" data-tpl="thank_you" style="font-size:12px;padding:7px 12px;border:1px solid var(--line);">⭐ Thank You</button>
+              <button type="button" class="btn light mail-tpl-btn" data-tpl="custom" style="font-size:12px;padding:7px 12px;border:1px solid var(--line);">✏️ Custom</button>
+            </div>
+
+            <div class="field">
+              <label for="mail-target-type">Send To</label>
+              <select id="mail-target-type" style="width:100%;height:40px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);font:inherit;font-size:13px;background:#fff;">
+                <option value="single">Single Customer</option>
+                <option value="all">All Customers of This Restaurant</option>
+              </select>
+            </div>
+
+            <div id="mail-single-recipient-wrap" style="margin-top:12px;">
+              <div class="field">
+                <label for="mail-customer-select">Pick Existing Diner (optional)</label>
+                <select id="mail-customer-select" style="width:100%;height:40px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);font:inherit;font-size:13px;background:#fff;">
+                  <option value="">-- Choose a diner or type email below --</option>
+                </select>
+              </div>
+              <div class="field" style="margin-top:10px;">
+                <label for="mail-recipient-email">Customer Email *</label>
+                <input id="mail-recipient-email" type="email" placeholder="diner@example.com">
+              </div>
+            </div>
+
+            <div class="field" style="margin-top:14px;">
+              <label for="mail-subject">Email Subject *</label>
+              <input id="mail-subject" type="text" required placeholder="e.g. A Special Loyalty Treat Awaits You!">
+            </div>
+
+            <div class="field" style="margin-top:14px;">
+              <label for="mail-message">Email Message *</label>
+              <textarea id="mail-message" rows="6" required style="width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--line);font:inherit;font-size:13px;resize:vertical;" placeholder="Write your message to customers..."></textarea>
+            </div>
+
+            <label style="display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;cursor:pointer;color:var(--ink);">
+              <input type="checkbox" id="mail-include-location" checked style="width:16px;height:16px;">
+              <span>Include restaurant address &amp; 📍 Google Maps navigation button</span>
+            </label>
+
+            <div id="mail-status-msg" class="err" role="status" style="margin:14px 0 6px;"></div>
+
+            <div style="margin-top:18px;display:flex;gap:10px;">
+              <button class="btn" id="mail-send-btn" type="submit" style="padding:12px 24px;font-size:14px;">
+                📤 Send Email to Customer
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="table-card" style="padding:20px;background:#f8fafc;">
+          <h4 style="margin:0 0 12px;font-size:13px;text-transform:uppercase;letter-spacing:0.06em;color:#64748b;">Live Email Preview</h4>
+          <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,0.06);">
+            <div style="padding:20px 18px;text-align:center;background:#3b0021;border-bottom:3px solid #FFD814;">
+              <span style="display:block;font-size:10px;font-weight:700;letter-spacing:1.2px;color:#FFD814;text-transform:uppercase;margin-bottom:4px;">↺ Loop Back Partner</span>
+              <strong id="mail-preview-venue" style="font-size:18px;color:#ffffff;text-transform:uppercase;">RESTAURANT</strong>
+            </div>
+            <div style="padding:18px;">
+              <div style="font-size:12px;color:#64748b;margin-bottom:10px;border-bottom:1px solid #f1f5f9;padding-bottom:8px;">
+                <strong>Subject:</strong> <span id="mail-preview-subject" style="color:#0f172a;">Your email subject</span>
+              </div>
+              <div id="mail-preview-body" style="font-size:13.5px;line-height:1.6;color:#334155;white-space:pre-wrap;min-height:90px;">Select a template on the left to preview your email.</div>
+              <div id="mail-preview-location-box" style="margin-top:14px;padding:10px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:12px;color:#475569;">
+                <strong style="display:block;color:#0f172a;margin-bottom:2px;">📍 Visit Us</strong>
+                <span id="mail-preview-address">Restaurant Location</span><br>
+                <span style="display:inline-block;margin-top:6px;background:#eff6ff;color:#1d4ed8;padding:4px 10px;border-radius:5px;font-weight:700;font-size:11px;">Navigate on Google Maps &rarr;</span>
+              </div>
+              <div style="text-align:center;margin-top:16px;">
+                <span style="display:inline-block;background:#FFD814;color:#111;font-weight:700;font-size:12.5px;padding:9px 20px;border-radius:7px;">View My Loyalty Rewards &rarr;</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Register | Loop Back</title>
+    <link rel="stylesheet" href="/landing_page/css/styles.css">
+    <link rel="stylesheet" href="/landing_page/css/sections.css">
+  </head>
+  <body>
+    <section id="register" class="section register-section">
+      <div class="wrap reg-layout">
+        <div class="reg-left">
+          <span class="section-tag">GET STARTED</span>
+          <h2>Register your restaurant</h2>
+          <p class="reg-desc">Fill in the form and the Loop Back team will contact you to set up your account.
+          </p>
+
+          <div class="perks-checklist">
+            <div class="perk-check">
+              <span class="check-pill">✓</span>
+              <div>
+                <strong>Free to Register</strong>
+                <p>Get your restaurant account set up at no initial cost.</p>
+              </div>
+            </div>
+            <div class="perk-check">
+              <span class="check-pill">✓</span>
+              <div>
+                <strong>Quick 1–2 Day Reply</strong>
+                <p>Our team reviews your details and gets in touch promptly.</p>
+              </div>
+            </div>
+            <div class="perk-check">
+              <span class="check-pill">✓</span>
+              <div>
+                <strong>Your Data is Private</strong>
+                <p>Your customer details are kept secure and are never shared.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reg-right">
+          <div class="form-container">
+            <div class="form-title-row">
+              <h3>Register Your Venue</h3>
+              <p>Enter your details below to get started.</p>
+            </div>
+
+            <form id="regForm" class="modern-form" novalidate>
+              <div class="form-group">
+                <label for="restaurantName">Restaurant Name <span class="req">*</span></label>
+                <input id="restaurantName" name="restaurantName" type="text" maxlength="150"
+                  placeholder="e.g. Trattoria Rustica" autocomplete="organization" required />
+                <small class="err" data-for="restaurantName"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="ownerName">Owner / Manager Name <span class="req">*</span></label>
+                <input id="ownerName" name="ownerName" type="text" maxlength="120"
+                  placeholder="e.g. Marco Conti" autocomplete="name" required />
+                <small class="err" data-for="ownerName"></small>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="email">Email <span class="req">*</span></label>
+                  <input id="email" name="email" type="email" maxlength="190"
+                    placeholder="owner@restaurant.com" autocomplete="email" required />
+                  <small class="err" data-for="email"></small>
+                </div>
+                <div class="form-group">
+                  <label for="phone">Phone <span class="req">*</span></label>
+                  <input id="phone" name="phone" type="tel" maxlength="20"
+                    placeholder="+1 (555) 019-2834" autocomplete="tel" required />
+                  <small class="err" data-for="phone"></small>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="city">City / Address <span class="req">*</span></label>
+                  <input id="city" name="city" type="text" maxlength="100"
+                    placeholder="e.g. Chicago, IL" autocomplete="address-level2" required />
+                  <small class="err" data-for="city"></small>
+                </div>
+                <div class="form-group">
+                  <label for="regPassword">Dashboard Password <span class="req">*</span></label>
+                  <input id="regPassword" name="password" type="password" minlength="6" maxlength="50"
+                    placeholder="Min. 6 characters" autocomplete="new-password" required />
+                  <small class="err" data-for="password"></small>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="mapsUrl">Google Maps Location Link <span class="opt">(Optional)</span></label>
+                <input id="mapsUrl" name="mapsUrl" type="url" maxlength="500"
+                  placeholder="https://maps.google.com/?q=..." />
+              </div>
+
+              <div class="form-group">
+                <label for="venueType">Venue Type</label>
+                <select id="venueType" name="venueType" class="modern-select">
+                  <option value="dine-in">Dine-In Restaurant</option>
+                  <option value="cafe">Cafe / Bakery</option>
+                  <option value="bar">Bar / Pub</option>
+                  <option value="fast-casual">Fast Casual</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Anything you'd like us to know? <span
+                      class="opt">(Optional)</span></label>
+                    <textarea id="message" name="message" rows="3" maxlength="500"
+                        placeholder="Daily customer count, reward ideas, or current billing method..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-dark btn-block btn-pill-icon" id="submitBtn">
+                      <span>Register</span>
+                      <span class="circle-arrow">&rarr;</span>
+                    </button>
+
+                    <p id="formMsg" class="form-msg" role="status" aria-live="polite"></p>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <div class="modal-backdrop" id="successModal" aria-hidden="true" role="dialog" aria-modal="true">
+          <div class="modal-card">
+            <div class="modal-icon-badge">⏳</div>
+            <h3>Registration Submitted!</h3>
+            <p id="modalRestaurantName">Thank you for registering with Loop Back.</p>
+            <p class="modal-sub">Your application is <strong>pending review</strong> by our Super Admin team. We'll contact you within 1–2 working days to activate your account.</p>
+            <button type="button" class="btn btn-dark btn-block" id="closeModalBtn">Got it, thank you!</button>
+          </div>
+        </div>
+      </body>
+    </html>

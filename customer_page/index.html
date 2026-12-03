@@ -1,459 +1,90 @@
 <!doctype html>
 <html lang="en">
 
-<head>
+  <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
     <title>Loop Back — Customer Loyalty App</title>
     <meta name="description" content="Collect visit stamps, view visit history, and discover Loop Back partner restaurants." />
     <meta name="theme-color" content="#FFD814" />
 
-    <!-- Google Fonts: Plus Jakarta Sans & Inter (deferred so initial paint is instant) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <script>
-        window.addEventListener('DOMContentLoaded', function () {
-            var l = document.createElement('link');
-            l.rel = 'stylesheet';
-            l.href = 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap';
-            document.head.appendChild(l);
-        });
-    </script>
+    <link rel="stylesheet" href="/customer_page/css/styles.css" />
+  </head>
 
-    <link rel="stylesheet" href="/customer_page/styles.css" />
-</head>
+  <body>
 
-<body>
-    <!-- Mobile App Container (Centered on Desktop/Laptop) -->
     <div class="app-layout">
-        <!-- ========================================================
-             SCREEN 1: FULL-SCREEN CUSTOMER LOGIN SCREEN (When Logged Out)
-             ======================================================== -->
-        <div class="app-screen" id="customerLoginScreen">
-            <div class="customer-login-screen">
-                <div style="width:100%;max-width:380px;display:flex;justify-content:flex-start;margin-bottom:12px;">
-                    <a href="/" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#111;text-decoration:none;padding:6px 14px;border-radius:20px;background:rgba(255,255,255,0.95);box-shadow:0 2px 8px rgba(0,0,0,0.1);border:1px solid rgba(0,0,0,0.08);transition:all 0.15s;">
-                        ← Back to Main Website
-                    </a>
-                </div>
-                <div class="login-screen-top">
-                    <div class="brand-badge-lg">
-                        <span class="brand-icon-box">↺</span>
-                        <strong>LOOP BACK</strong>
-                    </div>
-                    <div>
-                        <span class="login-badge-tag">Customer Loyalty Pass</span>
-                    </div>
-                </div>
 
-                <div class="login-screen-card">
-                    <!-- Step 1: Email Form -->
-                    <div class="otp-box-step active" id="loginStepEmail">
-                        <h2>Customer Sign In</h2>
-                        <p class="login-sub">Enter your email to sync your visits, collect meal stamps, and view your loyalty history.</p>
-                        
-                        <form id="customerEmailForm" class="customer-login-form">
-                            <div class="c-form-group">
-                                <label for="custEmailInput">Email Address</label>
-                                <input type="email" id="custEmailInput" placeholder="e.g. name@gmail.com" required autocomplete="email" />
-                            </div>
-                            <button type="submit" class="btn btn-yellow btn-block" id="sendOtpSubmitBtn">
-                                <span>Get One-Time Passcode</span>
-                                <span class="btn-arrow">&rarr;</span>
-                            </button>
-                        </form>
-                        <p id="emailLoginMsg" style="font-size:12px;color:#b91c1c;margin-top:10px;min-height:16px;"></p>
-                    </div>
+      <div id="customer-login-slot"></div>
 
-                    <!-- Step 2: 6-Digit OTP Verification Form -->
-                    <div class="otp-box-step" id="loginStepOtp">
-                        <h2>Enter Passcode</h2>
-                        <p class="login-sub">We sent a 6-digit verification code to <strong id="otpTargetEmail"></strong>.</p>
-                        
-                        <form id="customerOtpForm" class="customer-login-form">
-                            <div class="otp-inputs-row">
-                                <input type="text" maxlength="1" class="otp-digit" data-idx="0" inputmode="numeric" autofocus />
-                                <input type="text" maxlength="1" class="otp-digit" data-idx="1" inputmode="numeric" />
-                                <input type="text" maxlength="1" class="otp-digit" data-idx="2" inputmode="numeric" />
-                                <input type="text" maxlength="1" class="otp-digit" data-idx="3" inputmode="numeric" />
-                                <input type="text" maxlength="1" class="otp-digit" data-idx="4" inputmode="numeric" />
-                                <input type="text" maxlength="1" class="otp-digit" data-idx="5" inputmode="numeric" />
-                            </div>
-                            <button type="submit" class="btn btn-yellow btn-block" id="verifyOtpSubmitBtn">
-                                <span>Verify &amp; Open My Pass</span>
-                                <span class="btn-arrow">&rarr;</span>
-                            </button>
-                            <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:12px;">
-                                <button type="button" id="backToEmailBtn" style="background:none;border:none;color:var(--color-muted);cursor:pointer;font-weight:600;">← Change Email</button>
-                                <button type="button" id="resendOtpBtn" style="background:none;border:none;color:var(--color-black);cursor:pointer;font-weight:700;">Resend Code</button>
-                            </div>
-                        </form>
-                        <p id="otpVerifyMsg" style="font-size:12px;color:#b91c1c;margin-top:10px;min-height:16px;"></p>
-                    </div>
-                </div>
+      <div class="app-screen" id="customerAppScreen" style="display:none;">
+        <div class="mobile-device-shell">
 
-                <div class="login-screen-footer">
-                    <small>🔒 Passwordless &bull; Safe dining session</small>
-                </div>
+          <div class="dash-top-bar">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div class="brand-badge">
+                <span class="brand-icon-box">↺</span>
+                <strong>LOOP BACK</strong>
+              </div>
             </div>
-        </div>
-
-        <!-- ========================================================
-             SCREEN 2: MAIN CUSTOMER APP SCREEN (When Logged In)
-             ======================================================== -->
-        <div class="app-screen" id="customerAppScreen" style="display:none;">
-            <div class="mobile-device-shell">
-                <!-- In-App Header -->
-                <div class="dash-top-bar">
-                    <div style="display:flex;align-items:center;gap:8px;">
-                        <div class="brand-badge">
-                            <span class="brand-icon-box">↺</span>
-                            <strong>LOOP BACK</strong>
-                        </div>
-                    </div>
-                    <div class="dash-top-actions" style="display:flex; align-items:center; gap:8px;">
-                        <div class="user-profile-chip" id="openCustomerLoginBtn" style="cursor:default;">
-                            <span class="user-avatar">👤</span>
-                            <span id="currentCustomerName">Diner</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Ad Banner (Inside App) -->
-                <div class="super-admin-ad-banner" id="superAdminAd">
-                    <div class="ad-pill-tag">FEATURED CAMPAIGN</div>
-                    <div class="ad-body">
-                        <div class="ad-copy">
-                            <h4>Weekend Dine-Out Festival</h4>
-                            <p>Get double visit stamps at all participating Loop Back venues this Friday!</p>
-                        </div>
-                        <span class="ad-emoji">🍕</span>
-                    </div>
-                </div>
-
-                <!-- Main Scrollable App Container -->
-                <div class="app-scroll-body">
-                    <!-- ========================================================
-                         VIEW 1: HOME PAGE (Scan at Counter & Registered Venues)
-                         ======================================================== -->
-                    <section class="app-view active" id="viewHome">
-                        <!-- Primary Live Camera Scan Card -->
-                        <div class="hero-scan-card" id="triggerScanModal" style="cursor:pointer;" title="Click to open live camera and scan counter QR">
-                            <div class="scan-card-top">
-                                <span class="live-cam-badge">
-                                    <span class="cam-icon">📷</span> Live Camera Scanner
-                                </span>
-                                <button type="button" class="diagonal-arrow-btn" aria-label="Scan Counter QR">↗</button>
-                            </div>
-                            <div class="scan-card-main">
-                                <div class="scan-card-text">
-                                    <h3>Scan at Billing Counter</h3>
-                                    <p>Point your camera at any restaurant QR standee to instantly open their loyalty pass, collect visit stamps &amp; redeem bill discounts.</p>
-                                </div>
-                                <div class="scan-qr-thumb">
-                                    <svg viewBox="0 0 100 100" width="100%" height="100%">
-                                        <path fill="#111111" d="M10,10 h30 v30 h-30 z M15,15 v20 h20 v-20 z M20,20 h10 v10 h-10 z" />
-                                        <path fill="#111111" d="M60,10 h30 v30 h-30 z M65,15 v20 h20 v-20 z M70,20 h10 v10 h-10 z" />
-                                        <path fill="#111111" d="M10,60 h30 v30 h-30 z M15,65 v20 h20 v-20 z M20,70 h10 v10 h-10 z" />
-                                        <rect fill="#111111" x="45" y="15" width="8" height="8" />
-                                        <rect fill="#111111" x="60" y="48" width="10" height="10" />
-                                        <rect fill="#111111" x="48" y="60" width="8" height="25" />
-                                        <rect fill="#111111" x="60" y="65" width="28" height="8" />
-                                    </svg>
-                                </div>
-                            </div>
-                            <div style="margin-top:12px;background:#fff;border-radius:10px;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 6px rgba(0,0,0,0.06);">
-                                <span style="font-size:12.5px;font-weight:700;color:#111;">⚡ Tap to Open Scanner</span>
-                                <span style="font-size:13px;color:var(--color-orange);font-weight:700;">Open Camera &rarr;</span>
-                            </div>
-                        </div>
-
-                        <!-- Registered Restaurants on Loop Back -->
-                        <div class="section-title-row" style="margin-top: 22px; display:flex; justify-content:space-between; align-items:center;">
-                            <div>
-                                <h4 style="margin:0;font-size:16px;">🍽️ Partner Restaurants</h4>
-                                <small style="color:var(--color-muted);font-size:11px;">Select a venue or scan their counter QR code</small>
-                            </div>
-                            <span class="ready-badge" id="venueCountBadge">Active Venues</span>
-                        </div>
-
-                        <!-- Dynamic list of registered venues on Loop Back -->
-                        <div class="explore-grid" id="homeRegisteredVenuesGrid" style="margin-top:12px;display:flex;flex-direction:column;gap:12px;">
-                            <div class="explore-card">
-                                <div class="explore-card-top">
-                                    <div class="explore-avatar">🍽️</div>
-                                    <div class="explore-meta">
-                                        <strong>Loading Loop Back Venues...</strong>
-                                        <small>Connecting to registered restaurants...</small>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Recent Visit Timeline Preview -->
-                        <div class="section-title-row" style="margin-top: 24px;">
-                            <h4>Recent Visit Stamps</h4>
-                            <span class="sub-link">Auto Logged</span>
-                        </div>
-
-                        <div class="visit-history-timeline" id="visitTimeline">
-                            <div class="history-item">
-                                <div class="history-icon-badge yellow-badge">✓</div>
-                                <div class="history-info">
-                                    <strong id="timelineVenueName">No check-ins yet</strong>
-                                    <small>Scan a restaurant QR standee at checkout to log visits</small>
-                                </div>
-                                <span class="history-stamp">+1 Stamp</span>
-                            </div>
-                        </div>
-                    </section>
-
-                    <!-- ========================================================
-                         VIEW 2: HISTORY (Replaced Rewards with History)
-                         ======================================================== -->
-                    <section class="app-view" id="viewHistory">
-                        <div class="section-title-row">
-                            <h4>Visit &amp; Stamp History</h4>
-                            <span class="ready-badge" id="historyVisitsBadge">Total Visits: 0</span>
-                        </div>
-
-                        <!-- History Summary Stats Card -->
-                        <div class="history-summary-card">
-                            <div class="history-stat-box">
-                                <span class="stat-num" id="histTotalVisits">0</span>
-                                <span class="stat-label">Total Visits</span>
-                            </div>
-                            <div class="history-stat-divider"></div>
-                            <div class="history-stat-box">
-                                <span class="stat-num" id="histClaimedCount">0</span>
-                                <span class="stat-label">Vouchers</span>
-                            </div>
-                            <div class="history-stat-divider"></div>
-                            <div class="history-stat-box">
-                                <span class="stat-num" id="histCurrentVenueVisits">0</span>
-                                <span class="stat-label">At This Venue</span>
-                            </div>
-                        </div>
-
-                        <!-- Distance to Next Reward Milestone -->
-                        <div class="section-title-row" style="margin-top: 16px;">
-                            <h4>Loyalty Milestone Progress</h4>
-                            <span class="sub-link" id="visitsRemainingBadge">Track Visits</span>
-                        </div>
-
-                        <div class="next-reward-tracker" id="nextRewardTracker">
-                            <div class="tracker-header">
-                                <strong id="trackerRewardName">Loyalty Perk</strong>
-                                <span class="tracker-milestone" id="trackerMilestoneTarget">Milestone: 3 Visits</span>
-                            </div>
-                            <p class="tracker-venue" id="trackerVenueName">Partner Restaurant</p>
-
-                            <!-- Visual Stamp Progression Slots -->
-                            <div class="stamp-progress-row" id="stampProgressRow">
-                                <div class="stamp-slot active">✓</div>
-                                <div class="stamp-slot">2</div>
-                                <div class="stamp-slot">3</div>
-                                <div class="stamp-slot">4</div>
-                                <div class="stamp-slot next-target">🎁</div>
-                            </div>
-
-                            <div class="progress-bar-wrap">
-                                <div class="progress-bar-labels">
-                                    <span id="progressCollectedLabel">1 visit collected</span>
-                                    <strong id="progressPctLabel">20% complete</strong>
-                                </div>
-                                <div class="progress-bar-track">
-                                    <div class="progress-bar-fill" id="progressBarFill" style="width: 20%;"></div>
-                                </div>
-                            </div>
-                            <p class="tracker-tip" id="trackerTipText">⚡ Keep visiting to unlock your restaurant rewards!</p>
-                        </div>
-
-                        <!-- Chronological Visit Log Timeline -->
-                        <div class="section-title-row" style="margin-top: 20px;">
-                            <h4>Visit Stamp Timeline</h4>
-                            <span class="sub-link">All Visits</span>
-                        </div>
-                        <div class="visit-history-timeline" id="historyTimelineList">
-                            <div class="history-item">
-                                <div class="history-icon-badge yellow-badge">✓</div>
-                                <div class="history-info">
-                                    <strong>Loading visit records...</strong>
-                                    <small>Synced from MySQL</small>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Claimed Vouchers & Coupons History -->
-                        <div class="section-title-row" style="margin-top: 24px;">
-                            <h4>Claimed Vouchers &amp; Rewards</h4>
-                            <span class="sub-link" id="vouchersCountBadge">Coupons</span>
-                        </div>
-                        <div id="historyVouchersList" class="history-vouchers-list">
-                            <p class="muted" style="font-size:12px;text-align:center;padding:12px;">No claimed vouchers yet.</p>
-                        </div>
-                    </section>
-
-                    <!-- ========================================================
-                         VIEW 3: EXPLORE (Other Loop Back Restaurants)
-                         ======================================================== -->
-                    <section class="app-view" id="viewExplore">
-                        <div class="section-title-row">
-                            <h4>Explore Loop Back Restaurants</h4>
-                            <span class="badge-count">Partner Network</span>
-                        </div>
-
-                        <div class="explore-venues-grid" id="exploreVenuesGrid">
-                            <div class="explore-card">
-                                <div class="explore-card-top">
-                                    <div class="explore-avatar">🍽️</div>
-                                    <div class="explore-meta">
-                                        <strong>Loading Restaurants...</strong>
-                                        <small>Loop Back Partner Directory</small>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                    <!-- ========================================================
-                         VIEW 4: PROFILE & ACCOUNT (With Sign Out)
-                         ======================================================== -->
-                    <section class="app-view" id="viewProfile">
-                        <div class="section-title-row">
-                            <h4>My Profile &amp; Account</h4>
-                            <span class="badge-count">Member</span>
-                        </div>
-
-                        <div style="background:#fff;border-radius:16px;padding:22px;border:1px solid var(--color-line);text-align:center;margin-top:12px;box-shadow:0 4px 16px rgba(0,0,0,0.04);">
-                            <div style="width:68px;height:68px;border-radius:50%;background:#FFD814;color:#111;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 12px;box-shadow:0 4px 14px rgba(255,216,20,0.45);border:2.5px solid #fff;">
-                                👤
-                            </div>
-                            <h3 style="margin:0 0 4px;font-size:17px;color:#111;word-break:break-all;" id="profileViewEmail">customer@example.com</h3>
-                            <span style="font-size:12px;color:var(--color-muted);display:block;margin-bottom:18px;">Loop Back Loyalty Member</span>
-
-                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;">
-                                <div style="background:#f8f9fa;border-radius:10px;padding:12px;border:1px solid #edf2f7;">
-                                    <span style="font-size:11px;color:#64748b;display:block;font-weight:600;text-transform:uppercase;">Account Status</span>
-                                    <strong style="font-size:13px;color:#059669;display:block;margin-top:2px;">✓ Verified Pass</strong>
-                                </div>
-                                <div style="background:#f8f9fa;border-radius:10px;padding:12px;border:1px solid #edf2f7;">
-                                    <span style="font-size:11px;color:#64748b;display:block;font-weight:600;text-transform:uppercase;">Rewards Sync</span>
-                                    <strong style="font-size:13px;color:#111;display:block;margin-top:2px;">Multi-Venue</strong>
-                                </div>
-                            </div>
-
-                            <div style="background:#fffbeb;border-radius:10px;padding:12px;border:1px solid #fef3c7;margin-bottom:20px;text-align:left;font-size:12px;color:#92400e;">
-                                💡 <strong>Tip:</strong> Scan any Loop Back restaurant's billing counter QR standee with the camera scanner to log visits and collect rewards.
-                            </div>
-
-                            <button type="button" class="btn btn-outline btn-block" id="profileViewSignOutBtn" style="border:1.5px solid #dc2626;color:#dc2626;font-weight:700;padding:12px;border-radius:10px;font-size:14px;">
-                                🚪 Sign Out
-                            </button>
-                        </div>
-                    </section>
-                </div>
-
-                <!-- Live Camera QR Scanner Modal -->
-                <div class="scanner-modal" id="scannerModal" aria-hidden="true">
-                    <div class="scanner-modal-content" style="max-width:360px;">
-                        <div class="scanner-modal-header">
-                            <strong style="display:flex;align-items:center;gap:6px;">📷 Live Camera QR Scanner</strong>
-                            <button type="button" class="close-modal-btn" id="closeScanModal">&times;</button>
-                        </div>
-                        
-                        <!-- Live Video Camera Viewfinder Box -->
-                        <div id="cameraScannerBox" style="width:100%;min-height:280px;background:#111;border-radius:14px;overflow:hidden;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;">
-                            <div id="qr-reader" style="width:100%;border:none;"></div>
-                            <div id="cameraStatusMsg" style="position:absolute;bottom:10px;left:10px;right:10px;font-size:11px;color:#fff;background:rgba(0,0,0,0.75);padding:6px 10px;border-radius:8px;text-align:center;pointer-events:none;z-index:10;">
-                                Point camera at the restaurant QR code.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Post-Scan Confirmation Modal -->
-                <div class="post-scan-modal" id="postScanModal" aria-hidden="true">
-                    <div class="post-scan-card">
-                        <div class="post-scan-check">✓</div>
-                        <h3>Visit Recorded!</h3>
-                        <p class="post-scan-sub" id="postScanSub">You have earned 1 visit stamp at this venue.</p>
-                        
-                        <div class="post-scan-media-box">
-                            <p class="media-box-title">Explore Venue Perks</p>
-                            <div class="media-btn-grid" id="postScanMediaGrid">
-                                <a href="#instagram" class="m-btn" id="postScanIg">📸 Follow on Instagram</a>
-                                <a href="#reviews" class="m-btn review-highlight" id="postScanReview">⭐ Leave Google Review</a>
-                            </div>
-                        </div>
-
-                        <button type="button" class="btn btn-dark btn-block" id="closePostScanModal">
-                            Done &bull; View My Stamps
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Customer Profile & Sign Out Modal (Sign out is located here) -->
-                <div class="scanner-modal" id="customerProfileModal" aria-hidden="true" style="display:none;">
-                    <div class="scanner-modal-content" style="max-width:320px;text-align:center;padding:24px;">
-                        <div style="display:flex;justify-content:flex-end;margin-bottom:6px;">
-                            <button type="button" class="close-modal-btn" id="closeProfileModalBtn">&times;</button>
-                        </div>
-                        <div style="width:54px;height:54px;border-radius:50%;background:#FFD814;color:#111;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 10px;box-shadow:0 4px 12px rgba(255,216,20,0.4);">
-                            👤
-                        </div>
-                        <h3 style="margin:0 0 4px;font-size:16px;color:#111;word-break:break-all;" id="profileModalEmail">customer@example.com</h3>
-                        <span style="font-size:12px;color:var(--color-muted);display:block;margin-bottom:16px;">Loop Back Loyalty Member</span>
-                        <div style="background:#f8f9fa;border-radius:10px;padding:12px;margin-bottom:18px;text-align:left;font-size:12.5px;">
-                            <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
-                                <span style="color:#666;">Account Status:</span>
-                                <strong style="color:#059669;">✓ Verified Pass</strong>
-                            </div>
-                            <div style="display:flex;justify-content:space-between;">
-                                <span style="color:#666;">Sync:</span>
-                                <strong style="color:#111;">Active Across Venues</strong>
-                            </div>
-                        </div>
-                        <button type="button" class="btn btn-outline btn-block" id="profileSignOutActionBtn" style="border:1.5px solid #dc2626;color:#dc2626;font-weight:700;padding:10px;border-radius:8px;">
-                            Sign Out
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Floating Dark Bottom Navigation Dock -->
-                <div class="floating-dock-bar">
-                    <button type="button" class="dock-btn active" data-target="home">
-                        <span class="dock-ico">🏠</span>
-                        <span class="dock-lbl">Home</span>
-                    </button>
-                    <button type="button" class="dock-btn" data-target="history">
-                        <span class="dock-ico">📜</span>
-                        <span class="dock-lbl">History</span>
-                    </button>
-                    <button type="button" class="dock-scan-pill" id="dockScanPill">
-                        <span class="pill-cam">📷</span>
-                        <span>Scan QR</span>
-                    </button>
-                    <button type="button" class="dock-btn" data-target="explore">
-                        <span class="dock-ico">🔍</span>
-                        <span class="dock-lbl">Explore</span>
-                    </button>
-                    <button type="button" class="dock-btn" data-target="profile" id="dockProfileBtn">
-                        <span class="dock-ico">👤</span>
-                        <span class="dock-lbl">Profile</span>
-                    </button>
-                </div>
-
-                <div class="home-indicator"></div>
+            <div class="dash-top-actions" style="display:flex; align-items:center; gap:8px;">
+              <div class="user-profile-chip" id="openCustomerLoginBtn" style="cursor:default;">
+                <span class="user-avatar">👤</span>
+                <span id="currentCustomerName">Diner</span>
+              </div>
             </div>
+          </div>
+
+          <div class="super-admin-ad-banner" id="superAdminAd">
+            <div class="ad-pill-tag">FEATURED CAMPAIGN</div>
+            <div class="ad-body">
+              <div class="ad-copy">
+                <h4>Weekend Dine-Out Festival</h4>
+                <p>Get double visit stamps at all participating Loop Back venues this Friday!</p>
+              </div>
+              <span class="ad-emoji">🍕</span>
+            </div>
+          </div>
+
+          <div class="app-scroll-body">
+
+          </div>
+
+          <div id="customer-modals-slot"></div>
+
+          <div class="floating-dock-bar">
+            <button type="button" class="dock-btn active" data-target="home">
+              <span class="dock-ico">🏠</span>
+              <span class="dock-lbl">Home</span>
+            </button>
+            <button type="button" class="dock-btn" data-target="history">
+              <span class="dock-ico">📜</span>
+              <span class="dock-lbl">History</span>
+            </button>
+            <button type="button" class="dock-scan-pill" id="dockScanPill">
+              <span class="pill-cam">📷</span>
+              <span>Scan QR</span>
+            </button>
+            <button type="button" class="dock-btn" data-target="explore">
+              <span class="dock-ico">🔍</span>
+              <span class="dock-lbl">Explore</span>
+            </button>
+            <button type="button" class="dock-btn" data-target="profile" id="dockProfileBtn">
+              <span class="dock-ico">👤</span>
+              <span class="dock-lbl">Profile</span>
+            </button>
+          </div>
+
+          <div class="home-indicator"></div>
         </div>
+      </div>
     </div>
 
-    <!-- Toast Notification Element -->
     <div id="lbToast" class="lb-toast"></div>
 
-    <!-- Customer App Script (html5-qrcode is lazy-loaded when scanner opens) -->
-    <script src="/customer_page/script.js"></script>
-</body>
+    <script src="/customer_page/js/loader.js"></script>
+  </body>
 
 </html>

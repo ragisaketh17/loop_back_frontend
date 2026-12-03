@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Overview | Loop Back Admin</title>
+    <link rel="stylesheet" href="../css/admin.css">
+  </head>
+  <body>
+    <main class="main-area">
+      <header class="topbar"><button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button><div><span class="eyebrow">LOOP BACK / OVERVIEW</span><h1>Dashboard overview</h1></div><div class="topbar-right"><span class="status-dot">System workspace</span></div></header>
+      <section class="content">
+        <div class="welcome-row"><div><h2>Platform at a glance</h2><p class="muted">Live real-time monitoring of restaurants and engagement across Loop Back.</p></div><span class="date-chip" id="todayDate"></span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon purple">▣</div><p>Total restaurants</p><strong id="restaurantCount">—</strong><small>Registered on the platform</small></article>
+          <article class="stat-card"><div class="stat-icon blue">👥</div><p>Total customers</p><strong id="customerCount">—</strong><small>Across all restaurants</small></article>
+          <article class="stat-card"><div class="stat-icon orange">◇</div><p>Active rewards</p><strong id="rewardCount">—</strong><small>Currently available rewards</small></article>
+          <article class="stat-card"><div class="stat-icon green">▤</div><p>Published campaigns</p><strong id="campaignCount">—</strong><small>Ads and banners</small></article>
+        </div>
+
+        <div id="pendingAlertBanner" style="display:none;margin-bottom:20px;padding:14px 18px;border-radius:12px;background:rgba(255,216,20,0.15);border:1px solid #ffd814;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="font-size:20px;">⏳</span>
+            <div>
+              <strong style="color:#111;">You have <span id="pendingCountText">0</span> restaurant registration(s) awaiting approval.</strong>
+              <p class="muted" style="margin:2px 0 0;font-size:13px;">Review and activate them to allow counter QR code scanning.</p>
+            </div>
+          </div>
+          <a href="/super-admin/pages/restaurants.html?filter=pending" class="btn btn-primary btn-sm" style="white-space:nowrap;">Review Applications →</a>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel"><div class="panel-heading"><div><h3>Recent restaurant registrations</h3><p class="muted">Latest businesses joining Loop Back</p></div><a class="text-link" href="/super-admin/pages/restaurants.html">View all →</a></div>
+            <div class="table-wrap"><table><thead><tr><th>Restaurant</th><th>Owner</th><th>Customers</th><th>Status</th></tr></thead><tbody id="recentRestaurants"><tr><td colspan="4" class="empty-state">Restaurant data will appear when the API is connected.</td></tr></tbody></table></div>
+          </section>
+          <section class="panel"><div class="panel-heading"><div><h3>Platform shortcuts</h3><p class="muted">Common admin tasks</p></div></div>
+            <div class="shortcut-list"><a href="/super-admin/pages/restaurants.html"><span>▣</span><div><b>Review restaurants</b><small>Approve, manage venues & rewards</small></div><i>→</i></a><a href="/super-admin/pages/banners.html"><span>📢</span><div><b>Campaigns & Banners</b><small>Manage promo banners & announcements</small></div><i>→</i></a><a href="/super-admin/pages/analytics.html"><span>⌁</span><div><b>Analytics</b><small>Platform scan & loyalty performance</small></div><i>→</i></a></div>
+          </section>
+        </div>
+        <footer class="footer">© <span id="year"></span> Loop Back. Super Admin workspace.</footer>
+      </section>
+    </main>
+  </body>
+</html>

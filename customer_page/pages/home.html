@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Home | Loop Back</title>
+    <link rel="stylesheet" href="/customer_page/css/styles.css">
+  </head>
+  <body>
+    <section class="app-view active" id="viewHome">
+
+      <div class="hero-scan-card" id="triggerScanModal" style="cursor:pointer;" title="Click to open live camera and scan counter QR">
+        <div class="scan-card-top">
+          <span class="live-cam-badge">
+            <span class="cam-icon">📷</span> Live Camera Scanner
+          </span>
+          <button type="button" class="diagonal-arrow-btn" aria-label="Scan Counter QR">↗</button>
+        </div>
+        <div class="scan-card-main">
+          <div class="scan-card-text">
+            <h3>Scan at Billing Counter</h3>
+            <p>Point your camera at any restaurant QR standee to instantly open their loyalty pass, collect visit stamps &amp; redeem bill discounts.</p>
+          </div>
+          <div class="scan-qr-thumb">
+            <svg viewBox="0 0 100 100" width="100%" height="100%">
+              <path fill="#111111" d="M10,10 h30 v30 h-30 z M15,15 v20 h20 v-20 z M20,20 h10 v10 h-10 z" />
+              <path fill="#111111" d="M60,10 h30 v30 h-30 z M65,15 v20 h20 v-20 z M70,20 h10 v10 h-10 z" />
+              <path fill="#111111" d="M10,60 h30 v30 h-30 z M15,65 v20 h20 v-20 z M20,70 h10 v10 h-10 z" />
+              <rect fill="#111111" x="45" y="15" width="8" height="8" />
+              <rect fill="#111111" x="60" y="48" width="10" height="10" />
+              <rect fill="#111111" x="48" y="60" width="8" height="25" />
+              <rect fill="#111111" x="60" y="65" width="28" height="8" />
+            </svg>
+          </div>
+        </div>
+        <div style="margin-top:12px;background:#fff;border-radius:10px;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 6px rgba(0,0,0,0.06);">
+          <span style="font-size:12.5px;font-weight:700;color:#111;">⚡ Tap to Open Scanner</span>
+          <span style="font-size:13px;color:var(--color-orange);font-weight:700;">Open Camera &rarr;</span>
+        </div>
+      </div>
+
+      <div class="section-title-row" style="margin-top: 22px; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <h4 style="margin:0;font-size:16px;">🍽️ Partner Restaurants</h4>
+          <small style="color:var(--color-muted);font-size:11px;">Select a venue or scan their counter QR code</small>
+        </div>
+        <span class="ready-badge" id="venueCountBadge">Active Venues</span>
+      </div>
+
+      <div class="explore-grid" id="homeRegisteredVenuesGrid" style="margin-top:12px;display:flex;flex-direction:column;gap:12px;">
+        <div class="explore-card">
+          <div class="explore-card-top">
+            <div class="explore-avatar">🍽️</div>
+            <div class="explore-meta">
+              <strong>Loading Loop Back Venues...</strong>
+              <small>Connecting to registered restaurants...</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title-row" style="margin-top: 24px;">
+        <h4>Recent Visit Stamps</h4>
+        <span class="sub-link">Auto Logged</span>
+      </div>
+
+      <div class="visit-history-timeline" id="visitTimeline">
+        <div class="history-item">
+          <div class="history-icon-badge yellow-badge">✓</div>
+          <div class="history-info">
+            <strong id="timelineVenueName">No check-ins yet</strong>
+            <small>Scan a restaurant QR standee at checkout to log visits</small>
+          </div>
+          <span class="history-stamp">+1 Stamp</span>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

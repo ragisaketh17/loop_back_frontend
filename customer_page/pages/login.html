@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login | Loop Back</title>
+    <link rel="stylesheet" href="/customer_page/css/styles.css">
+  </head>
+  <body>
+    <div class="app-screen" id="customerLoginScreen">
+      <div class="customer-login-screen">
+        <div style="width:100%;max-width:380px;display:flex;justify-content:flex-start;margin-bottom:12px;">
+          <a href="/" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#111;text-decoration:none;padding:6px 14px;border-radius:20px;background:rgba(255,255,255,0.95);box-shadow:0 2px 8px rgba(0,0,0,0.1);border:1px solid rgba(0,0,0,0.08);transition:all 0.15s;">
+            ← Back to Main Website
+          </a>
+        </div>
+        <div class="login-screen-top">
+          <div class="brand-badge-lg">
+            <span class="brand-icon-box">↺</span>
+            <strong>LOOP BACK</strong>
+          </div>
+          <div>
+            <span class="login-badge-tag">Customer Loyalty Pass</span>
+          </div>
+        </div>
+
+        <div class="login-screen-card">
+
+          <div class="otp-box-step active" id="loginStepEmail">
+            <h2>Customer Sign In</h2>
+            <p class="login-sub">Enter your email to sync your visits, collect meal stamps, and view your loyalty history.</p>
+
+            <form id="customerEmailForm" class="customer-login-form">
+              <div class="c-form-group">
+                <label for="custEmailInput">Email Address</label>
+                <input type="email" id="custEmailInput" placeholder="e.g. name@gmail.com" required autocomplete="email" />
+              </div>
+              <button type="submit" class="btn btn-yellow btn-block" id="sendOtpSubmitBtn">
+                <span>Get One-Time Passcode</span>
+                <span class="btn-arrow">&rarr;</span>
+              </button>
+            </form>
+            <p id="emailLoginMsg" style="font-size:12px;color:#b91c1c;margin-top:10px;min-height:16px;"></p>
+          </div>
+
+          <div class="otp-box-step" id="loginStepOtp">
+            <h2>Enter Passcode</h2>
+            <p class="login-sub">We sent a 6-digit verification code to <strong id="otpTargetEmail"></strong>.</p>
+
+            <form id="customerOtpForm" class="customer-login-form">
+              <div class="otp-inputs-row">
+                <input type="text" maxlength="1" class="otp-digit" data-idx="0" inputmode="numeric" autofocus />
+                <input type="text" maxlength="1" class="otp-digit" data-idx="1" inputmode="numeric" />
+                <input type="text" maxlength="1" class="otp-digit" data-idx="2" inputmode="numeric" />
+                <input type="text" maxlength="1" class="otp-digit" data-idx="3" inputmode="numeric" />
+                <input type="text" maxlength="1" class="otp-digit" data-idx="4" inputmode="numeric" />
+                <input type="text" maxlength="1" class="otp-digit" data-idx="5" inputmode="numeric" />
+              </div>
+              <button type="submit" class="btn btn-yellow btn-block" id="verifyOtpSubmitBtn">
+                <span>Verify &amp; Open My Pass</span>
+                <span class="btn-arrow">&rarr;</span>
+              </button>
+              <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:12px;">
+                <button type="button" id="backToEmailBtn" style="background:none;border:none;color:var(--color-muted);cursor:pointer;font-weight:600;">← Change Email</button>
+                <button type="button" id="resendOtpBtn" style="background:none;border:none;color:var(--color-black);cursor:pointer;font-weight:700;">Resend Code</button>
+              </div>
+            </form>
+            <p id="otpVerifyMsg" style="font-size:12px;color:#b91c1c;margin-top:10px;min-height:16px;"></p>
+          </div>
+        </div>
+
+        <div class="login-screen-footer">
+          <small>🔒 Passwordless &bull; Safe dining session</small>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

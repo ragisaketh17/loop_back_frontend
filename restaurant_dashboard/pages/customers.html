@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Customers | Loop Back</title>
+    <link rel="stylesheet" href="/restaurant/css/dashboard.css">
+    <link rel="stylesheet" href="/restaurant/css/sections.css">
+  </head>
+  <body>
+    <div class="dash-page-view" id="page-customers">
+      <div class="page-header-row">
+        <div>
+          <span class="page-eyebrow">Diner Directory</span>
+          <h2>👥 Customers</h2>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <input id="search" type="search" placeholder="Search by diner email..." style="height:38px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);font:inherit;font-size:13px;outline:none;min-width:240px;">
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Customer Email</th>
+                <th>Total visits</th>
+                <th>Claimed</th>
+                <th>Last visit</th>
+                <th>First joined</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="customers-body"></tbody>
+          </table>
+          <div id="customers-empty" class="muted" style="padding:24px;text-align:center;" hidden>No customers matching your search.</div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

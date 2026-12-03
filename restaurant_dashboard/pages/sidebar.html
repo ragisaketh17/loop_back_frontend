@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sidebar | Loop Back</title>
+    <link rel="stylesheet" href="/restaurant/css/dashboard.css">
+    <link rel="stylesheet" href="/restaurant/css/sections.css">
+  </head>
+  <body>
+    <aside class="dash-sidebar" id="dashSidebar">
+      <div class="dash-sidebar-header">
+        <div class="dash-brand-icon">↺</div>
+        <div>
+          <span class="dash-brand-tag">Loop Back Loyalty</span>
+          <strong id="sidebar-venue-title">Restaurant</strong>
+        </div>
+      </div>
+
+      <nav class="dash-sidebar-nav" aria-label="Restaurant Dashboard Navigation">
+
+        <a href="/restaurant/home.html" class="sidebar-item active" data-page="page-overview">
+          <span class="sidebar-icon">📊</span>
+          <span>Overview & Stats</span>
+        </a>
+
+        <a href="/restaurant/qr-standee.html" class="sidebar-item" data-page="page-qr">
+          <span class="sidebar-icon">📱</span>
+          <span>Billing QR Standee</span>
+        </a>
+
+        <a href="/restaurant/offers.html" class="sidebar-item" data-page="page-offers">
+          <span class="sidebar-icon">🎁</span>
+          <span>Reward Offers</span>
+          <span class="sidebar-badge" id="side-offers-badge">4 Max</span>
+        </a>
+
+        <a href="/restaurant/customers.html" class="sidebar-item" data-page="page-customers">
+          <span class="sidebar-icon">👥</span>
+          <span>Customers</span>
+        </a>
+
+        <a href="/restaurant/claims.html" class="sidebar-item" data-page="page-claims">
+          <span class="sidebar-icon">📜</span>
+          <span>Recent Claims</span>
+        </a>
+
+        <a href="/restaurant/reviews.html" class="sidebar-item" data-page="page-reviews">
+          <span class="sidebar-icon">⭐</span>
+          <span>Google Reviews</span>
+        </a>
+
+        <a href="/restaurant/branding.html" class="sidebar-item" data-page="page-branding">
+          <span class="sidebar-icon">🎨</span>
+          <span>Customer Page & Banners</span>
+        </a>
+
+        <a href="/restaurant/mail.html" class="sidebar-item" data-page="page-mail">
+          <span class="sidebar-icon">📧</span>
+          <span>Mail Customers</span>
+        </a>
+
+        <a href="/restaurant/profile.html" class="sidebar-item" data-page="page-profile" id="sidebar-profile-nav-btn">
+          <span class="sidebar-icon">👤</span>
+          <span>Restaurant Profile</span>
+        </a>
+      </nav>
+
+      <div class="dash-sidebar-footer">
+
+        <div class="sidebar-restaurant-profile" id="sidebar-restaurant-card" style="cursor:pointer;" title="Click to view & edit restaurant profile">
+          <div class="sidebar-cover-wrap" id="sidebar-cover-wrap">
+            <img id="sidebar-cover-img" src="" alt="Cover Image" style="display:none;width:100%;height:60px;object-fit:cover;border-radius:8px 8px 0 0;">
+            <div id="sidebar-cover-fallback" style="height:44px;background:linear-gradient(135deg, rgba(255,216,20,0.2), rgba(255,255,255,0.05));border-radius:8px 8px 0 0;"></div>
+          </div>
+          <div class="sidebar-profile-body" style="padding:10px;background:rgba(255,255,255,0.06);border-radius:0 0 8px 8px;border:1px solid rgba(255,255,255,0.08);border-top:none;">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+              <div class="sidebar-logo-avatar" style="width:36px;height:36px;border-radius:50%;background:#FFD814;color:#1c1921;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;overflow:hidden;border:2px solid #fff;flex-shrink:0;">
+                <img id="sidebar-logo-img" src="" alt="Logo" style="display:none;width:100%;height:100%;object-fit:cover;">
+                <span id="sidebar-logo-initial">🍽️</span>
+              </div>
+              <div style="min-width:0;flex:1;">
+                <strong id="sidebar-venue-name" style="font-size:12.5px;color:#fff;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Restaurant</strong>
+                <small id="sidebar-owner-name" style="font-size:11px;color:#FFD814;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Owner: Manager</small>
+              </div>
+            </div>
+            <div style="font-size:10.5px;color:rgba(255,255,255,0.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="sidebar-email-text">
+              email@example.com
+            </div>
+            <div style="font-size:10px;color:#FFD814;margin-top:4px;display:flex;align-items:center;gap:4px;">
+              <span>✎ Click to view & edit profile</span>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="sidebar-logout-btn" id="sidebar-logout-btn" style="margin-top:10px;">Sign out</button>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  </body>
+</html>

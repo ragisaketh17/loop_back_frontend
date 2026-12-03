@@ -1,367 +1,132 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Restaurants Management | Loop Back Admin</title>
-  <link rel="stylesheet" href="../css/admin.css">
-</head>
-<body data-page="restaurants">
-<div class="app-shell">
-  <aside class="sidebar" id="sidebar">
-    <a class="brand" href="../dashboard.html">
-      <span class="brand-mark">LB</span>
-      <span>LOOP BACK</span>
-    </a>
-    <div class="sidebar-label">WORKSPACE</div>
-    <nav id="adminNav"></nav>
-    <div class="sidebar-bottom">
-      <button class="nav-link logout-btn" id="logoutBtn">↪ <span>Sign out</span></button>
-    </div>
-  </aside>
-
-  <main class="main-area">
-    <header class="topbar">
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
-      <div>
-        <span class="eyebrow">LOOP BACK / MANAGEMENT</span>
-        <h1>Restaurants Directory</h1>
-      </div>
-      <div class="topbar-right">
-        <span class="status-dot">Live Database Connected</span>
-      </div>
-    </header>
-
-    <section class="content">
-      <!-- Top Navigation Tabs for Restaurants & Offer Requests (Loyalty Reward Rules removed per admin config) -->
-      <div style="display:flex;gap:12px;margin-bottom:20px;border-bottom:2px solid #e5e7eb;padding-bottom:12px;flex-wrap:wrap;">
-        <button class="btn btn-primary" id="tabBtnRestaurants" style="border-radius:20px;">🍽️ Venues & Credentials</button>
-        <button class="btn btn-secondary" id="tabBtnOfferRequests" style="border-radius:20px;">
-          📨 Offer Limit Requests <span id="offerReqBadge" class="badge badge-warning" style="display:none;font-size:11px;padding:2px 8px;margin-left:6px;">0</span>
-        </button>
-      </div>
-
-      <!-- Tab 1: Restaurants & Credentials Directory -->
-      <div id="restaurantsTabContent">
-        <div class="welcome-row">
-          <div>
-            <h2>Registered Venues & Credentials
-              <span id="pendingBadge" class="badge badge-warning" style="display:none;font-size:12px;vertical-align:middle;margin-left:10px;">0</span>
-            </h2>
-            <p class="muted">Live management of restaurant accounts, login credentials, and customer page banners.</p>
-          </div>
-          <div style="display:flex;gap:10px;">
-            <button class="btn btn-primary" id="openAddRestaurantBtn">+ Add Restaurant</button>
-          </div>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Restaurants Management | Loop Back Admin</title>
+    <link rel="stylesheet" href="../css/admin.css">
+  </head>
+  <body data-page="restaurants">
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">LB</span>
+          <span>LOOP BACK</span>
+        </a>
+        <div class="sidebar-label">WORKSPACE</div>
+        <nav id="adminNav"></nav>
+        <div class="sidebar-bottom">
+          <button class="nav-link logout-btn" id="logoutBtn">↪ <span>Sign out</span></button>
         </div>
+      </aside>
 
-        <section class="panel">
-          <div class="table-header-bar">
-            <div class="table-actions-left">
-              <input type="text" class="search-input" id="searchRestaurants" placeholder="Search by name, owner, email, city...">
-              <select class="filter-select" id="statusFilter">
-                <option value="all">All Statuses</option>
-                <option value="active">Active Only</option>
-                <option value="pending">⏳ Pending Approval</option>
-                <option value="suspended">Suspended Only</option>
-              </select>
+      <main class="main-area">
+        <header class="topbar">
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+          <div>
+            <span class="eyebrow">LOOP BACK / MANAGEMENT</span>
+            <h1>Restaurants Directory</h1>
+          </div>
+          <div class="topbar-right">
+            <span class="status-dot">Live Database Connected</span>
+          </div>
+        </header>
+
+        <section class="content">
+
+          <div style="display:flex;gap:12px;margin-bottom:20px;border-bottom:2px solid #e5e7eb;padding-bottom:12px;flex-wrap:wrap;">
+            <button class="btn btn-primary" id="tabBtnRestaurants" style="border-radius:20px;">🍽️ Venues & Credentials</button>
+            <button class="btn btn-secondary" id="tabBtnOfferRequests" style="border-radius:20px;">
+              📨 Offer Limit Requests <span id="offerReqBadge" class="badge badge-warning" style="display:none;font-size:11px;padding:2px 8px;margin-left:6px;">0</span>
+            </button>
+          </div>
+
+          <div id="restaurantsTabContent">
+            <div class="welcome-row">
+              <div>
+                <h2>Registered Venues & Credentials
+                  <span id="pendingBadge" class="badge badge-warning" style="display:none;font-size:12px;vertical-align:middle;margin-left:10px;">0</span>
+                </h2>
+                <p class="muted">Live management of restaurant accounts, login credentials, and customer page banners.</p>
+              </div>
+              <div style="display:flex;gap:10px;">
+                <button class="btn btn-primary" id="openAddRestaurantBtn">+ Add Restaurant</button>
+              </div>
             </div>
+
+            <section class="panel">
+              <div class="table-header-bar">
+                <div class="table-actions-left">
+                  <input type="text" class="search-input" id="searchRestaurants" placeholder="Search by name, owner, email, city...">
+                  <select class="filter-select" id="statusFilter">
+                    <option value="all">All Statuses</option>
+                    <option value="active">Active Only</option>
+                    <option value="pending">⏳ Pending Approval</option>
+                    <option value="suspended">Suspended Only</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Restaurant Name</th>
+                      <th>Owner</th>
+                      <th>Contact</th>
+                      <th>Offer Limit</th>
+                      <th>Dashboard Credentials</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="restaurantsTbody">
+                    <tr><td colspan="8" class="empty-state">Loading restaurants from MySQL...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
           </div>
 
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>ID</th>
-                  <th>Restaurant Name</th>
-                  <th>Owner</th>
-                  <th>Contact</th>
-                  <th>Offer Limit</th>
-                  <th>Dashboard Credentials</th>
-                  <th>Status</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody id="restaurantsTbody">
-                <tr><td colspan="8" class="empty-state">Loading restaurants from MySQL...</td></tr>
-              </tbody>
-            </table>
+          <div id="offerRequestsTabContent" style="display:none;">
+            <div class="welcome-row">
+              <div>
+                <h2>Restaurant Offer Limit Applications</h2>
+                <p class="muted">Review and approve requests from partner restaurants who want to configure more offers than the standard limit.</p>
+              </div>
+            </div>
+
+            <section class="panel">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Request ID</th>
+                      <th>Restaurant</th>
+                      <th>Current Limit</th>
+                      <th>Requested Limit</th>
+                      <th>Reason</th>
+                      <th>Status</th>
+                      <th>Date</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="offerRequestsTbody">
+                    <tr><td colspan="8" class="empty-state">Loading applications...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
           </div>
+
+          <footer class="footer">© <span class="year"></span> Loop Back. Super Admin workspace.</footer>
         </section>
-      </div>
-
-      <!-- Tab 2: Offer Limit Applications from Restaurants (Loyalty Reward Rules tab removed) -->
-      <div id="offerRequestsTabContent" style="display:none;">
-        <div class="welcome-row">
-          <div>
-            <h2>Restaurant Offer Limit Applications</h2>
-            <p class="muted">Review and approve requests from partner restaurants who want to configure more offers than the standard limit.</p>
-          </div>
-        </div>
-
-        <section class="panel">
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Request ID</th>
-                  <th>Restaurant</th>
-                  <th>Current Limit</th>
-                  <th>Requested Limit</th>
-                  <th>Reason</th>
-                  <th>Status</th>
-                  <th>Date</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody id="offerRequestsTbody">
-                <tr><td colspan="8" class="empty-state">Loading applications...</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-      </div>
-
-      <footer class="footer">© <span class="year"></span> Loop Back. Super Admin workspace.</footer>
-    </section>
-  </main>
-</div>
-
-<!-- Add Restaurant Modal -->
-<div class="admin-modal-backdrop" id="addRestaurantModal">
-  <div class="admin-modal-box">
-    <div class="modal-header-row">
-      <h3>Add New Restaurant</h3>
-      <button class="modal-close-btn" id="closeAddRestaurantBtn">&times;</button>
-    </div>
-    <form id="addRestaurantForm">
-      <div class="admin-form-group">
-        <label>Business / Restaurant Name *</label>
-        <input type="text" name="business_name" required placeholder="e.g. Trattoria Rustica">
-      </div>
-      <div class="admin-form-group">
-        <label>Owner / Manager Name *</label>
-        <input type="text" name="owner_name" required placeholder="e.g. Marco Conti">
-      </div>
-      <div class="admin-form-group">
-        <label>Email Address *</label>
-        <input type="email" name="email" required placeholder="owner@restaurant.com">
-      </div>
-      <div class="admin-form-group">
-        <label>Phone Number *</label>
-        <input type="text" name="phone" required placeholder="+91 9876543210">
-      </div>
-      <div class="admin-form-group">
-        <label>Address / City *</label>
-        <input type="text" name="address" required placeholder="e.g. Bandra West, Mumbai">
-      </div>
-      <div class="admin-form-group">
-        <label>Initial Status</label>
-        <select name="status">
-          <option value="active">Active</option>
-          <option value="pending">Pending</option>
-          <option value="suspended">Suspended</option>
-        </select>
-      </div>
-      <div class="modal-footer-row">
-        <button type="submit" class="btn btn-primary">Save Restaurant</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<!-- View & Edit Restaurant Profile + Banner Modal -->
-<div class="admin-modal-backdrop" id="restaurantProfileModal">
-  <div class="admin-modal-box" style="width: min(100%, 680px);">
-    <div class="modal-header-row">
-      <div>
-        <h3 id="profileModalTitle" style="margin:0;">Restaurant Profile</h3>
-        <p class="muted" style="margin:4px 0 0;font-size:12px;">View & handle restaurant name, contact, credentials, and customer page banner.</p>
-      </div>
-      <button class="modal-close-btn" id="closeProfileModalBtn">&times;</button>
+      </main>
     </div>
 
-    <form id="restaurantProfileForm">
-      <input type="hidden" name="restaurant_id" id="profRestId">
+    <div id="sa-restaurant-modals-slot"></div>
 
-      <!-- Stats Bar & Quick Links -->
-      <div style="background:#f8f9fb;border:1px solid #e5e7eb;border-radius:10px;padding:12px 16px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-        <div style="display:flex;gap:20px;font-size:13px;">
-          <span>Visits: <strong id="profTotalVisits" style="color:#ff5a00;font-size:15px;">0</strong></span>
-          <span>Claims: <strong id="profTotalClaims" style="color:#10b981;font-size:15px;">0</strong></span>
-        </div>
-        <div style="display:flex;gap:8px;">
-          <a id="profCustomerLink" href="#" target="_blank" class="btn btn-sm btn-outline" style="text-decoration:none;">📱 Preview Customer Page ↗</a>
-        </div>
-      </div>
-
-      <!-- Customer Page Banner & Branding -->
-      <div style="background:linear-gradient(135deg, rgba(255,90,0,0.06), rgba(216,27,155,0.06));border:1.5px solid #ffcca3;border-radius:12px;padding:16px;margin-bottom:20px;">
-        <h4 style="margin:0 0 10px;font-size:14px;color:#c2410c;display:flex;align-items:center;gap:6px;">
-          🎨 Customer Page Banner & Branding
-        </h4>
-        <div class="admin-form-group">
-          <label>Customer Page Banner Image URL</label>
-          <input type="url" name="banner_url" id="profBannerUrl" placeholder="https://images.unsplash.com/... or image link">
-          <small class="muted">Enter an image link to show a custom banner for this venue's customers.</small>
-        </div>
-        <div id="profBannerPreviewWrap" style="display:none;margin-top:8px;border-radius:8px;overflow:hidden;border:1px solid #ddd;max-height:120px;">
-          <img id="profBannerPreview" src="" alt="Banner Preview" style="width:100%;height:100px;object-fit:cover;display:block;">
-        </div>
-
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">
-          <div class="admin-form-group" style="margin:0;">
-            <label>Banner Headline / Title</label>
-            <input type="text" name="banner_title" id="profBannerTitle" placeholder="e.g. Weekend Food Carnival">
-          </div>
-          <div class="admin-form-group" style="margin:0;">
-            <label>Banner Subtitle / Promo Text</label>
-            <input type="text" name="banner_subtitle" id="profBannerSubtitle" placeholder="e.g. Scan at checkout & unlock free dessert!">
-          </div>
-        </div>
-      </div>
-
-      <!-- Venue Profile Details -->
-      <h4 style="margin:0 0 12px;font-size:14px;color:#374151;">🏢 Venue & Contact Information</h4>
-
-      <!-- Venue Dashboard Login Credentials Box -->
-      <div style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;padding:14px 16px;margin-bottom:18px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <h4 style="margin:0;font-size:14px;color:#166534;display:flex;align-items:center;gap:6px;">
-            🔑 Venue Dashboard Credentials
-          </h4>
-          <button type="button" class="btn btn-sm btn-outline" id="profBtnCopyCreds" style="font-size:11px;padding:4px 10px;">📋 Copy for WhatsApp / SMS</button>
-        </div>
-        <div style="font-size:13px;line-height:1.7;color:#1e293b;">
-          <div><strong>Login URL:</strong> <a id="profCredUrl" href="/restaurant/dashboard.html" target="_blank" style="color:#2563eb;text-decoration:none;">/restaurant/dashboard.html</a></div>
-          <div><strong>Username / Email:</strong> <code id="profCredEmail" style="background:#e2e8f0;padding:2px 6px;border-radius:4px;"></code></div>
-          <div><strong>Password:</strong> <code id="profCredPass" style="background:#e2e8f0;padding:2px 6px;border-radius:4px;color:#64748b;font-weight:700;">•••••••• (Hidden for Privacy)</code></div>
-        </div>
-      </div>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-        <div class="admin-form-group">
-          <label>Restaurant / Business Name *</label>
-          <input type="text" name="business_name" id="profBusinessName" required placeholder="e.g. Trattoria Rustica">
-        </div>
-        <div class="admin-form-group">
-          <label>Owner / Manager Name *</label>
-          <input type="text" name="owner_name" id="profOwnerName" required placeholder="e.g. Marco Conti">
-        </div>
-      </div>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-        <div class="admin-form-group">
-          <label>Email Address (Login Username) *</label>
-          <input type="email" name="email" id="profEmail" required placeholder="owner@restaurant.com">
-        </div>
-        <div class="admin-form-group">
-          <label>Phone Number *</label>
-          <input type="text" name="phone" id="profPhone" required placeholder="+91 9876543210">
-        </div>
-      </div>
-
-      <div class="admin-form-group">
-        <label>Address / Location *</label>
-        <input type="text" name="address" id="profAddress" required placeholder="e.g. 123 Main St, Bandra West">
-      </div>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-        <div class="admin-form-group">
-          <label>Account Status</label>
-          <select name="status" id="profStatus">
-            <option value="active">Active (Full access)</option>
-            <option value="pending">Pending Review</option>
-            <option value="suspended">Suspended (Blocked)</option>
-          </select>
-        </div>
-        <div class="admin-form-group">
-          <label>Reset Dashboard Password <small class="muted">(Blank = keep current)</small></label>
-          <input type="text" name="password" id="profPassword" placeholder="Min 6 characters">
-        </div>
-      </div>
-
-      <!-- Reward Offers Limit -->
-      <h4 style="margin:16px 0 12px;font-size:14px;color:#374151;">🎁 Loyalty Reward Offers Limit</h4>
-      <div style="background:#FFF9E6;border:1.5px solid #FFE082;border-radius:10px;padding:12px 16px;margin-bottom:14px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
-          <div style="flex:1 1 240px;">
-            <label style="font-weight:700;color:#92400e;margin:0 0 4px;display:block;">Allowed Reward Offers Limit</label>
-            <small style="color:#78350f;">Maximum number of reward offers this restaurant can configure (Default: 4 offers).</small>
-          </div>
-          <div style="display:flex;align-items:center;gap:8px;">
-            <input type="number" name="reward_limit" id="profRewardLimit" min="1" max="50" value="4" style="width:80px;height:38px;padding:4px 10px;font-size:15px;font-weight:700;border:1.5px solid #cbd5e1;border-radius:8px;text-align:center;">
-            <span style="font-weight:600;color:#92400e;font-size:13px;">offers</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Social & Review Links -->
-      <h4 style="margin:16px 0 12px;font-size:14px;color:#374151;">🔗 Social & Google Review Links</h4>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-        <div class="admin-form-group">
-          <label>Instagram Page Link</label>
-          <input type="url" name="instagram_url" id="profInstagramUrl" placeholder="https://instagram.com/...">
-        </div>
-        <div class="admin-form-group">
-          <label>Google Review Link</label>
-          <input type="url" name="google_review_url" id="profGoogleReviewUrl" placeholder="https://search.google.com/...">
-        </div>
-      </div>
-
-      <div class="modal-footer-row" style="margin-top:20px;display:flex;justify-content:space-between;align-items:center;">
-        <button type="button" class="btn btn-secondary" id="closeProfileBtnBottom">Cancel</button>
-        <button type="submit" class="btn btn-primary" id="saveProfileBtn">Save Profile & Banner Changes</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<!-- Quick Credentials View & Share Modal -->
-<div class="admin-modal-backdrop" id="restaurantCredentialsModal">
-  <div class="admin-modal-box" style="width: min(100%, 480px);">
-    <div class="modal-header-row">
-      <div>
-        <h3 style="margin:0;">🔑 Restaurant Dashboard Credentials</h3>
-        <p class="muted" style="margin:4px 0 0;font-size:12px;" id="credModalVenueName">Venue Login Information</p>
-      </div>
-      <button class="modal-close-btn" id="closeCredentialsModalBtn">&times;</button>
-    </div>
-
-    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin-bottom:16px;">
-      <div style="margin-bottom:12px;">
-        <label style="font-size:11px;text-transform:uppercase;color:#64748b;font-weight:700;">Dashboard Login URL</label>
-        <div style="display:flex;gap:8px;margin-top:4px;">
-          <input type="text" id="quickCredUrl" readonly style="flex:1;background:#fff;font-size:12px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:6px;">
-          <button type="button" class="btn btn-sm btn-outline" id="btnCopyCredUrl">Copy</button>
-        </div>
-      </div>
-      <div style="margin-bottom:12px;">
-        <label style="font-size:11px;text-transform:uppercase;color:#64748b;font-weight:700;">Username / Email</label>
-        <div style="display:flex;gap:8px;margin-top:4px;">
-          <input type="text" id="quickCredEmail" readonly style="flex:1;background:#fff;font-size:13px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:6px;font-weight:600;">
-          <button type="button" class="btn btn-sm btn-outline" id="btnCopyCredEmail">Copy</button>
-        </div>
-      </div>
-      <div style="margin-bottom:12px;">
-        <label style="font-size:11px;text-transform:uppercase;color:#64748b;font-weight:700;">Dashboard Password</label>
-        <div style="margin-top:4px;background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:8px 10px;font-size:12px;color:#991b1b;">
-          🔒 Password is private and hidden from Super Admin. Credentials are emailed directly to the restaurant owner upon approval.
-        </div>
-        <input type="hidden" id="quickCredPass" value="••••••••">
-      </div>
-    </div>
-
-    <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">
-      <button type="button" class="btn btn-primary" id="btnResendCredEmail" style="flex:1;">📧 Resend Live Login Email</button>
-      <button type="button" class="btn btn-outline" id="btnCopyFormattedCreds">📋 Copy Info</button>
-      <button type="button" class="btn btn-secondary" id="closeCredentialsModalBtn2">Close</button>
-    </div>
-  </div>
-</div>
-
-<script src="../js/config.js"></script>
-<script src="../js/common.js"></script>
-<script src="../js/pages.js"></script>
-</body>
+    <script src="../js/loader.js"></script>
+  </body>
 </html>

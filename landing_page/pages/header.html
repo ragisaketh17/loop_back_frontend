@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Header | Loop Back</title>
+    <link rel="stylesheet" href="/landing_page/css/styles.css">
+    <link rel="stylesheet" href="/landing_page/css/sections.css">
+  </head>
+  <body>
+    <div class="announcement-bar">
+      <div class="wrap banner-inner">
+        <span class="banner-pill">⚡ LOOP BACK</span>
+        <span class="banner-text">Zero app downloads — customers scan at the billing counter with any smartphone
+          camera!</span>
+        <a href="#how" class="banner-link">See how it works &rarr;</a>
+      </div>
+    </div>
+
+    <header class="nav" id="mainHeader">
+      <div class="wrap nav-inner">
+        <a href="#top" class="brand" aria-label="Loop Back Home">
+          <span class="brand-box" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <path d="M14 14h2v2h-2z" />
+              <path d="M18 14h3v3h-3z" />
+              <path d="M14 18h3v3h-3z" />
+            </svg>
+          </span>
+          <span class="brand-name">LOOP BACK</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Main Navigation">
+          <a href="#features">Features</a>
+          <a href="#how">How It Works</a>
+          <a href="#portals">Portals</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="#register" class="btn btn-yellow btn-small btn-pill-icon">
+            <span>Register Venue</span>
+            <span class="circle-arrow">&rarr;</span>
+          </a>
+
+          <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu"
+              aria-expanded="false" aria-controls="mobileMenu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <div class="mobile-menu-inner">
+          <div class="mobile-menu-links">
+            <a href="#features" class="mobile-link">Features</a>
+            <a href="#how" class="mobile-link">How It Works</a>
+            <a href="#portals" class="mobile-link">Portals</a>
+            <a href="#faq" class="mobile-link">FAQ</a>
+          </div>
+          <div class="mobile-menu-portals">
+            <p class="mobile-menu-label">Portals</p>
+            <a href="/restaurant" target="_blank" rel="noopener noreferrer" class="mobile-portal-btn">
+              <span>🍽️ Restaurant Dashboard</span>
+              <span>&rarr;</span>
+            </a>
+            <a href="/customer" target="_blank" rel="noopener noreferrer" class="mobile-portal-btn">
+              <span>📱 Customer Web App</span>
+              <span>&rarr;</span>
+            </a>
+            <a href="/super-admin/index.html" target="_blank" rel="noopener noreferrer" class="mobile-portal-btn highlight-portal">
+              <span>🛡️ Super Admin</span>
+              <span>&rarr;</span>
+            </a>
+          </div>
+          <div class="mobile-menu-cta">
+            <a href="#register" class="btn btn-dark btn-block btn-pill-icon">
+              <span>Register Restaurant</span>
+              <span class="circle-arrow">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+  </body>
+</html>

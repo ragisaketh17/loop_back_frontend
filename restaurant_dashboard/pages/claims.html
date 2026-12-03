@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Claims | Loop Back</title>
+    <link rel="stylesheet" href="/restaurant/css/dashboard.css">
+    <link rel="stylesheet" href="/restaurant/css/sections.css">
+  </head>
+  <body>
+    <div class="dash-page-view" id="page-claims">
+      <div class="page-header-row">
+        <div>
+          <span class="page-eyebrow">Voucher Redemption Log</span>
+          <h2>📜 Recent Claims</h2>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Reward</th>
+                <th>Claimed at</th>
+              </tr>
+            </thead>
+            <tbody id="claims-body"></tbody>
+          </table>
+          <div id="claims-empty" class="muted" style="padding:24px;text-align:center;" hidden>No rewards have been claimed yet.</div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

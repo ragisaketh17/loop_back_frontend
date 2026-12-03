@@ -1,9 +1,8 @@
 LOOP BACK — SUPER ADMIN FRONTEND STARTER
 
 Contents
-- login.html: Super Admin login screen
-- dashboard.html: Overview dashboard
-- pages/: separate management screens
+- index.html: Overview dashboard
+- pages/: login & management screens (pages/login.html, etc.)
 - css/admin.css: shared responsive styling
 - js/: navigation, login request and dashboard API integration placeholders
 

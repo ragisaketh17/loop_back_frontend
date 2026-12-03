@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>History | Loop Back</title>
+    <link rel="stylesheet" href="/customer_page/css/styles.css">
+  </head>
+  <body>
+    <section class="app-view" id="viewHistory">
+      <div class="section-title-row">
+        <h4>Visit &amp; Stamp History</h4>
+        <span class="ready-badge" id="historyVisitsBadge">Total Visits: 0</span>
+      </div>
+
+      <div class="history-summary-card">
+        <div class="history-stat-box">
+          <span class="stat-num" id="histTotalVisits">0</span>
+          <span class="stat-label">Total Visits</span>
+        </div>
+        <div class="history-stat-divider"></div>
+        <div class="history-stat-box">
+          <span class="stat-num" id="histClaimedCount">0</span>
+          <span class="stat-label">Vouchers</span>
+        </div>
+        <div class="history-stat-divider"></div>
+        <div class="history-stat-box">
+          <span class="stat-num" id="histCurrentVenueVisits">0</span>
+          <span class="stat-label">At This Venue</span>
+        </div>
+      </div>
+
+      <div class="section-title-row" style="margin-top: 16px;">
+        <h4>Loyalty Milestone Progress</h4>
+        <span class="sub-link" id="visitsRemainingBadge">Track Visits</span>
+      </div>
+
+      <div class="next-reward-tracker" id="nextRewardTracker">
+        <div class="tracker-header">
+          <strong id="trackerRewardName">Loyalty Perk</strong>
+          <span class="tracker-milestone" id="trackerMilestoneTarget">Milestone: 3 Visits</span>
+        </div>
+        <p class="tracker-venue" id="trackerVenueName">Partner Restaurant</p>
+
+        <div class="stamp-progress-row" id="stampProgressRow">
+          <div class="stamp-slot active">✓</div>
+          <div class="stamp-slot">2</div>
+          <div class="stamp-slot">3</div>
+          <div class="stamp-slot">4</div>
+          <div class="stamp-slot next-target">🎁</div>
+        </div>
+
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-labels">
+            <span id="progressCollectedLabel">1 visit collected</span>
+            <strong id="progressPctLabel">20% complete</strong>
+          </div>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="progressBarFill" style="width: 20%;"></div>
+          </div>
+        </div>
+        <p class="tracker-tip" id="trackerTipText">⚡ Keep visiting to unlock your restaurant rewards!</p>
+      </div>
+
+      <div class="section-title-row" style="margin-top: 20px;">
+        <h4>Visit Stamp Timeline</h4>
+        <span class="sub-link">All Visits</span>
+      </div>
+      <div class="visit-history-timeline" id="historyTimelineList">
+        <div class="history-item">
+          <div class="history-icon-badge yellow-badge">✓</div>
+          <div class="history-info">
+            <strong>Loading visit records...</strong>
+            <small>Synced from MySQL</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title-row" style="margin-top: 24px;">
+        <h4>Claimed Vouchers &amp; Rewards</h4>
+        <span class="sub-link" id="vouchersCountBadge">Coupons</span>
+      </div>
+      <div id="historyVouchersList" class="history-vouchers-list">
+        <p class="muted" style="font-size:12px;text-align:center;padding:12px;">No claimed vouchers yet.</p>
+      </div>
+    </section>
+  </body>
+</html>

@@ -1,5 +1,4 @@
-// Loop Back — Super Admin API Configuration
-window.LOOPBACK_API_BASE = window.LOOPBACK_API_BASE || (window.location.origin.includes(":5000") ? "" : "http://localhost:5000");
+window.LOOPBACK_API_BASE = window.LOOPBACK_API_BASE || (window.location.protocol === "file:" ? "http://localhost:5000" : "");
 
 window.LOOPBACK_ADMIN_API = {
   login: "/api/super-admin/login",
