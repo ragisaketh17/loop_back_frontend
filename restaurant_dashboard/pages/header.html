@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Header | Loop Back</title>
+    <link rel="stylesheet" href="/restaurant/css/dashboard.css">
+    <link rel="stylesheet" href="/restaurant/css/sections.css">
+  </head>
+  <body>
+    <header>
+      <div class="header-left">
+        <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle Navigation Menu">☰</button>
+        <h1 id="header-title">🍽️ Restaurant Dashboard</h1>
+        <select id="restaurant-switcher" style="display:none;background:#fff;color:var(--wine);font-weight:600;padding:6px 12px;border-radius:8px;border:none;font-size:13px;cursor:pointer;outline:none;" title="Switch Restaurant View"></select>
+        <span class="pill" id="admin-user-display"></span>
+      </div>
+      <div class="actions">
+        <span id="updated" class="updated"></span>
+        <button class="btn light" id="refresh" type="button" title="Refresh Data">🔄 Refresh</button>
+        <button class="btn" id="logout" type="button">Sign out</button>
+      </div>
+    </header>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Offers | Loop Back</title>
+    <link rel="stylesheet" href="/restaurant/css/dashboard.css">
+    <link rel="stylesheet" href="/restaurant/css/sections.css">
+  </head>
+  <body>
+    <div class="dash-page-view" id="page-offers">
+      <div class="page-header-row">
+        <div>
+          <span class="page-eyebrow">Customer Loyalty Tiers</span>
+          <h2>🎁 Reward Offers</h2>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <span style="font-size:12.5px;font-weight:600;color:var(--muted);background:#fff;border:1px solid var(--line);padding:6px 12px;border-radius:20px;">
+            Plan Limit: <strong id="current-offers-count" style="color:var(--wine);">0</strong> / <strong id="max-offers-limit" style="color:var(--wine);">4</strong> Offers
+          </span>
+          <button type="button" class="btn light" id="btn-apply-more-offers" style="border:1.5px solid #FFD814;background:#fffdf0;font-size:12.5px;">
+            ⭐ Apply for More Offers
+          </button>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-card-header">
+          <h3>Edit Reward Offers</h3>
+        </div>
+        <div style="padding:20px;">
+          <p class="muted" style="font-size:13px;margin:0 0 16px;">
+            Set up to <strong id="max-offers-limit-text">4</strong> rewards for your diners. Enter visit thresholds in ascending order.
+          </p>
+          <div id="oe-list"></div>
+          <div id="oe-msg" class="err" role="status" style="margin-top:10px;"></div>
+          <div class="oe-actions">
+            <button class="btn light" id="oe-add" type="button" style="border:1px solid var(--line);">+ Add another offer</button>
+            <button class="btn" id="oe-save" type="button">Save offers</button>
+            <button class="btn light" id="oe-reset" type="button" style="border:1px solid var(--line);margin-left:auto;">Reset to defaults</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

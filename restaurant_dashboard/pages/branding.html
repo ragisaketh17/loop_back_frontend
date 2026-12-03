@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Branding | Loop Back</title>
+    <link rel="stylesheet" href="/restaurant/css/dashboard.css">
+    <link rel="stylesheet" href="/restaurant/css/sections.css">
+  </head>
+  <body>
+    <div class="dash-page-view" id="page-branding">
+      <div class="page-header-row">
+        <div>
+          <span class="page-eyebrow">Customer Experience & Visuals</span>
+          <h2>🎨 Customer Page & Banners Management</h2>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <a class="btn light" id="branding-preview-btn" href="/customer" target="_blank" style="display:inline-flex;align-items:center;gap:6px;">
+            <span>📱 Live Customer View ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.2fr 0.8fr;gap:20px;align-items:start;">
+
+        <div class="table-card" style="padding:24px;">
+          <form id="branding-form">
+            <h3 style="margin:0 0 8px;font-size:16px;">1. Customer Scan Page Banners & Images</h3>
+            <p class="muted" style="font-size:12.5px;margin:0 0 18px;">Customize the logo, top hero cover, and titles customers see when they scan your billing QR code.</p>
+
+            <div class="field">
+              <label>Restaurant Logo</label>
+              <div style="display:flex;gap:12px;align-items:center;">
+                <div style="width:48px;height:48px;border-radius:50%;background:#FFD814;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #ddd;flex-shrink:0;">
+                  <img id="branding-logo-preview" src="" alt="Logo" style="display:none;width:100%;height:100%;object-fit:cover;">
+                  <span id="branding-logo-fallback" style="font-size:20px;">🍽️</span>
+                </div>
+                <div style="flex:1;">
+                  <input type="file" id="branding-logo-file" accept="image/*" style="font-size:12px;margin-bottom:4px;">
+                  <input type="text" id="branding-logo-url" placeholder="Or paste logo image URL (https://...)">
+                </div>
+              </div>
+            </div>
+
+            <div class="field" style="margin-top:16px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                <label style="margin:0;">Hero Cover Image / Ad Banner</label>
+                <button type="button" id="branding-remove-banner-btn" style="background:none;border:none;color:#ef4444;font-size:11.5px;font-weight:700;cursor:pointer;padding:2px 6px;">
+                  🗑️ Remove Banner
+                </button>
+              </div>
+              <div style="margin-bottom:8px;">
+                <div id="branding-cover-preview-box" style="width:100%;height:120px;border-radius:10px;background:#3b0021;border:1.5px dashed #cbd5e1;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;">
+                  <img id="branding-cover-preview" src="" alt="Banner Preview" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;">
+                  <div id="branding-cover-overlay" style="display:none;position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(53,0,29,0.78) 100%);align-items:center;justify-content:center;padding:10px;text-align:center;z-index:1;pointer-events:none;">
+                    <strong id="branding-cover-overlay-name" style="color:#FFD814;font-size:18px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,0.75);">RESTAURANT NAME</strong>
+                  </div>
+                  <span id="branding-cover-placeholder" style="position:relative;z-index:2;font-size:13px;color:#cbd5e1;">No banner image uploaded yet</span>
+                </div>
+              </div>
+              <input type="file" id="branding-cover-file" accept="image/*" style="font-size:12px;margin-bottom:4px;">
+              <input type="text" id="branding-cover-url" placeholder="Or paste cover image URL (https://...)">
+            </div>
+
+            <div class="field" style="margin-top:16px;">
+              <label for="branding-title">Customer Page Headline</label>
+              <input id="branding-title" type="text" placeholder="e.g. BOMBAY CHAAT BHANDAR">
+              <small class="muted">Large bold banner title at the top of the scan page.</small>
+            </div>
+
+            <div class="field" style="margin-top:12px;">
+              <label for="branding-subtitle">Banner Subtitle / Tagline</label>
+              <input id="branding-subtitle" type="text" placeholder="e.g. Scan · Visit · Win">
+              <small class="muted">Shown right below your restaurant title.</small>
+            </div>
+
+            <hr style="margin:22px 0;border:none;border-top:1px solid var(--line);">
+
+            <h3 style="margin:0 0 8px;font-size:16px;">2. Social Media & Review Links</h3>
+            <p class="muted" style="font-size:12.5px;margin:0 0 16px;">These appear as tap-friendly icons at the bottom of your customer loyalty pass.</p>
+
+            <div class="field">
+              <label for="branding-insta">Instagram Profile URL</label>
+              <input id="branding-insta" type="url" placeholder="https://instagram.com/your-restaurant">
+            </div>
+
+            <div class="field">
+              <label for="branding-fb">Facebook Page URL</label>
+              <input id="branding-fb" type="url" placeholder="https://facebook.com/your-restaurant">
+            </div>
+
+            <div class="field">
+              <label for="branding-google">Google Review Link</label>
+              <input id="branding-google" type="url" placeholder="https://g.page/r/your-place/review">
+              <small class="muted">Encourages diners to leave 5-star ratings on Google Maps.</small>
+            </div>
+
+            <div id="branding-msg" class="err" role="status" style="margin:14px 0 6px;"></div>
+
+            <div style="margin-top:20px;display:flex;gap:10px;">
+              <button class="btn" id="branding-save-btn" type="submit" style="padding:12px 24px;font-size:14px;">
+                💾 Save Customer Page & Banners
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="table-card" style="padding:20px;background:#280016;color:#fff;border-radius:16px;">
+          <h4 style="margin:0 0 12px;font-size:14px;color:#FFD814;text-transform:uppercase;letter-spacing:0.05em;">Live Customer View Preview</h4>
+          <div style="border:2px solid rgba(255,255,255,0.15);border-radius:14px;overflow:hidden;background:#35001d;box-shadow:0 8px 30px rgba(0,0,0,0.5);">
+            <div style="height:110px;position:relative;background:#4a0028;overflow:hidden;display:flex;align-items:center;justify-content:center;">
+              <img id="mockup-banner-img" src="" alt="Mockup Banner" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;">
+              <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(53,0,29,0.82) 100%);z-index:1;"></div>
+              <div style="position:relative;z-index:2;width:100%;text-align:center;padding:10px;">
+                <span style="font-size:10px;font-weight:700;color:#ffd60a;letter-spacing:1px;display:block;">↻ LOOPBACK</span>
+                <strong id="mockup-banner-title" style="font-size:17px;color:#ffd60a;display:block;font-family:Impact,sans-serif;letter-spacing:0.5px;text-transform:uppercase;text-shadow:0 2px 8px rgba(0,0,0,0.75);">RESTAURANT NAME</strong>
+                <span id="mockup-banner-sub" style="font-size:11px;color:#fff;opacity:0.95;text-shadow:0 1px 4px rgba(0,0,0,0.7);">Scan · Visit · Win</span>
+              </div>
+            </div>
+            <div style="padding:14px;background:#fff;color:#111;">
+              <div style="display:flex;gap:8px;margin-bottom:12px;">
+                <div style="flex:1;background:#e91e63;color:#fff;border-radius:8px;padding:8px;text-align:center;font-size:11px;font-weight:700;">Get 5% OFF</div>
+                <div style="flex:1;background:#e91e63;color:#fff;border-radius:8px;padding:8px;text-align:center;font-size:11px;font-weight:700;">Get 10% OFF</div>
+                <div style="flex:1;background:#e91e63;color:#fff;border-radius:8px;padding:8px;text-align:center;font-size:11px;font-weight:700;">Free Gift</div>
+              </div>
+              <div style="text-align:center;font-size:12px;color:#555;padding:8px;background:#f8f9fa;border-radius:8px;">
+                <strong>Visit Rewards Timeline</strong>
+                <div style="display:flex;justify-content:space-around;margin-top:6px;font-size:11px;">
+                  <span>✓ 1 visit</span>
+                  <span>✓ 3 visits</span>
+                  <span>% 5 visits</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:14px;text-align:center;">
+            <small style="color:rgba(255,255,255,0.7);font-size:11.5px;">This is exactly what diners see on their phones when scanning your counter QR code.</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

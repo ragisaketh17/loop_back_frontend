@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Overview | Loop Back</title>
+    <link rel="stylesheet" href="/restaurant/css/dashboard.css">
+    <link rel="stylesheet" href="/restaurant/css/sections.css">
+  </head>
+  <body>
+    <div class="dash-page-view active" id="page-overview">
+      <div class="page-header-row">
+        <div>
+          <span class="page-eyebrow">Loop Back Dashboard</span>
+          <h2>📊 Overview & Stats</h2>
+        </div>
+      </div>
+
+      <div class="stat-cards-grid" id="cards"></div>
+
+      <div class="table-card">
+        <div class="table-card-header">
+          <h3>Rewards Overview</h3>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Reward</th>
+                <th>Required visits</th>
+                <th>Unlocked by</th>
+                <th>Claimed</th>
+                <th>Pending claim</th>
+              </tr>
+            </thead>
+            <tbody id="offers-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

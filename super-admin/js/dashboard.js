@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", () => {
+function initSuperAdminOverview() {
   const date = document.getElementById("todayDate");
   if (date) {
     date.textContent = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium" }).format(new Date());
@@ -20,13 +20,12 @@ document.addEventListener("DOMContentLoaded", () => {
       };
 
       Object.entries(fields).forEach(([id, value]) => {
-        const el = document.getElementById(id);
-        if (el && value !== undefined && value !== null) {
-          el.textContent = Number(value).toLocaleString("en-IN");
-        }
+          const el = document.getElementById(id);
+          if (el && value !== undefined && value !== null) {
+            el.textContent = Number(value).toLocaleString("en-IN");
+          }
       });
 
-      // Show/hide pending registrations alert banner
       const alertBanner = document.getElementById("pendingAlertBanner");
       const pendingText = document.getElementById("pendingCountText");
       if (alertBanner) {
@@ -45,13 +44,13 @@ document.addEventListener("DOMContentLoaded", () => {
           rows.innerHTML = '<tr><td colspan="4" class="empty-state">No registered restaurants yet.</td></tr>';
         } else {
           rows.innerHTML = data.recentRestaurants.map(item => {
-            let statusBadge = '<span class="badge badge-success">Active</span>';
-            if (item.status === "pending") {
-              statusBadge = '<a href="pages/restaurants.html" class="badge badge-warning" style="text-decoration:none;font-weight:600;">⏳ Review</a>';
-            } else if (item.status === "suspended") {
-              statusBadge = '<span class="badge badge-danger">Suspended</span>';
-            }
-            return `
+              let statusBadge = '<span class="badge badge-success">Active</span>';
+              if (item.status === "pending") {
+                statusBadge = '<a href="pages/restaurants.html" class="badge badge-warning" style="text-decoration:none;font-weight:600;">⏳ Review</a>';
+              } else if (item.status === "suspended") {
+                statusBadge = '<span class="badge badge-danger">Suspended</span>';
+              }
+              return `
               <tr ${item.status === 'pending' ? 'style="background:rgba(255,216,20,0.08);"' : ''}>
                 <td><b>${escapeHTML(item.business_name || "—")}</b><br><small style="color:#778197;">${escapeHTML(item.email || "")}</small></td>
                 <td>${escapeHTML(item.owner_name || "—")}</td>
@@ -68,9 +67,15 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   loadDashboard();
-  // Real-time periodic refresh every 15 seconds
+
   setInterval(loadDashboard, 15000);
-});
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initSuperAdminOverview);
+} else {
+  initSuperAdminOverview();
+}
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));

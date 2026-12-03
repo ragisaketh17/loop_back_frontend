@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reviews | Loop Back</title>
+    <link rel="stylesheet" href="/restaurant/css/dashboard.css">
+    <link rel="stylesheet" href="/restaurant/css/sections.css">
+  </head>
+  <body>
+    <div class="dash-page-view" id="page-reviews">
+      <div class="page-header-row">
+        <div>
+          <span class="page-eyebrow">Online Reputation</span>
+          <h2>⭐ Google Reviews</h2>
+        </div>
+        <button class="btn light" id="g-refresh" type="button">Refresh reviews</button>
+      </div>
+
+      <div class="table-card">
+        <div style="padding:22px;">
+          <div id="g-summary" style="font-size:15px;margin-bottom:18px;"></div>
+          <div id="g-list"></div>
+          <p id="g-empty" class="muted" hidden style="margin:0;"></p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
